@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the unpublished revision 3 manuscript. AI contributions are detailed in the paper and CONTRIBUTIONS.md."
+title: "Cubic Jensen limits and the order of real collisions"
+authors:
+  - family-names: Ollett
+    given-names: Martin
+version: "3"
+repository-code: "https://github.com/Martin123132/cubic-jensen-collisions"
+preferred-citation:
+  type: unpublished
+  title: "Cubic Jensen limits and the order of real collisions"
+  authors:
+    - family-names: Ollett
+      given-names: Martin
+  year: 2026
+  month: 12
+  notes: "Revision 3, 17 December 2026. Research draft for independent review."

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve the exact bytes of the research packet, including final newlines.
+paper/** -text
+paper/*.pdf binary
+results/** -text
+provenance/** -text
+verification/*.py -text

@@ -1,0 +1,56 @@
+# Cubic Jensen limits and the order of real collisions
+
+**Martin Ollett**
+
+Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
+
+[Read the ten-page paper](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX source](paper/Cubic-Jensen-collisions-v3.tex) · [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification runs](https://github.com/Martin123132/cubic-jensen-collisions/actions/workflows/verify.yml)
+
+Revision 3, 17 December 2026. Research draft for independent review. The results concern a fixed local cluster, conditional on a multiple zero. This is **not a proof of the Riemann Hypothesis** or a claim that a multiple zeta zero exists.
+
+## What to check
+
+When the leading heat and finite Jensen effects cancel, what sets the next collision time? And which real roots meet?
+
+- **Pages 2–3, 7–8:** The exact finite transform gives a local $D^{-4/3}$ time correction. Equation (6) bounds the full normalized remainder, including the higher initial Taylor terms. Page 8 shows why dropping those terms changes a sign.
+- **Pages 4–5:** For the limiting cubic Appell family, increasing $q$ removes the two largest remaining real roots at each real contact. The ordering reverses in the original Jensen variable within this cluster.
+- **Page 6:** Equation (10) bounds the scaled distance from first contact to the sign change in the boundary identity. The lower bound $175/27$ is attained only by the cubic. This is not a root-spacing estimate.
+- **Pages 9–10:** Classical inputs, references and limits of the claims. [Provenance](PROVENANCE.md) distinguishes the August notes from the December proofs.
+
+## Reproduce the checks
+
+Use 64-bit Python 3.13 in a fresh environment. No RH checkout, private data or external computation service is needed. After installing the dependencies the tests run offline.
+
+**Windows PowerShell**
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
+.\.venv\Scripts\python.exe verify.py
+```
+
+**Linux or macOS** (where binary wheels are available)
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python verify.py
+```
+
+Expected final line: `All 5 checks reproduced.` The runner verifies [SHA256SUMS](SHA256SUMS), works in a temporary directory and never rewrites the saved results. Use this command instead of the flat-folder commands in the original referee brief. The order checker compares bytes; the other four compare parsed JSON. Use the pinned versions because symbolic isolating intervals and printed ball radii can vary by version.
+
+| Scope | Program | Reference result |
+| --- | --- | --- |
+| 64 real collision events, degrees 2–16 | [Order](verification/check_order.py) | [Brackets and separators](results/order_checks.json) |
+| Cubic equality and strict bound in degrees 4–16 | [Edge margin](verification/check_edge_margin.py) | [Rational barriers](results/edge_margin.json) |
+| Seven exponential-input tests at two precisions | [Remainder](verification/check_remainder.py) | [Enclosures](results/remainder_checks.json) |
+| Supplement: recurrence, first correction and finite models | [Exact algebra](verification/verify_cubic.py) | [Comparisons](results/checks.json) |
+| Supplement: five finite contacts for the cosine-cubed input | [Cosine family](verification/cosine_test.py) | [Interval certificates](results/cosine.json) |
+
+The first three are the revision 3 checks. The last two preserve earlier computational work. Finite tests can expose mistakes; they do not establish the all-degree proofs, novelty or peer review.
+
+To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir <separate-output-directory>` with an existing output directory. Different TeX installations and build dates may change the PDF bytes. The archived PDF is checked as supplied.
+
+## History and citation
+
+The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. This repository has its own history. Cite the manuscript as an unpublished research draft using [CITATION.cff](CITATION.cff).

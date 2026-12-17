@@ -1,0 +1,62 @@
+{
+  "base": "https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros",
+  "commit": "ddefc5c910ac388c143274afb56daa6ce01489e9",
+  "date": "2026-08-13T16:51:55+01:00",
+  "entries": [
+    {
+      "file": "outputs/formal_core.md",
+      "bytes": 2072724,
+      "github_blob": "47e1130ae9a7006c27b95a833a15ca91a0b17160",
+      "sha256": "0cc851d5e3c7bedc690f0470af069d9248551cd1ff8f8b6e8e3e087fb917acde",
+      "local_lf_match": false,
+      "section": [
+        45616,
+        45863
+      ],
+      "section197_lf_join_no_extra_terminator_sha256": "d5a3f874ccdd8fe0ef256c20f3bf4214bd70c0a6bcc66b19c8da9ed13a38d358",
+      "section197_lf_match": true,
+      "repo_lines": 66266,
+      "local_lines": 85011
+    },
+    {
+      "file": "outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md",
+      "bytes": 4015,
+      "github_blob": "b8107496c03eb4e777e557fe8474986a9974f094",
+      "sha256": "8b0d478e203020a959c2f3d23e10ae303019784d8db33e5dcf9faad2ba15c38b",
+      "local_lf_match": true,
+      "section": []
+    },
+    {
+      "file": "outputs/jensen_window_pf_newman_arbitrary_multiplicity_tertiary_universal_layer_gate.md",
+      "bytes": 3160,
+      "github_blob": "82413c995b7ab0d7711ab269739690ec3c9104af",
+      "sha256": "5ce65ece16ee57310ea083bfa8591b23e16611e1c0ceb9b22e42eb2de655adca",
+      "local_lf_match": true,
+      "section": []
+    },
+    {
+      "file": "work/rh_compute/scripts/check_jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.py",
+      "bytes": 7180,
+      "github_blob": "78339cefe479e4b5c4c83846a31a6e4904d93e14",
+      "sha256": "6ede31c56512efa9d50a40853968158941a4697f8e1d0716d1e490b57502b3bd",
+      "local_lf_match": true,
+      "section": []
+    },
+    {
+      "file": "work/rh_compute/results/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.json",
+      "bytes": 48768,
+      "github_blob": "d7e0ca612fcca4ff75d926f9ad31e7f85c46d6ab",
+      "sha256": "d0cf56132bc574fc036de521caf30beeda6678cf4830442f8082ecfe39737b59",
+      "local_lf_match": true,
+      "section": []
+    },
+    {
+      "file": "work/rh_compute/scripts/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.py",
+      "bytes": 20246,
+      "github_blob": "e6ed6d35169b2f2679d5507cf3cbd5fd8d41fa42",
+      "sha256": "43152b149ffceced8258fb664a50fb7d3f581c0c947378e0b9c8c3f9c93a1dfa",
+      "local_lf_match": true,
+      "section": []
+    }
+  ]
+}
