@@ -54,3 +54,7 @@ To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir 
 ## History and citation
 
 The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. This repository has its own history. Cite the manuscript as an unpublished research draft using [CITATION.cff](CITATION.cff).
+
+## Licence
+
+The [MIT License](LICENSE) covers this project's original code, manuscript (TeX and PDF), documentation and verification materials. Third-party material and dependencies retain their own terms. Academic citation is appreciated but is not an additional licence condition.

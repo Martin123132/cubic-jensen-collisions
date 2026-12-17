@@ -5,6 +5,7 @@ authors:
   - family-names: Ollett
     given-names: Martin
 version: "3"
+license: MIT
 repository-code: "https://github.com/Martin123132/cubic-jensen-collisions"
 preferred-citation:
   type: unpublished
