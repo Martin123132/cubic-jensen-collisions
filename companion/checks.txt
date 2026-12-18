@@ -1,0 +1,8 @@
+n=3..10: pencil, skew, time and discriminant orbit identities passed
+three symbolic shift identities passed
+Appell perturbation: b4 = -79483/2400 b5 = 3537/40 before rescaling
+p4(0,t) = 12*t**2 - 786*t/5 - 280 ; p4(2,t) = 12*t**2 - 546*t/5 + 348/5
+quartic discriminant after 1/4 = -3321109264364/3125
+second difference of (-q)^3 strictly below -112411/8000
+after matching cubic coefficient, strictly below -224822/22143375
+PASS

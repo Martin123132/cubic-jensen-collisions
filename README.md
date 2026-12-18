@@ -1,14 +1,31 @@
-# Cubic Jensen limits and the order of real collisions
+# Cubic Jensen collisions
 
 **Martin Ollett**
 
 Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
 
-[Read the ten-page paper](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX source](paper/Cubic-Jensen-collisions-v3.tex) · [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification runs](https://github.com/Martin123132/cubic-jensen-collisions/actions/workflows/verify.yml)
+Two research drafts for independent review study the same cubic Appell polynomials. The first fixes the degree and asks which real roots collide. The second varies the degree and asks how the first collision time changes.
+
+| Paper | Read | Check |
+| --- | --- | --- |
+| **Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
+| **Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
+
+## Companion 1.1: sharp curvature in degree
+
+Let $q_n$ be the first collision time in degree $n$ and $a_n=(-8q_n/3)^3$. Theorem 1 gives sharp bounds for the change in successive gaps:
+
+$$
+B_4 \le B_n = n^{3/2}(a_{n+1}-2a_n+a_{n-1}) \le B_{13}, \qquad n\ge 4.
+$$
+
+Only degree 4 attains the minimum and only degree 13 attains the maximum. Corollary 2 uses strict convexity to show that the first adjacent comparison determines the optimal stability shift for **every** starting degree. Appendix A shows why knowing which pair collides is not enough to prove convexity.
+
+The [companion folder](companion/) contains the standalone argument and a separate verification package. Use a fresh environment for each paper: the companion requires python-flint 0.9.0 and Revision 3 requires 0.8.0. [Verification runs for both papers](https://github.com/Martin123132/cubic-jensen-collisions/actions/workflows/verify.yml).
+
+## Revision 3: finite Jensen limits and collision order
 
 Revision 3, 17 December 2026. Research draft for independent review. The results concern a fixed local cluster, conditional on a multiple zero. This is **not a proof of the Riemann Hypothesis** or a claim that a multiple zeta zero exists.
-
-## What to check
 
 When the leading heat and finite Jensen effects cancel, what sets the next collision time? And which real roots meet?
 
@@ -17,7 +34,7 @@ When the leading heat and finite Jensen effects cancel, what sets the next colli
 - **Page 6:** Equation (10) bounds the scaled distance from first contact to the sign change in the boundary identity. The lower bound $175/27$ is attained only by the cubic. This is not a root-spacing estimate.
 - **Pages 9–10:** Classical inputs, references and limits of the claims. [Provenance](PROVENANCE.md) distinguishes the August notes from the December proofs.
 
-## Reproduce the checks
+## Reproduce the Revision 3 checks
 
 Use 64-bit Python 3.13 in a fresh environment. No RH checkout, private data or external computation service is needed. After installing the dependencies the tests run offline.
 
@@ -53,8 +70,10 @@ To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir 
 
 ## History and citation
 
-The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. This repository has its own history. Cite the manuscript as an unpublished research draft using [CITATION.cff](CITATION.cff).
+The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. Use [CITATION.cff](CITATION.cff) for Revision 3. Cite the companion separately:
+
+Martin Ollett. [Sharp curvature bounds for first collisions in a cubic Appell family](companion/convexity.pdf). Research draft 1.1, 18 December 2026.
 
 ## Licence
 
-The [MIT License](LICENSE) covers this project's original code, manuscript (TeX and PDF), documentation and verification materials. Third-party material and dependencies retain their own terms. Academic citation is appreciated but is not an additional licence condition.
+The [MIT License](LICENSE) covers this project's original code, both manuscripts (TeX and PDF), documentation and verification materials. Third-party material and dependencies retain their own terms. Academic citation is appreciated but is not an additional licence condition.

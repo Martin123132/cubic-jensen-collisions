@@ -1,0 +1,5 @@
+checked 1024 through 1026
+checked 2048 through 2050
+checked 4096 through 4098
+direct / first / second checks: 135 90 45
+PASS (consistency only)

@@ -5,3 +5,5 @@ paper/*.pdf binary
 results/** -text
 provenance/** -text
 verification/*.py -text
+companion/** -text
+companion/*.pdf binary

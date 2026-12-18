@@ -1,0 +1,8 @@
+anchor 1024: strict rational overlap passed
+scaled curvature at 4 strictly between 2895322 and 2895323 millionths
+scaled curvature at 13 strictly between 3375641 and 3375642 millionths
+unique finite minimum at 4 and maximum at 13; tail factors passed
+degrees 3..1025: 1023 first contacts, 1021 second differences
+smallest certified lower bound at center 1024 : 32773054733782516054416445335692874871/348449143727040986586495598010130648530944
+decimal for orientation only: 9.405405444031e-05
+PASS

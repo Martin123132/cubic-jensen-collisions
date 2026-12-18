@@ -1,0 +1,526 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{11,84,82}
+\definecolor{muted}{RGB}{64,81,87}
+\definecolor{accent}{RGB}{162,55,27}
+\definecolor{rulecol}{RGB}{194,208,206}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Sharp curvature bounds for first collisions in a cubic Appell family},
+pdfauthor={Martin Ollett},pdfsubject={Strict convexity in degree and optimal stability shifts}]{hyperref}
+\setlength\headheight{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}Sharp curvature in degree}
+\fancyfoot[L]{\small\color{muted}Companion paper\quad / \quad Research draft 1.1\quad / \quad 18 December 2026}
+\fancyfoot[R]{\small\thepage\quad/\quad \pageref{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength\emergencystretch{1em}
+\raggedbottom
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\subtitleline}[2]{\phantomsection\pdfbookmark[2]{#2}{sub#1}{\Large\bfseries\color{ink}#2\par}\smallskip}
+\newcommand{\labelled}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\dd}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\sample}[2]{\put(#1,#2){\makebox(0,0){\color{ink}\rule{1.7pt}{1.7pt}}}}
+\newcommand{\peak}[2]{\put(#1,#2){\makebox(0,0){\color{accent}\rule{4pt}{4pt}}}}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\begin{document}
+\thispagestyle{first}
+{\color{ink}\small\bfseries REAL ZEROS AND HEAT FLOW\quad / \quad COMPANION PAPER\par}
+\medskip
+{\LARGE\bfseries Sharp curvature bounds for first collisions\\[3pt] in a cubic Appell family\par}
+\medskip
+{\large Martin Ollett\par}
+{\small\color{muted}Mathematical and computational contributions by OpenAI Codex\par}
+\medskip
+
+{\small\textbf{Abstract.} For an Appell family with cubic logarithmic generating function, we follow the first collision of real zeros as the heat parameter increases. We prove that the cube of the elapsed time from this collision to time zero is strictly convex in the polynomial degree. Its centered second difference has order $n^{-3/2}$, with sharp normalized minimum at degree 4 and maximum at degree 13. Consequently, for every starting degree, the first adjacent comparison determines the optimal shift of the real-rootedness threshold. The proof combines exact integer sign tests with a continuous interpolation in the degree. A moving test point identifies the first collision throughout the infinite range. The derivative estimates are computer-assisted.\par}
+
+\medskip
+\heading{1}{Sharp curvature in degree}
+Consider the monic polynomials
+\begin{equation}
+ P_n(y,q)=n![u^n]\exp(yu+qu^2+u^3/12).
+ \label{eq:family}
+\end{equation}
+For $n\ge3$, let $q_n<0$ be the first collision as $q$ increases from $-\infty$. Section 2 proves existence and identifies the colliding pair. Define
+\[
+ c_n=-8q_n/3,\qquad a_n=c_n^3,\qquad
+ B_n=n^{3/2}(a_{n+1}-2a_n+a_{n-1})\quad(n\ge4).
+\]
+\labelled{Theorem 1 (sharp curvature)} For every integer $n\ge4$,
+\begin{equation}
+ \boxed{\quad B_4\ \le\ B_n\ \le\ B_{13}.\quad}
+ \label{eq:sharp}
+\end{equation}
+Equality on the left occurs only at $n=4$, and on the right only at $n=13$. The constants satisfy
+\[
+ 2.895322<B_4<2.895323,\qquad 3.375641<B_{13}<3.375642 .
+\]
+In particular the increments $\Delta_n=a_n-a_{n-1}$ are positive and strictly increasing. The best constants are the indicated finite-degree values, not their rounded decimal approximations. No unimodality of $B_n$ is asserted.
+
+\labelled{Meaning of the bound} Differentiation compares one collision with the next. Theorem 1 instead compares two successive gaps: for each $n\ge4$,
+\[
+ \frac{B_4}{n^{3/2}}\le \Delta_{n+1}-\Delta_n
+ \le\frac{B_{13}}{n^{3/2}} .
+\]
+The positive lower bound determines which two degrees constrain every shifted stability threshold. The upper bound quantifies how fast the gaps can grow.
+
+\newpage
+\subtitleline{1a}{Optimal shifts from any starting degree}
+Let $\lambda_n$ be the largest $|\lambda|$ for which the monic polynomial
+\[
+ H_{n,\lambda}(z)=\exp\left(-\frac{\dd_z^2}{2n}-\frac{\lambda\dd_z^3}{3n^2}\right)z^n
+\]
+has all zeros real, counting multiplicity. The exponential is a finite sum on polynomials. For $d<n$ define $L_n(d)=\sqrt{(n-d)/n}\,\lambda_n$.
+
+\labelled{Corollary 2 (unique first comparison)} Fix an integer $r\ge3$. The supremum of shifts $d<r$ for which $(L_n(d))_{n\ge r}$ strictly decreases is
+\begin{equation}
+ d_{r+1}=r-\frac{a_r}{a_{r+1}-a_r}.
+ \label{eq:shift}
+\end{equation}
+Every $d<d_{r+1}$ works. At $d=d_{r+1}$ only $L_r=L_{r+1}$ ties; all subsequent inequalities are strict. For $d_{r+1}<d<r$ the first step increases.
+
+\emph{Proof.} For $\lambda\ne0$, take the real cube root $\ell^3=-n^2/(4\lambda)$. Substitution into \eqref{eq:family} gives
+\[
+ H_{n,\lambda}(z)=\ell^{-n}P_n(\ell z,-\ell^2/(2n)).
+\]
+As $|\lambda|$ increases, the heat parameter runs from $-\infty$ to $0$. At $\lambda=0$ we have a rescaled Hermite polynomial. By Section 2, real-rootedness for $\lambda\ne0$ is equivalent to $-\ell^2/(2n)\le q_n$. Thus
+\[
+ \lambda_n^2=\frac{4n}{27a_n},\qquad L_n(d)^2=\frac{4(n-d)}{27a_n}.
+\]
+For $n>r$, the inequality $L_{n-1}(d)>L_n(d)$ is equivalent to
+\[
+ 0<(n-1-d)a_n-(n-d)a_{n-1}=\Delta_n(d_n-d),
+ \qquad d_n=n-1-\frac{a_{n-1}}{\Delta_n}.
+\]
+Since $d_n=n-a_n/\Delta_n$, subtraction gives
+\begin{equation}
+ d_{n+1}-d_n=\frac{a_n B_n}{n^{3/2}\Delta_n\Delta_{n+1}}>0 .
+ \label{eq:shiftstep}
+\end{equation}
+Hence $d_{r+1}<r$ is the unique smallest comparison threshold. \done
+
+\labelled{Example} At $q=-3c/8$, writing $a=c^3$, the cubic and quartic discriminants are respectively
+\[
+ \frac{27}{16}(27a-4),\qquad \frac{27}{4}(729a^2-432a-64).
+\]
+Their positive zeros are $a_3=4/27$ and $a_4=8(1+\sqrt2)/27$. Thus $d_4=(22-2\sqrt2)/7$ is the sharp shift for the sequence beginning at 3.
+
+\labelled{Converse} Given positive increments, a unique first tie for \emph{every} start $r=n-1$ requires the next comparison to be strict at $d_n$. This says $d_{n+1}>d_n$, hence $B_n>0$ by \eqref{eq:shiftstep}. Allowing further ties would give only weak convexity.
+
+
+\newpage
+\subtitleline{1b}{The finite peak and the infinite tail}
+The scale $n^{3/2}$ separates the peak from the overall decay of the second difference. Near its maximum the scaled difference changes very little:
+\[
+ B_{12}\simeq3.3748002,\qquad B_{13}\simeq3.3756411,\qquad
+ B_{14}\simeq3.3751274.
+\]
+The separation of degrees 13 and 14 is about $0.000514$. We compare rational enclosures, not a fitted curve.
+
+\medskip
+\begingroup
+\centering
+\setlength{\unitlength}{1pt}
+\input{curvature-plot.tex}\par
+\endgroup
+{\small\color{muted}\textbf{Figure 1.} Scaled second difference $B_n$ versus center degree $n$. Left: all 1,021 finite centers on a logarithmic degree axis. Right: consecutive degrees on linear axes with an enlarged vertical scale. The larger marks identify the two extrema. The points are illustrative; Sections 3 and 6 prove the comparisons.\par}
+
+\medskip
+\labelled{Background} The family in \eqref{eq:family} is the three-variable Hermite family at $(y,q,1/12)$ \cite{Raza}, also a specialization of the Heat--Airy polynomials \cite{Airy}. Its operator, recurrence and derivative rule are classical \cite{Douak,Horozov}. The preceding Jensen paper \cite{Ollett} treats a local limit and the order of real collisions at fixed degree. Here the polynomial is exact and the degree varies. There is no assumption about the zeros of a zeta function.
+
+Rolle's theorem orders collapse times under differentiation; compare \cite[Thm.~2.2(b)]{Eriksson}. This orders the $a_n$ but does not order their increments. Appendix A gives a heat-flow example with the same cubic logarithmic coefficient and the same top-pair ordering in three successive degrees, yet with negative curvature.
+
+\labelled{Proof strategy} Section 3 certifies finite contacts. For the tail we interpolate in real degree, identify the first contact at each integer by induction, and integrate a bound on the second derivative (Sections 4--6). Sections 7--10 justify the uniform interval estimates used in this argument. This method avoids taking second differences of an uncontrolled asymptotic error.
+
+\newpage
+
+\heading{2}{Which root is the first contact?}
+\labelled{Lemma 3 (first loss)} For $n\ge3$, $P_n$ is real-rooted exactly for $q\le q_n$, and at $q_n$ it has a unique double root, the rightmost root. For $q_2=0$ we have $q_n<q_{n-1}$.
+
+\emph{Proof.} Differentiating the generating function gives $P_{n,q}=P_n''$, $P_n'=nP_{n-1}$, where primes are spatial derivatives, and
+\begin{align*}
+ P_{j+1}&=yP_j+2qjP_{j-1}+\tfrac14 j(j-1)P_{j-2},\\
+ 0&=\tfrac14 P_n'''+2qP_n''+yP_n'-nP_n .
+\end{align*}
+Take $P_0=1$ and zero for negative indices. There is no triple root, by uniqueness for the third-order linear equation. At a real double root, $P_{n,q}=P_n''\ne0$, so locally the zero set is a graph $q=q(y)$ with $q'=0$ and $q''=-1$. Thus pairs leave the line and cannot re-enter as time increases.
+
+Under $y=\sqrt{-2q}\,z$ and monic normalization, the limit as $q\to-\infty$ is the probabilists' Hermite polynomial. Its roots are simple and real by the recurrence $H_{j+1}=zH_j-jH_{j-1}$ and interlacing, so the same holds initially. At $q=0$, both the sum and the sum of squares of the roots vanish, but the cubic generating term makes $P_n\ne y^n$ for $n\ge3$. The discriminant is a nonzero polynomial in $q$, so the first loss is at some $q_n<0$ and real-rootedness holds exactly up to and including this time.
+
+\labelled{Orientation} For $q<0$, set $c=-8q/3$ and $f=e^{-cy}P_n$. Conjugation gives Hanan's identity \cite[eqs.~(2.2), (5.7)]{Hanan} in the form
+\[
+ E=\tfrac14ff''-\tfrac18(f')^2+\tfrac12(y-3c^2/4)f^2,\qquad
+ E'=(n+1/2+c^3/2-cy)f^2.
+\]
+At any root $E\le0$, with equality for a double root. Since $E(+\infty)=0$, $E$ is strictly positive at and to the right of the sign switch of its derivative's affine factor. To the left it is strictly increasing (isolated zeros of $f$ do not affect strictness). A double root must therefore be unique and rightmost. In particular at $q_n$ all other roots are distinct and smaller.
+
+Put $q_2=0$. At $q_n$, Rolle interlacing and the double root account for all $n-1$ roots of $P_{n-1}$, each simple. Thus $q_n<q_{n-1}$ and the contact point is the top root of $P_{n-1}$. \done
+
+For all $q<q_{n-1}$ denote this top root by $z(q)$. Then
+\[
+ M_n(q)=P_n(z(q),q),\qquad M_n'(q)=P_n''(z(q),q)>0.
+\]
+Indeed $P_{n-1}$ is monic with simple real roots and positive top derivative. Consequently $q_n$ is the unique zero of $M_n$. Moreover $z'=-P_{n-1}''/P_{n-1}'$ along the branch: this is minus twice the sum of the reciprocal distances to the other roots, hence negative. These two signs will certify the finite root brackets.
+
+\newpage
+\heading{3}{Exact signs in degrees 3 through 1,025}
+\labelled{Finite certificate} We bracket the minimum value $M_n$ from Section 2 at two trial times. The data in \texttt{brackets.csv} are untrusted integers $(n,N,Y)$, one row per degree in order. Set $D=2^{48}$, $W=4096$, and define
+\[
+ c_\pm=(N\pm1)/D,\qquad l=(Y-W)/(2D),\quad u=(Y+W)/(2D).
+\]
+The file \texttt{finite.py} checks $c_->0$ and that the successive $c$ brackets are disjoint in increasing order. Inductively both associated $q$ values are below $q_{n-1}$.
+
+\labelled{Integer recurrence} For $C_0=N\pm1$ and $V=Y\pm W$, take $q=-3C_0/(8D)$ and $y=V/(2D)$. Evaluate
+\[
+ A_j=(2D)^j P_j(y,q),\quad
+ A_{j+1}=V A_j-3j C_0 D A_{j-1}+2j(j-1)D^3 A_{j-2}.
+\]
+The initial data are $A_0=1$, $A_{-1}=A_{-2}=0$. For both choices of $C_0$ the checks at $l$ are $A_j>0$ through $j=n-2$ and $A_{n-1}<0$; at $u$ the check is $A_{n-1}>0$. The Appell derivative identity makes every Taylor coefficient of $P_{n-2}$ at $l$ positive. Hence $P_n$ is strictly convex to the right of $l$, and $z(q)$ lies in $(l,u)$.
+
+At $c_-$, using the tangent at $u$ gives the certified lower bound
+\[
+ (2D)^nM_n(q)\ \ge\ A_n(u)-2Wn A_{n-1}(u)>0 .
+\]
+At $c_+$, $(2D)^n M_n(q)\le A_n(u)<0$. Section 2 now gives $c_-<c_n<c_+$. The monotonicity of $z$ also encloses the actual contact ordinate in $(l,u)$.
+
+\labelled{Curvature} Cube the endpoints, upper for the central term and lower for its neighbors to get a strict lower bound, the reverse for an upper bound. Writing $L_n^*,U_n^*$ for the bounds on $a_n$, the lower endpoint is $L_{n+1}^*-2U_n^*+L_{n-1}^*$. The smallest lower bound for the 1,021 second differences exceeds $0.00009405$. Since they are positive, multiplying their squared bounds by $n^3$ compares the $B_n$ by integers alone. Every competing lower bound exceeds the upper bound at 4; every competing upper bound is below the lower bound at 13. The decimal intervals in Section 1 are also checked by squaring.
+
+\labelled{Anchor for the infinite range} At $n=1024$ change coordinates by
+\[
+ s=24-3c/2,\qquad x=2(y-192+8s).
+\]
+All four rectangle corners satisfy $|x+1.738|<1/1024$, $|s-0.78|<1/2048$. These are exact rational inequalities. The last row, $n=1025$, is needed to cover center $1024$; it is not used to start the induction.
+
+\newpage
+\heading{4}{Interpolation in the degree}
+For real $m\ge1024$ write
+\[
+ C=(4m)^{1/3},\quad \eps=C^{-3/4}\le1/8,\quad
+ q=-3C/8+sC^{-1/2},\quad y=3C^2/4-2sC^{1/2}+xC^{-1/4}.
+\]
+Take the segment from $1$ to $i$ followed by the unit arc to $-1$ in the upper half-plane. Use the continuous logarithm starting at zero. Define
+\begin{align*}
+ \phi(t)&=\tfrac34(t-1)-\tfrac38(t^2-1)+\tfrac1{12}(t^3-1)-\tfrac14\log t,\\
+ G(x,s,\eps)&=\im\int_{1\to i\to-1}
+ \exp\{\eps^{-4}\phi(t)+s\eps^{-2}(t-1)^2+x\eps^{-1}(t-1)\}
+ \frac{dt}{\eps t}.
+\end{align*}
+At a positive integer $m$ complete the contour with the reversed conjugate path. Its winding about zero is one; the full integral is twice $i$ times the imaginary part. Cauchy's formula after $u=Ct$ gives exactly
+\[
+ G=\pi C^{m+3/4}e^{-yC-qC^2-C^3/12}P_m(y,q)/m!.
+\]
+In particular the sign is unchanged, and $G=G_x=0$ means a multiple polynomial root. No claim about polynomial zeros is needed for noninteger degree. For positive $\eps$, $G$ is smooth and $G_s=G_{xx}$ by differentiation.
+
+\labelled{Lemma 4 (interval enclosure)} The certificate in Sections 7--10 gives a smooth solution $x(\eps),s(\eps)$ of $G=G_x=0$ for $0<\eps\le1/8$. On this solution,
+\[
+ |x+2|<0.45,\quad |s-0.75|<0.10,\quad
+ |s'|<2,\quad |x'|<12,\quad |s''|<64
+\]
+with derivatives in $\eps$. With $x$ fixed at the solution, $G_{xx}>0$ from $s-1/64$ through $s$.
+
+Specifically, one also has $2.905<\mathcal K<3.36$ for
+\[
+ \mathcal K=w\left[2\alpha\eps^2(2s+\eps s')^2+
+ w(4s-\eps s'-\eps^2s'')\right],\quad
+ \alpha=8/3,\quad w=1-\alpha\eps^2s .
+\]
+The last parameter interval has a uniqueness box of radii $1/128,1/256$ about a center satisfying the two anchor inequalities at the bottom of Section 3. Thus the box contains the finite anchor by the triangle inequality. Since $C=16$ at $m=1024$, the two coordinate changes are inverses. The interval solution and the finite first contact coincide there.
+
+\labelled{Why identification matters} An arbitrary double zero in higher degree could be a later collision with some pairs already off the line. Section 5 rules this out using an interval of fixed sign, without assuming an asymptotic location for the first collision.
+
+\newpage
+\heading{5}{Propagating the correct double root}
+\labelled{Lemma 5 (root identification)} At every integer $m\ge1024$, the solution of Lemma 4 gives the first collision of $P_m$.
+
+\emph{Proof.} Write $Q(C),Y(C)$ for $q,y$ in Section 4 along the certified branch. Let $C_m=(4m)^{1/3}$ and $\eps_m=C_m^{-3/4}$. Differentiation gives
+\begin{align*}
+ Q_C&=-\tfrac38-C^{-3/2}\left(\tfrac{s}{2}+\tfrac34\eps s'\right),\\
+ Y_C&=\tfrac32 C-C^{-1/2}\left(s-\tfrac32\eps s'\right)
+       -C^{-5/4}\left(\tfrac x4+\tfrac34\eps x'\right).
+\end{align*}
+Since $C\ge16$, the bounds on the previous page imply
+\[
+ -0.40<Q_C<-0.35,\qquad Y_C>1.45C .
+\]
+For example, the two absolute losses from $3C/2$ are at most
+$1.225C^{-1/2}+1.738C^{-5/4}$. Also $C_{m+1}-C_m\le4/(3C_m^2)$, whence
+\[
+ 0<C_m^{1/2}[Q(C_m)-Q(C_{m+1})]
+ <\frac{1.6}{3C_m^{3/2}}<\frac1{64}.
+\]
+
+\labelled{Induction} Suppose $Q(C_m)=q_m$ and $Y(C_m)$ is its double top root, as proved at $1024$. For $Q(C_{m+1})\le q\le q_m$ consider the moving test point in degree $m$
+\[
+ Z_m(q)=Y(C_m)-2 C_m(q-q_m).
+\]
+In that degree's coordinates this fixes $x=x(\eps_m)$ and changes $s$ by exactly $C_m^{1/2}(q-q_m)$. Since $G_s=G_{xx}>0$ on the certified strip and $G=0$ at the upper endpoint,
+\[
+ P_m(Z_m(q),q)<0\qquad (Q(C_{m+1})\le q<q_m).
+\]
+Just below $q_m$ precisely one root is to the right of $Z_m$: all roots other than the splitting pair are strictly to the left by continuity, and the sign forces an odd number on the right. Throughout the half-open interval all roots remain simple and real, and the strict sign prevents any crossing of the test point. Thus exactly one stays on its right.
+
+Now $Y_C+2C_m Q_C>1.45C-0.8C_m>0$ on $[C_m,C_{m+1}]$. Integration gives $Y(C_{m+1})>Z_m(Q(C_{m+1}))$. The next candidate is a double root of $P_{m+1}$, hence a root of $P_m$ at that time. It must be the unique one to the right, the top root. Thus $M_{m+1}(Q(C_{m+1}))=0$. Section 2 identifies $q_{m+1}$ and its contact point. This proves the induction, including the root label. \done
+
+\newpage
+\heading{6}{Curvature without differencing a remainder}
+\labelled{Proof of Theorem 1} For real $m\ge1024$ let $\alpha=8/3$, $w=1-\alpha\eps^2s(\eps)$ and $h=w^3$. By Section 5 the function
+\[
+ A(m)=(-8Q(C_m)/3)^3=4m h(\eps),\qquad \eps=(4m)^{-1/4}
+\]
+takes exactly the values $a_m$ at integer arguments. Here $d\eps/dm=-\eps/(4m)$, so
+\[
+ A'=4h-\eps h',\qquad A''=\frac{\eps}{4m}(\eps h''-3h').
+\]
+Primes on $h,w,s$ are in $\eps$. Substituting $w'=-\alpha\eps(2s+\eps s')$ and $\eps w''-3w'=\alpha\eps(4s-\eps s'-\eps^2s'')$ yields
+\[
+ \boxed{\displaystyle m^{3/2}A''(m)=
+ w\left[2\alpha\eps^2(2s+\eps s')^2+w(4s-\eps s'-\eps^2s'')\right].}
+\]
+Even the coarse bounds in Section 4 suffice for strict convexity: $w>0$ and the last parenthesis exceeds $4(0.65)-2/8-64/64=1.35$. For the sharp extrema the interval calculation in Section 10 checks on every panel
+\[
+ 2.905<m^{3/2}A''(m)<3.36 .
+\]
+For every integer $n\ge1025$ the entire interval $[n-1,n+1]$ lies in the interpolation range. Integrating twice with the triangular weight, of integral one, gives
+\[
+ B_n=n^{3/2}\int_{-1}^{1}(1-|v|)A''(n+v)\,dv .
+\]
+Consequently
+\[
+ 2.90<2.905(1025/1026)^{3/2}<B_n
+ <3.36(1025/1024)^{3/2}<3.37 .
+\]
+Together with the finite signs this proves \eqref{eq:sharp} and both equality cases, subject to Lemma 4 proved below. \done
+
+\labelled{Corollary 6 (limits)} Bounded $s'$ gives $s_0=\lim_{\eps\downarrow0}s(\eps)>0$. The boxed formula and bounded $s',s''$ imply $B_n\to4s_0$ by the same integral. Also $A(m)=4m-16s_0\sqrt m+O(m^{1/4})$ and, directly from $4h-\eps h'$, $A'(m)=4-8s_0/\sqrt m+O(m^{-3/4})$. Integrating the latter over a unit interval and substituting in Section 1 gives
+\[
+ d_n\sim 2s_0\sqrt n,\qquad d_{n+1}-d_n\sim s_0/\sqrt n.
+\]
+In particular $\lambda_n\to1/\sqrt{27}$. This agrees with the third-cumulant endpoint in \cite[Cor.~2.5 and p.~5]{CG}; we do not use a limiting law to infer any finite-degree inequality.
+
+\newpage
+\heading{7}{A finite table for the contour integral}
+\labelled{Proof of Lemma 4, part I} We first reduce the integral to a polynomial with a rigorously bounded error. Throughout use $0<\eps\le1/8$, $|x+2|\le0.45$, $|s-3/4|\le0.10$. We approximate $\dd_\eps^a\dd_x^bG$ for $0\le a\le2$, $0\le b\le4$. Other derivatives used below follow from $G_s=G_{xx}$.
+
+On the segment put $\omega=e^{3\pi i/4}$, $v=\omega r=(t-1)/\eps$, $0\le r\le R=\sqrt2/\eps$. Since $\phi'(t)=(t-1)^3/(4t)$, its integrand in $dr$ becomes
+\[
+ \omega e^{xv+sv^2}K(\eps v,v),\quad
+ K(h,v)=\frac{\exp(v^4 F(h))}{1+h},\qquad
+ F(h)=\int_0^1\frac{u^3\,du}{4(1+uh)}.
+\]
+In particular $v^4=-r^4$. For $|h|<1$, expand
+$K=e^{v^4/16}\sum_{j\ge0}p_j(v^4)h^j$. Logarithmic differentiation gives $p_0=1$ and
+\[
+ j p_j(z)=\sum_{\ell=1}^j(-1)^\ell
+ \left(1+\frac{\ell z}{4(\ell+4)}\right)p_{j-\ell}(z).
+\]
+Put $h_k(A,B)=[z^k]e^{Az+Bz^2}$, computed by $k h_k=A h_{k-1}+2B h_{k-2}$ from $h_0=1,h_{-1}=0$. With
+\[
+ I_b=\im\int_0^\infty \omega v^b e^{v^4/16-2v+3v^2/4}\,dr ,
+\]
+the approximation to $\dd_x^b G$ used in \texttt{continuum.py} is
+\[
+ \sum_{k=0}^{143}h_k(x+2,s-3/4)\sum_{j=0}^{79}\eps^j
+ \sum_{\ell=0}^j [z^\ell]p_j(z)\, I_{k+b+j+4\ell}.
+\]
+Differentiate only the $\eps^j$ factor for the requested $\eps$ derivatives. The true ray is first truncated in $j$ on $[0,6]$; only this finite polynomial is then extended to infinity. No convergent series outside its disc is assumed.
+
+\labelled{Moment seeds} Write $D_b(d)=\int_0^\infty r^b e^{-r^4/d}\,dr
+=d^{(b+1)/4}\Gamma((b+1)/4)/4$. For $b=0,1,2$, sum
+\[
+ \sum_{i=0}^{1399} h_i(-2,3/4)\sin(3\pi(i+b+1)/4)D_{i+b}(16).
+\]
+Doubling the Taylor variable majorizes the omitted terms by $2^{-1400}e^{106}D_b(32)<2^{-1000}$, since $4r+3r^2\le8+3.5r^2\le106+r^4/32$. Add this radius to each seed. Integration by parts gives $I_{j+3}=8I_j-6I_{j+1}-4jI_{j-1}$ (for $j=0$ omit the last term; the boundary term is real). All errors propagate in interval arithmetic.
+
+\newpage
+\heading{8}{Short segment and extension errors}
+\labelled{Part II} All bounds are absolute for each requested partial derivative. Let $J=80$, $K_0=144$ and $c=7/4$. Since $v^2$ is imaginary,
+$|e^{xv+sv^2}|\le e^{cr}$. Use the following simple tail rule. For
+\[
+ T(r)=r^p\exp(-r^4/d+ar+br^2),\qquad
+ \kappa=4r_0^3/d-a-2br_0-p/r_0,
+\]
+if $\kappa>0$ and $12r_0^2/d>2b$ with $p\ge0$, then $\int_{r_0}^\infty T(r)\,dr\le T(r_0)/\kappa$ by concavity of $\log T$. This is \texttt{tangent} in \texttt{errors.py}.
+
+\labelled{Cauchy bound} On $|h|=15/16$, $\re(1+uh)^{-1}\ge1/2$ for $0\le u\le1$. Hence $\re F(h)\ge1/32$ and the $j$th coefficient of $K$ has modulus at most $16(16/15)^j e^{-r^4/32}$. After multiplication by $(\eps v)^j$ and at most two $\eps$ derivatives the bound is
+\[
+ 16\cdot64\max(1,j^2)(2r/15)^j e^{-r^4/32}.
+\]
+The estimate uses $\eps^{j-a}\le8^{a-j}$ when $j\ge a$ and zero derivative otherwise.
+
+\labelled{Omitted $j$ on $[0,6]$} Here $2r/15\le4/5$. Summing $(J+i)^2(4/5)^i$ for $i\ge0$ gives $5J^2+40J+180$. Since $cr\le6+r^4/160$ and $r^b\le1+r^4$, the integrated error is bounded by
+\[
+ 16\cdot64 e^6 (5J^2+40J+180)(2/15)^J
+ [D_J(40)+D_{J+4}(40)].
+\]
+
+\labelled{Extension of the truncated $j$ sum} For $r\ge6$ and $0\le j<J$,
+$(2r/15)^j\le(4/5)^j(r/6)^J$. The sum of $\max(1,j^2)(4/5)^j$ over $j\ge0$ is 181. The extension error is therefore bounded by
+\[
+ 16\cdot64\cdot181\int_6^\infty r^4(r/6)^J \exp(-r^4/32+cr)\,dr.
+\]
+
+\labelled{Taylor tail in $k$} Doubling the Taylor variable in $h_k$ costs $\exp(0.9r+0.4r^2)$ and gains $2^{-K_0}$. The base linear exponential costs at most $e^{cr}$. The resulting error is bounded by
+\[
+ \frac{16\cdot64 J^3}{2^{K_0}}\int_0^\infty(1+r^4)(1+(2r/15)^J)
+ e^{-r^4/32+2.65r+0.4r^2}\,dr.
+\]
+Up to 8 discard the negative exponent and use the endpoint upper bounds. Beyond 8 replace the product by $4r^4(2r/15)^J$ and use the tail rule.
+
+\newpage
+\heading{9}{True ray, moving endpoint and arc}
+\labelled{Part III} For $0\le z\le\sqrt2$ put $f(z)=\re(1+z\omega)^{-1}=(1-z/\sqrt2)/(1-\sqrt2 z+z^2)$. This increases up to $\sqrt2-1$ then decreases. For $0\le\eps r\le1$, $f(u\eps r)$ is at least $1,3/4,1/2$ on the nested ranges $u\le0.7,0.85,1$, respectively. Thus
+\[
+ \re F(\eps v)\ge\frac{1/2+(0.7^4+0.85^4)/4}{16}>\frac1{24}.
+\]
+For $1\le z=\eps r\le\sqrt2$ we use $1/48$. Indeed, $16\re F(z\omega)=4z^{-4}\int_0^z u^3f(u)\,du$ is decreasing there: $f(z)$ is minimal on $[0,z]$. At $z=\sqrt2$, $\phi(i)=(\sqrt2\omega)^4 F(\sqrt2\omega)$ has real part $-1/12$.
+
+\labelled{True tail} Since $|1+u\eps v|\ge1/\sqrt2$,
+$|F^{(j)}(\eps v)|\le j!2^{(j+1)/2}/[4(4+j)]$.
+For $r\ge6$ the first two log derivatives of $K$ in $\eps$ have absolute values bounded respectively by $r^5$ and $r^6$: use $v^5F'-v/(1+\eps v)$ and $v^6F''+v^2/(1+\eps v)^2$. Thus $|\dd_\eps^a K|\le16 r^{10}\exp(-r^4\re F)$. The zone $\eps r\ge1$ requires $r\ge8$, so the error for the integrated partial derivatives beyond 6 is at most
+\[
+ 16\int_6^\infty r^{14}e^{-r^4/24+cr}\,dr+
+ 16\int_8^\infty r^{14}e^{-r^4/48+cr}\,dr .
+\]
+
+\labelled{Endpoint and arc} Put $U=\eps^{-1}\ge8$ and $E=\exp(-U^4/12+2.45U)$. On the arc, $z=\re t\in[-1,0]$ gives $\re\phi=-1/12+z/2-3z^2/4+z^3/3$, $\re(t-1)^2\le-4z$. The exponential is bounded by $E$ since the exponent's real part is at most $\log E+z(U^4/2-3.4U^2-2.45U)\le\log E$. With $|\phi|\le5$, the arc integrand after $b$ spatial derivatives is bounded by $16 U^5 E$; its first two log derivatives in $\eps$ are bounded by $40U^5,140U^6$. The arc length is $\pi/2$.
+
+At $R=\sqrt2 U$ let $g$ be the ray integrand including $v^b$. Then $|g|\le2R^4 E$, $|g_\eps|\le 2R^9 E$, $|g_r|\le2R^7 E$. The second estimate uses the first log bound above. For the third, $t=i$ at $r=R$ and $\phi'(t)=(t-1)^3/(4t)$ give
+\[
+ \left|\frac{g_r}{g}\right|
+ =\left|\frac bR+\omega\left(x+2sv+\frac{v^3}{4t}-\frac{\eps}{t}\right)\right|
+ \le\frac4R+2.45+1.7R+\frac{R^3}4+\eps<R^3 .
+\]
+Differentiating the ray integral adds the endpoint terms
+\[
+ gR',\qquad 2g_\eps R'+g_r(R')^2+gR'',\qquad
+ |R'|\le2U^2,\quad |R''|\le4U^3 .
+\]
+ The arc and all endpoint costs together are below $10^{10} U^{22} E$, decreasing for $U\ge8$ by log differentiation. This includes the effect of varying the contour endpoint twice.
+
+\newpage
+\heading{10}{Checking existence, derivatives and overlap}
+\labelled{Part IV. Uniform budget} The outward bounds in \texttt{errors.py} for Sections 8 and 9, rounded up, are $2.08\,10^{-8}$ (short segment), $2.00\,10^{-6}$ (extension), $2.87\,10^{-8}$ (Taylor in the coordinates), $5.04\,10^{-9}$ (true ray), and $1.39\,10^{-110}$ (arc and endpoint). The sum before display rounding is below $2.053\,10^{-6}$. The checker adds $10^{-4}$ to each derivative radius, on top of all table arithmetic and seed errors. It uses Arb balls at 1,152 bits for the table, then 136 bits for evaluation. Only $\eps>0$ is needed: including zero in a polynomial interval bound safely covers the open end.
+
+\labelled{Existence} Divide $[0,1/8]$ into 512 equal closed panels. A Newton prediction at the midpoint supplies a point $z_0=(x_c,s_c)$ for each panel. Take radii $r_x=1/128$, $r_s=1/256$ and the max norm after dividing each coordinate by its radius. For $F=(G_x,G)$ the Jacobian and approximate inverse used are
+\[
+ DF=\begin{pmatrix}H&L\\G_x&H\end{pmatrix},\quad H=G_{xx},\ L=G_{xxx},
+ \qquad V=\begin{pmatrix}b&a\\0&b\end{pmatrix}.
+\]
+Here $b$ is the reciprocal of the midpoint of the center enclosure for $H$ and $a$ is minus the corresponding midpoint for $L$ times $b^2$. One may choose these as exact reals within their computed balls. For $D=\operatorname{diag}(r_x,r_s)$ each component of
+\[
+ |D^{-1}VF(z_0)|+|D^{-1}(I-VDF)D|\binom11
+\]
+is verified less than $1/2$, with componentwise absolute values and the Jacobian on the full box. Thus $z\mapsto z-VF(z)$ is a strict contraction into the inner half for every parameter in the panel. Neighboring centers differ by less than half a radius per coordinate, so uniqueness joins their roots at the common endpoint. The positive bound for $H$ gives smoothness by the implicit function theorem. The separate vertical test uses the entire outer box extended downward in $s$ by $1/64$.
+
+\labelled{Derivatives} In the inner box evaluate the following identities at the solution, using $G_x=0$ and $G_s=H$:
+\[
+ s'=-G_\eps/H,\quad x'=-(G_{x\eps}+Ls')/H,\quad
+ s''=(x')^2-\frac{G_{\eps\eps}+2G_{xx\eps}s'+G_{xxxx}(s')^2}{H}.
+\]
+The last follows by twice differentiating $G=0$ and eliminating the mixed $x'$ terms with the differentiated $G_x=0$. These enclosures check Sections 4 and 6. The computed outer inclusion ratios are below $0.457,0.250$, the extended-strip $H$ exceeds $2.16$, and $2.9143<\mathcal K<3.1732$. This completes Lemma 4. \done
+
+\newpage
+\heading{A}{Why top-pair ordering does not suffice}
+The sign in Theorem 1 is not a consequence of the heat equation, the Appell derivative chain and top-pair ordering alone. The following example preserves those properties through three consecutive degrees, and can be normalized to the same cubic term. Its logarithmic generator also contains fourth and fifth powers.
+
+\labelled{Proposition A.1} For a heat-evolving Appell sequence the first collisions in degrees $3,4,5$ may all involve the two largest real roots and satisfy $q_5<q_4<q_3<0$, while $(-q_5)^3-2(-q_4)^3+(-q_3)^3<0$.
+
+\emph{Proof.} Start at $q_5=-131/20$ with
+\[
+ f(x)=(x-5)^2(x-4)x(x+14)=x^5-131x^3+810x^2-1400x .
+\]
+Put $t=q-q_5$, $F_5=e^{t\partial_x^2}f$, $F_4=F_5'/5$, $F_3=F_4'/4$. These are degrees 3 through 5 of the family generated by
+\[
+ \exp\left(xu+qu^2+\tfrac{27}2u^3-\tfrac{79483}{2400}u^4
+                         +\tfrac{3537}{40}u^5\right).
+\]
+All three polynomials have simple real roots before $t=0$. Indeed, reverse heat preserves reality by the coefficientwise limit of $(1-h\partial_x^2/k)^k$ for $h>0$: both linear factors preserve reality by interlacing. A multiple root of order $j\ge2$ at an earlier time would produce nonreal roots immediately afterwards. On the scale $\sqrt{\delta}$ after an increment $\delta>0$, the leading local polynomial is a nonzero multiple of $e^{\partial_x^2}x^j$, a rotated Hermite polynomial with at least one simple nonreal conjugate pair. This contradicts reality up to $t=0$.
+
+The quintic has just the double top root at $t=0$. The quartic then has one root in each of $(-14,0),(0,4),(4,5)$ and one at 5. Throughout $0\le t\le1/4$,
+\[
+ F_4(0,t)=12t^2-786t/5-280<0,\qquad
+ F_4(2,t)=12t^2-546t/5+348/5>0 ,
+\]
+where the second argument denotes elapsed time. At $t=1/4$ the quartic discriminant is $-3321109264364/3125$. Thus the first loss occurs strictly between the two times.
+
+At $t=0$ the opposite signs at 0 and 2 place the unique root in $(0,4)$ inside $(0,2)$. The intervals $(-\infty,0)$, $(0,2)$ and $(2,\infty)$ therefore contain one, one and two roots, respectively. Neither barrier can be crossed before or at first contact, so only the two largest roots can collide. Hence $-131/20<q_4<-63/10$.
+
+Finally $F_3=x^3+6qx+81$ has its double positive root at $(-q_3)^3=81^2/32$. This gives the claimed ordering and a curvature strictly below
+$(131/20)^3-2(63/10)^3+81^2/32=-112411/8000$.
+Replacing $F_j(x,q)$ by $s^{-j}F_j(sx,s^2q)$ with $s^3=162$ changes the cubic coefficient to $1/12$ and multiplies the curvature by $s^{-6}>0$. \done
+
+\newpage
+\heading{B}{Computation and reproducibility}
+The proof requires the two checks below and the analytic estimates in the text. The programs use no network services or external research data. The accompanying files are identified by SHA-256 hashes. The reference run used 64-bit Python 3.13.13, gmpy2 2.3.1 and python-flint 0.9.0.
+
+\labelled{Exact finite calculation} Run \texttt{python -B finite.py}. The program reads the integer numerators in \texttt{brackets.csv}, tests both ends of every first-contact bracket, checks the anchor by rational arithmetic and compares the squared bounds. The 1,023 input rows are witnesses, not trusted estimates. The optional \texttt{witness.py} uses numerical Newton iterations to recover them.
+
+\labelled{Infinite range} Run \texttt{python -B continuum.py}. This calls \texttt{errors.py} and uses Arb ball arithmetic for the analytic error bounds, moment table, contractions, overlaps, vertical strips and derivative estimates. The code uses 512 parameter intervals by default. It bounds the whole intervals, not just 512 sample values. Absolute error allowances apply separately to every derivative used.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Required & Certified enclosure or bound\\
+\midrule
+Uniform analytic error & $<10^{-4}$ & $<2.053\cdot10^{-6}$\\
+Two inclusion ratios & each $<1/2$ & $<0.457$, $<0.250$\\
+Extended strip $G_{xx}$ & $>0$ & $>2.16$\\
+$m^{3/2}A''(m)$ & $(2.905,3.36)$ & $(2.9143,3.1732)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\labelled{Additional checks} The optional \texttt{crosscheck.py} evaluates the original polynomial recurrence at three triples of consecutive degrees, starting at 1,024, 2,048 and 4,096. At three fixed coordinate pairs and spatial orders 0 through 4, it compares 135 values, 90 slopes and 45 factorial-scaled second divided differences with the interpolation enclosures. These tests share the arithmetic library and cannot replace the uniform proof. The figure is generated separately from the integer brackets. The optional \texttt{compare.py} checks the shift identities and the algebra in Appendix A using SymPy.
+
+\labelled{Trust boundary} The argument relies on the mathematical derivations, verifier implementations, interpreter and arithmetic libraries. It is not a proof-assistant formalization. Transcript agreement checks reproducibility; the inequalities, not the transcript strings, supply the proof. See the accompanying README for the full replay and an independent-review checklist.
+
+
+\newpage
+\phantomsection\pdfbookmark[1]{Contributions and references}{refpage}
+{\Large\bfseries\color{ink}Contributions and references\par}
+\medskip
+\labelled{Contributions} Martin Ollett initiated and directed the research programme and is the human author. OpenAI Codex developed the continuous-degree proof, the sharp curvature estimates and the example in Appendix A, implemented the verification programs and drafted the paper. ChatGPT and Dot assisted with earlier mathematical checks and literature comparisons. Dot checked the first-contact argument and differentiated bounds in an earlier draft and replayed its proof checkers. These are AI-assisted checks, not independent human peer review. Exact model versions were not recorded for all contributions. The author is responsible for the final claims.
+
+\labelled{Status} Research draft for independent review. The present proof does not assume the results of the earlier Jensen paper. The citations identify antecedents and context; no claim of historical priority is made.
+
+\begingroup
+\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}
+\bibitem{CG} G. P. Chistyakov and F. G\"otze.
+\href{https://arxiv.org/abs/1110.1527}{Characterization problems for linear forms with free summands}.
+arXiv:1110.1527. See Corollary 2.5 and the discussion on p.~5.
+\bibitem{Douak} K. Douak.
+\href{https://doi.org/10.1016/0377-0427(95)00211-1}{The relation of the $d$-orthogonal polynomials to the Appell polynomials}.
+\emph{J. Comput. Appl. Math.} \textbf{70} (1996), 279--295.
+\bibitem{Eriksson} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-0M50Y891ZT9MZR7P/}{Backward heat-flow collapse times of real-rooted polynomials: universal gap--Fisher--variance hierarchies, exact Dyson--Stieltjes trace laws, Hermite phase transitions, and hard-edge entire-function scaling}.
+AIRR.SCIENCE preprint, version 1, 29 November 2026.
+\bibitem{Hanan} M. Hanan.
+\href{https://msp.org/pjm/1961/11-3/pjm-v11-n3-p12-p.pdf}{Oscillation criteria for third-order linear differential equations}.
+\emph{Pacific J. Math.} \textbf{11} (1961), 919--944. See pp.~922 and 934.
+\bibitem{Airy} G. Hern\'andez-del-Valle.
+\href{https://arxiv.org/abs/2608.19434}{Heat--Airy transport of differential operators and moving boundaries}.
+arXiv:2608.19434 (2026), Theorem 3.3.
+\bibitem{Horozov} E. Horozov.
+\href{https://doi.org/10.3842/SIGMA.2016.050}{Automorphisms of algebras and Bochner's property for vector orthogonal polynomials}.
+\emph{SIGMA} \textbf{12} (2016), 050, Theorem 3.2.
+\bibitem{Ollett} M. Ollett.
+\href{https://github.com/Martin123132/cubic-jensen-collisions/blob/be10fdcb4ad79995dad96b933342e71a06799284/paper/Cubic-Jensen-collisions-v3.pdf}{Cubic Jensen limits and the order of real collisions}.
+Research draft, revision 3, 17 December 2026, Sections 4--5.
+\bibitem{Raza} N. Raza, U. Zainab, S. Araci and A. Esi.
+\href{https://doi.org/10.1186/s13662-020-03102-0}{Identities involving 3-variable Hermite polynomials arising from umbral method}.
+\emph{Adv. Difference Equ.} (2020), 640, equations (12)--(14).
+\end{thebibliography}
+\endgroup
+\label{end}
+\end{document}

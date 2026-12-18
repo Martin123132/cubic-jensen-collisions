@@ -24,3 +24,9 @@ The nine revision 3 files were checked against `Cubic-Jensen-referee-v3.zip` (SH
 The earlier `cubic-referee-packet.zip` (SHA-256 `60d3008c335fb5e5f99c6e1b5e6161ccf41242c0bcf6dae38798aaea6d140cda`) supplies the supplemental exact-algebra and cosine programs, their two records, and the historical source pins. The original archives are not required or mirrored.
 
 [SHA256SUMS](SHA256SUMS) covers these 14 imported files. It detects accidental changes relative to this snapshot; it is not a digital signature. Keep the imported files intact when testing. The project-level runner, workflow and documentation are maintained separately.
+
+## Companion paper, 18 December 2026
+
+[Draft 1.1](companion/) is a separate paper, not a revision of the Jensen manuscript. It makes the initial quartic root counts explicit in Appendix A. The [companion manifest](companion/SHA256SUMS) covers its 20 payloads. Its SHA-256 is `485f0376c89e1be2cccd0a446a340f8b74567210d5c89c4cc01123909d25b4c5`.
+
+All 21 files are preserved from the draft 1.1 review archive (archive SHA-256 `7d2d5e4716b11bfb579577868f539496438337d547c609745c5c0bbd784b7894`). The archive itself is not needed. [Verification and provenance](companion/README.md) identify the two earlier sets of checks.
