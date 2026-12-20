@@ -1,0 +1,388 @@
+Lean (version 4.34.0-rc2, x86_64-w64-windows-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0
+Checking Core.lean 41dba254f0f3c7895c957ed465b4b760dd8ae2ca5da562bef39cb16732942ff0
+CubicAppell.double_iff.{u_1} {K : Type u_1} [Field K] [CharZero K] (q a : K) (n : ℕ) :
+  eval a (P q (n + 2)) = 0 ∧ eval a (derivative (P q (n + 2))) = 0 ↔ ∀ (u v : K), jet q a u v (n + 2) = 0
+'CubicAppell.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.appell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.noTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.double_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Series.lean 334e35d7cdd292850cc5ee5b5d85fcbb49eb64782d0c714ea7b1c8dc1a4f9cb0
+'CubicAppell.exponential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Jets.lean bc372937ded627918eb7ca1ae2cad971e8c7cecb8a6f12e89f9e21aa132f6370
+'CubicAppell.Solves.jet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Solves.contact_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.single_jet_warning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounds.lean ebf9632828beb1cfe4f1303b6fb8f46835e0eabb15c6352a240142a29b77718e
+'CubicAppell.Construction.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Existence.lean a6f3f1a73f01bbfb7768ad1fb7efb33bf70ce28c1e76bb4ce4285f8c1b7c77a8
+'CubicAppell.entire_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.entire_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean 6f984cd2cf28b7062fa61fa4f4899ed32435cb7b03af482a18cecd19ce1e0ad5
+'CubicAppell.cubic_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.two_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicAppell.cubic_double_iff (q a : ℂ) (n : ℕ) :
+  cubic q (n + 2) a = 0 ∧ deriv (cubic q (n + 2)) a = 0 ↔ ∀ (f : ℂ → ℂ), Solves q f → iteratedDeriv (n + 2) f a = 0
+CubicAppell.cubic_second_ne {q a : ℂ} {n : ℕ} (hz : cubic q (n + 2) a = 0) (hd : deriv (cubic q (n + 2)) a = 0) :
+  deriv (deriv (cubic q (n + 2))) a ≠ 0
+CubicAppell.one_solution_is_not_enough :
+  cubic 0 2 1 = 1 ∧ ∃ f, Solves 0 f ∧ f 1 = 0 ∧ deriv f 1 = 1 ∧ iteratedDeriv 2 f 1 = 0
+'CubicAppell.cubic_double_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.cubic_second_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.one_solution_is_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Signs.lean 128876f5db1960a27a2e5f73a5f9decdf2c66b5c3cec7c495270a0f4f69c3c6d
+'CubicAppell.Edge.row_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ladder.lean 56225834a88e1e8b1e6322a9872c56042d25eaa4bd76947b43eca838b8d639ef
+'CubicAppell.Edge.H_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Edge.finite_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Descent.lean 01409556e9e939056a3fc01d11e52e95551e673ec717abbdc1ae5a9ea3d863e8
+'CubicAppell.Edge.all_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Edge.full_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Approx.lean e0d19ae6fcd469e48ebb4d1b0d8c3a1ab03e4711a9e1e43ba7e7878ac7d9ca45
+'CubicAppell.Edge.approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Limit.lean 556e2a26b42d8684bf9bf26db1ba6549b27e7b280e60638f0628f4e071fed308
+'CubicAppell.Edge.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exclusion.lean 14abd13ee1982d00fc285c5ee388b61bd6ef509dadd737d6e75c3918eb0afd83
+CubicAppell.entire_witness (q : ℝ) {a : ℂ} (ha : a.im ≠ 0) : ∃ f, Solves (↑q) f ∧ ∀ (j : ℕ), iteratedDeriv j f a ≠ 0
+CubicAppell.multiple_real (q : ℝ) (m : ℕ) (a : ℂ) (hz : cubic (↑q) m a = 0) (hd : deriv (cubic (↑q) m) a = 0) : a.im = 0
+CubicAppell.real_and_double (q : ℝ) (n : ℕ) (a : ℂ) (hz : cubic (↑q) (n + 2) a = 0)
+  (hd : deriv (cubic (↑q) (n + 2)) a = 0) : a.im = 0 ∧ deriv (deriv (cubic (↑q) (n + 2))) a ≠ 0
+'CubicAppell.entire_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.multiple_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.real_and_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary.lean d915986fd9c531dca8131bcbe0d9adfa3397f9580a57e3585c88bb88c18da69d
+'CubicAppell.Boundary.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.end_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strict.lean 248a77a61dd4cc30c4a1b628e4698662a9d2da7c7de799171943e7ee5e40f3e7
+'CubicAppell.Boundary.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.right_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.left_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ordering.lean 7cbe1d9259b1db5b679fd871f2747af75f1f678b30a4c754ce5be924a34109fa
+'CubicAppell.Boundary.past_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.no_root_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rightmost.lean 5dc96a486814145952463b314403e00149b250eede9b99f0bc6abc110019295c
+CubicAppell.collision_location (q : ℝ) (n : ℕ) (a : ℂ) (hz : cubic (↑q) (n + 2) a = 0)
+  (hd : deriv (cubic (↑q) (n + 2)) a = 0) :
+  a.im = 0 ∧
+    deriv (deriv (cubic (↑q) (n + 2))) a ≠ 0 ∧
+      ∀ (b : ℂ), cubic (↑q) (n + 2) b = 0 → b ≠ a → deriv (cubic (↑q) (n + 2)) b ≠ 0 ∧ (b.im = 0 → b.re < a.re)
+'CubicAppell.rightmost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.collision_location' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Heat.lean 1df02633631da0a86872cbc55e89aaae2c25a31c0ae0f064a5c76b82444345fc
+'CubicAppell.Event.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstOrder.lean e9fed8f443fd4044f5f8dbcfa01aa893da73561ff845f27b17d622a6a615c0ef
+'CubicAppell.Event.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.eval_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ContactFactor.lean a4b9e06dfd21a99b3934af5fad9bb2e1bc3e8b5140f4151f606dc540c3463efc
+'CubicAppell.Event.residual_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClockSimple.lean 4e28a19a7751bba74022e98142b281656701624e064afa865bdae6974557b95f
+'CubicAppell.Event.moving_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.clock_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Discriminant.lean b8db52902e6e81401148e21122e566768dab6d78d3e009b35c960e9872edc75d
+CubicAppell.discr_contact (t : ℂ) (n : ℕ) :
+  (P t (n + 2)).discr = 0 ↔ ∃ a, cubic t (n + 2) a = 0 ∧ deriv (cubic t (n + 2)) a = 0
+CubicAppell.real_event (q : ℝ) (n : ℕ) (hz : (P (↑q) (n + 2)).discr = 0) :
+  deriv (fun t => (P t (n + 2)).discr) ↑q ≠ 0 ∧
+    ∃ a,
+      cubic (↑q) (n + 2) a = 0 ∧
+        deriv (cubic (↑q) (n + 2)) a = 0 ∧
+          a.im = 0 ∧
+            deriv (deriv (cubic (↑q) (n + 2))) a ≠ 0 ∧
+              ∀ (b : ℂ), cubic (↑q) (n + 2) b = 0 → b ≠ a → deriv (cubic (↑q) (n + 2)) b ≠ 0 ∧ (b.im = 0 → b.re < a.re)
+'CubicAppell.Event.discr_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.discr_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.simple_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.real_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Division.lean 36b3d33f9f51a610bff63a75d052dfcaea40ef511ef14d1cb87575ae34a40c9f
+'CubicAppell.Split.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chart.lean a48f52943c6c83718f2bf3430254583cc34d52039e22d39cda8fff4856169070
+'CubicAppell.Split.inverse_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Branches.lean 820717987b477195b9764dc9ce477b746329c83ef70220505a6cbe4b1beb2ce7
+'CubicAppell.Split.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.parametrization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Directions.lean 573789dedec64f7e489665615edf45ecf047a97c34694ecc7ec41e353aa75ec4
+'CubicAppell.Split.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.gap_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pair.lean a777dc76cf87d7e8884ec7c3b9469a26c96a0704a81ca480ce562cf49a7a7627
+'CubicAppell.Split.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.both_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.conjugate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SplitHeat.lean 2814eb82635613caadb66b78e06460067e48c7e4b3e50add299145d12c7f0e29
+'CubicAppell.Split.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Splitting.lean 33f017b71782baa708ea78ba95ac7388a07f07e60b38c3f3f1f19e304c589266
+'CubicAppell.Split.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.real_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ray.lean 1dd08b9cdf7df39e076eba966341445299d40ec9c7a484451f7a6564f87a2067
+'CubicAppell.Split.rev_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.clear_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopPair.lean 53acb0fbf91d6250d33251c27ede01bc6f296d57232f40428a64eab5fede4e5b
+CubicAppell.Split.rightmost_split (q : ℝ) (n : ℕ) (he : (P (↑q) (n + 2)).discr = 0) :
+  ∃ a r δ b,
+    0 < r ∧
+      0 < δ ∧
+        cubic (↑q) (n + 2) ↑a = 0 ∧
+          deriv (cubic (↑q) (n + 2)) ↑a = 0 ∧
+            deriv (deriv (cubic (↑q) (n + 2))) ↑a ≠ 0 ∧
+              (∀ (z : ℂ), dist z ↑a < r → (cubic (↑q) (n + 2) z = 0 ↔ z = ↑a)) ∧
+                b 0 = ↑a ∧
+                  HasDerivAt b 1 0 ∧
+                    (∀ (h : ℝ), 0 < h → h < δ → Top (n + 2) q a r b h) ∧
+                      Rates b ∧ Tendsto (fun s => (b s - b (-s)) ^ 2 / (-s ^ 2 / 2)) (𝓝[≠] 0) (𝓝 (-8))
+'CubicAppell.Split.top_of_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.rightmost_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Jumps.lean 8f6c8f2366b73a1e2d37ab1598f57aae83512a645ca3982be4346158697115ad
+'CubicAppell.Census.cut_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Switch.lean bbb755f1c86eff982b11fe949d32e80da4f7cc2eef662e81ed38898b06508ea7
+'CubicAppell.Census.flag_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColdSigns.lean 8cb9817770ca842e2d166ff8d341f0eaa56c0020d14b436377ee24440c319a6d
+'CubicAppell.Census.cold_sturm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Family.lean 9962cdd3af1cab7d139e960e5323e14e23c6de7286e2cfc63b49ac1275112c71
+'CubicAppell.Census.W_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.W_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.in_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.val_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scale.lean 82003b28231d67b9d6d94e5b30d96af481a77525ca93acbe43650ca5a5b6f68f
+'CubicAppell.Census.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.scale_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.flag_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.flag_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ColdEnd.lean 4bb91c9bc5db6688f8de65ad3818c27389f33f98f1b3d8299a469be670d3f3df
+'CubicAppell.Census.cold_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.cold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.cold_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sturm.lean c7adc0d661dc3ca8fce35ccb1488f5b2df821e84a5914b3d6a1c704faa28a3d5
+'CubicAppell.Census.inter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.herm_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.herm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoints.lean d941d50e9320d8e47606db65013e65f98794dc4580464dab5c0131e6c7fb2b69
+'CubicAppell.Census.cold_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.cold_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.herm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Persist.lean d6599b4f6f1895b0283ab843b773f7e0a32cf30615687781b93f7fd03ceba76c
+'CubicAppell.Census.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Confine.lean 6b0a44da03091bdd498b2b9865deea7e4da96404f460abc7dd315e0aafee84e8
+'CubicAppell.Census.confine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boxes.lean e848dd6db4b456e0a85c28b633f30812aaf8d360ab90170dfde07833a036b6be
+'CubicAppell.Census.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.boxes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stable.lean f46e8ef48960444d0fe088c061bfe2889a70c1647882f79fa6be5786aec2c452
+'CubicAppell.Census.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.stable_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Events.lean af52bf78202923dbd20af362c7e7d990670e9ea1e1932ff5a5321faac317075b
+'CubicAppell.Census.finite_heats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.real_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.origin_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Far.lean 6c891283ae71c36b737718ca44b791933f53021b7150dee49ed7c4f9c310c1f9
+'CubicAppell.Census.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.far_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Outside.lean 284c2a1c85392f6dffd8209a671ee83e84c33272ba475d96b62fa9cb72dc1a9a
+'CubicAppell.Census.near_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DropPair.lean e21772c27daa8412499fe12c68d4f87ca3f7fe316c5aeb1d222948f262285e36
+'CubicAppell.Census.add_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.event_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conservation.lean 102aecb76332587ecd0f543cf17a1b34e88a0f4909865cf0c35da0ae84a7af51
+'CubicAppell.Census.score_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HeatCensus.lean 20fee795c96c0ccd59da11cac20b88566012705371ba0b964ebe518c0e5e396b
+CubicAppell.Census.heat_census (m : ℕ) :
+  {q | (P (↑q) m).discr = 0}.Finite ∧
+    {q | (P (↑q) m).discr = 0}.ncard = m / 2 ∧
+      {q | q < 0 ∧ (P (↑q) m).discr = 0}.ncard = m / 3 ∧
+        ((P 0 m).discr = 0 ↔ m % 3 = 2) ∧ {q | 0 < q ∧ (P (↑q) m).discr = 0}.ncard = m / 2 - m / 3 - delta m
+CubicAppell.Census.running (n : ℕ) (q : ℝ) :
+  ((rootsR (2 * q) 1 (n + 2)).card + if (P (↑q) (n + 2)).discr = 0 then 1 else 0) +
+      2 * {u | u < q ∧ (P (↑u) (n + 2)).discr = 0}.ncard =
+    n + 2
+'CubicAppell.Census.heat_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.running' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heat verified: 48 sources; 113 reports.
+Checking PowerPoly.lean 540da2a6c1ab94f5e2f474e1e57527539cd3b072e67b73a8c2d72b3ee176a6e5
+'CubicAppell.Census.at_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Q_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Q_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Q_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerScale.lean 75f1dcdae33b5b1fa99b6b4157375973865407f308b341ef7953bc2ff5083091
+'CubicAppell.Census.Q_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.res_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.disc_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.disc_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSeriesID.lean 30e63c7b455a1535d277a7cef1e16d6327f27cb2e623828a390344ad006e0b2f
+'CubicAppell.Census.Gen.exponential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Gen.power_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClockMap.lean 39b866f43d19c7fd0d4ec2d5ee7a9d921428fda3a91563336ee515f57ff888d3
+'CubicAppell.Census.time_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.tick_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.time_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HermTime.lean 8c393e1cc109b5761d8ae93b15cb209e92d63f3bec7d4e71cf1bb10fdd79a1f0
+'CubicAppell.Census.herm_discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.zero_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerCensus.lean e3033614286f4a7c35401e242732d635972ddb30c7427c9441d591c69591535b
+CubicAppell.Census.power_census (m : ℕ) (l : ℝ) (hm : 0 < m) (hl : l ≠ 0) :
+  {t | t ≠ 0 ∧ (power m ↑l ↑t).discr = 0}.Finite ∧
+    {t | 0 < t ∧ (power m ↑l ↑t).discr = 0}.ncard = m / 3 ∧
+      {t | t < 0 ∧ (power m ↑l ↑t).discr = 0}.ncard = m / 2 - m / 3 - delta m
+'CubicAppell.Census.power_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DiscForm.lean 7fa3a62b1513ca04d471a410e1bcba54997a478a466c2acae1bc140a4401c8fb
+'CubicAppell.Census.form_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.heatD_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.powerD_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.clock_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HeatOrder.lean 26e68ab21d4372751350502e6d03e20997ccf64c87931633f750e761bc584b8f
+'CubicAppell.Census.simple_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.exact_ord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.heat_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.powerD_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Origin.lean 132d93ab3e8a93c0d33401bf57fa47472078a219703c2c676f8e596ad381b4b3
+'CubicAppell.Census.origin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.origin_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSimple.lean 0557e32362e7444a606aad213630b8c7b79b165953ffaeb248170b31218e100a
+'CubicAppell.Census.power_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Degree.lean edef56b50843504738ea98cd3224996bc069c76685eb96c979be11a5c8258ff3
+'CubicAppell.Census.high_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.twice_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduced.lean 8da2053e614752d1cb06470255168153d3140c00afe93cd795ddcbce082cfcf8
+CubicAppell.Census.reduced_census {m : ℕ} {l : ℝ} (hm : 0 < m) (hl : l ≠ 0) :
+  ∃ R,
+    powerD m ↑l = X ^ ((m * (m - 1) + 2) / 3) * R ∧
+      eval 0 R ≠ 0 ∧
+        R.natDegree = m * (m - 1) / 6 ∧
+          (∀ (t : ℝ), eval (↑t) R = 0 → eval (↑t) (derivative R) ≠ 0) ∧
+            {t | 0 < t ∧ eval (↑t) R = 0}.ncard = m / 3 ∧ {t | t < 0 ∧ eval (↑t) R = 0}.ncard = m / 2 - m / 3 - delta m
+'CubicAppell.Census.reduced_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+A7 verified: 60 sources; 144 reports.
+Checking OpAction.lean d191a64447d1ebc18296a600e3a5bfbd3a69933cebc3675ed0a461d727668088
+'CubicAppell.Transfer.op_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.op_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.iterate_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.op_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.finite_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OpSum.lean cc228747c07d7c7f9f0e519d92028ef0cb9bd3713b4a1847b80b5fb281d95c4f
+'CubicAppell.Transfer.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.factorial_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.expN_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.Q_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.expD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Operator.lean 149597c554db2e6365067e050561edc44d1d11254934b8ca64cfd6977fa72b3d
+CubicAppell.Transfer.heat_operator (m : ℕ) (q : ℂ) : expD q (1 / 12) (X ^ m) = P q m
+CubicAppell.Transfer.power_operator (m : ℕ) (l t : ℂ) :
+  expD (-t / (2 * ↑m)) (-t * l / (3 * ↑m ^ 2)) (X ^ m) = power m l t
+CubicAppell.Transfer.power_eval (m : ℕ) (l t z : ℂ) :
+  eval z (expD (-t / (2 * ↑m)) (-t * l / (3 * ↑m ^ 2)) (X ^ m)) =
+    ↑m.factorial *
+      (PowerSeries.coeff m)
+        (PowerSeries.subst
+          (PowerSeries.C z * PowerSeries.X + PowerSeries.C (-t / (2 * ↑m)) * PowerSeries.X ^ 2 +
+            PowerSeries.C (-t * l / (3 * ↑m ^ 2)) * PowerSeries.X ^ 3)
+          (PowerSeries.exp ℂ))
+'CubicAppell.Transfer.heat_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.power_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.heat_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.power_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stretch.lean 3190e350a7e126eba2675675d98da345e3a72e5398507b4c187353bb7232de01
+'CubicAppell.Transfer.clock_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.scaled_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.scaled_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.scaled_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.stretch_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerEdge.lean 797e9a194b8e184794bf0a68532f990e5078f7004cd23802854230c6cba04a7a
+'CubicAppell.Transfer.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.transfer_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.simple_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerWindow.lean a1b61728e4032d44d1c3fc81b892a67ad6eaf47391ba1f5d1e34d70a86fbda11
+'CubicAppell.Transfer.fits_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.Window.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSides.lean cb68c491fcb8637b4d6e448acf8a6b8d219f1d5e17c23a14a8965c2f8aa5a809
+'CubicAppell.Transfer.real_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerRate.lean bc3e87fc2017710318390eea344c0c430cb3be0a1b41236154c157293afa6e81
+'CubicAppell.Transfer.rate_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.rate_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerLimit.lean 6decb1f378eb66cbc19e33b6c313ee40fc516a12cd53754c97a17b6eb6d7586c
+'CubicAppell.Transfer.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerBoth.lean ac5c3126e3c0d1659d0cede3010fbf69163bb9e895d3e4584331da130caf4a7e
+'CubicAppell.Transfer.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NearHeat.lean 694867101e241ae7be9c9a100b987fecc13ff10c83704ee1cc29801858e676fe
+'CubicAppell.Transfer.near_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerInterval.lean 536992c3e18faf3d91879ea071488e44adc536e8b120eeb8e22c81194b4c486c
+'CubicAppell.Transfer.actual_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSplit.lean f5fd0ed29d88c8d597dd0ab77f6955cd15a6fa0fb328722d2c332db97fd88db3
+CubicAppell.Transfer.power_split {m : ℕ} (hm : 0 < m) {l t : ℝ} (ht : t ≠ 0) (he : (power m ↑l ↑t).discr = 0) :
+  l ≠ 0 ∧
+    deriv (fun u => (power m (↑l) u).discr) ↑t ≠ 0 ∧
+      ∃ A R,
+        0 < R ∧
+          Contact m l t A ∧
+            (∀ (z : ℂ), dist z ↑A < R → (eval z (power m ↑l ↑t) = 0 ↔ z = ↑A)) ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ η,
+                    0 < η ∧
+                      η ≤ |t| ∧
+                        (∀ (u : ℝ), t - η < u → u < t → Incoming m l t A R ε u) ∧
+                          ∀ (u : ℝ), t < u → u < t + η → Outgoing m l t A R ε u
+def CubicAppell.Transfer.Contact : ℕ → ℝ → ℝ → ℝ → Prop :=
+fun m l t a =>
+  eval (↑a) (power m ↑l ↑t) = 0 ∧
+    eval (↑a) (derivative (power m ↑l ↑t)) = 0 ∧
+      eval (↑a) (derivative (derivative (power m ↑l ↑t))) ≠ 0 ∧
+        ∀ (z : ℂ),
+          eval z (power m ↑l ↑t) = 0 →
+            z ≠ ↑a → eval z (derivative (power m ↑l ↑t)) ≠ 0 ∧ (z.im = 0 → Edge (l * t) a z.re)
+def CubicAppell.Transfer.Before : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℂ → ℂ → Prop :=
+fun m l t A R u x y =>
+  Window m l A R u x y ∧ x.im ≠ 0 ∧ y = (starRingEnd ℂ) x ∧ ∀ (z : ℝ), eval (↑z) (power m ↑l ↑u) = 0 → Edge (l * t) A z
+def CubicAppell.Transfer.After : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℂ → ℂ → Prop :=
+fun m l t A R u x y =>
+  Window m l A R u x y ∧
+    x.im = 0 ∧
+      y.im = 0 ∧ ∀ (z : ℝ), eval (↑z) (power m ↑l ↑u) = 0 → ↑z = x ∨ ↑z = y ∨ Edge (l * t) x.re z ∧ Edge (l * t) y.re z
+def CubicAppell.Transfer.Window : ℕ → ℝ → ℝ → ℝ → ℝ → ℂ → ℂ → Prop :=
+fun m l A R u x y =>
+  dist x ↑A < R ∧
+    dist y ↑A < R ∧
+      x ≠ y ∧
+        (∀ (z : ℂ), eval z (power m ↑l ↑u) = 0 → eval z (derivative (power m ↑l ↑u)) ≠ 0) ∧
+          ∀ (z : ℂ), dist z ↑A < R → (eval z (power m ↑l ↑u) = 0 ↔ z = x ∨ z = y)
+def CubicAppell.Transfer.Precise : ℕ → ℝ → ℝ → ℝ → ℝ → ℂ → ℂ → Prop :=
+fun m t A ε u x y => dist x ↑A < ε ∧ dist y ↑A < ε ∧ dist (rate t u x y) (4 / (3 * ↑m)) < ε
+def CubicAppell.Transfer.rate : ℝ → ℝ → ℂ → ℂ → ℂ :=
+fun t u x y => (x - y) ^ 2 / (↑u - ↑t)
+'CubicAppell.Transfer.power_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EulerPower.lean 461d1b952336e2684e5940cfcda5ebbf1a6f48d9e88300d7fff4b0b3f2682ee8
+'CubicAppell.Transfer.row_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.row_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.euler_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSlope.lean 427bdf9065a9aa7797010234643d126a458b9ff57e3a1aa7eed4ee4bd980a20f
+CubicAppell.Transfer.power_pde {m : ℕ} (hm : 0 < m) (l z t : ℂ) :
+  6 * ↑m * t * deriv (fun s => eval z (power m l s)) t =
+    2 * ↑m * (↑m * eval z (power m l t) - z * eval z (derivative (power m l t))) -
+      t * eval z (derivative (derivative (power m l t)))
+CubicAppell.Transfer.contact_slope {m : ℕ} (hm : 0 < m) {l z t : ℂ} (ht : t ≠ 0) (hz : eval z (power m l t) = 0)
+  (hd : eval z (derivative (power m l t)) = 0) (h2 : eval z (derivative (derivative (power m l t))) ≠ 0) :
+  -8 * deriv (fun s => eval z (power m l s)) t / eval z (derivative (derivative (power m l t))) = 4 / (3 * ↑m)
+'CubicAppell.Transfer.row_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.power_pde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Transfer.contact_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 75 sources; 190 expected axiom reports. Precompiled dependencies trusted.

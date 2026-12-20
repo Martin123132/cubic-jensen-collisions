@@ -1,0 +1,14 @@
+{
+  "PowerPoly": "Census.at_quarter Census.Q_diff Census.Q_map Census.Q_shape",
+  "PowerScale": "Census.Q_scale Census.res_Q Census.disc_scale Census.disc_clock",
+  "PowerSeriesID": "Census.Gen.exponential_eq Census.Gen.power_coeff",
+  "ClockMap": "Census.time_bij Census.tick_zero_iff Census.time_image",
+  "HermTime": "Census.herm_discr Census.zero_lambda",
+  "PowerCensus": "Census.power_census",
+  "DiscForm": "Census.form_eval Census.heatD_eval Census.powerD_eval Census.clock_poly",
+  "HeatOrder": "Census.simple_D Census.exact_ord Census.heat_factorization Census.powerD_ne",
+  "Origin": "Census.origin_identity Census.origin_order",
+  "PowerSimple": "Census.power_simple",
+  "Degree": "Census.high_scale Census.reciprocal Census.twice_degree",
+  "Reduced": "Census.reduced_census"
+}

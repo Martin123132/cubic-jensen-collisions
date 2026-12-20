@@ -1,0 +1,17 @@
+{
+  "OpAction": "Transfer.op_X Transfer.op_shift Transfer.iterate_X Transfer.op_drop Transfer.finite_tail",
+  "OpSum": "Transfer.stable Transfer.factorial_step Transfer.expN_X Transfer.Q_step Transfer.expD_eq",
+  "Operator": "Transfer.heat_operator Transfer.power_operator Transfer.heat_eval Transfer.power_eval",
+  "Stretch": "Transfer.clock_Q Transfer.scaled_eval Transfer.scaled_first Transfer.scaled_second Transfer.stretch_ne Transfer.opposite",
+  "PowerEdge": "Transfer.edge_iff Transfer.flip Transfer.transfer_contact Transfer.simple_transfer",
+  "PowerWindow": "Transfer.fits_pull Transfer.window Transfer.Window.roots",
+  "PowerSides": "Transfer.real_preimage Transfer.before Transfer.after",
+  "PowerRate": "Transfer.rate_id Transfer.rate_constant Transfer.rate_limit",
+  "PowerLimit": "Transfer.ready Transfer.precise",
+  "PowerBoth": "Transfer.incoming Transfer.outgoing",
+  "NearHeat": "Transfer.near_heat",
+  "PowerInterval": "Transfer.actual_interval",
+  "PowerSplit": "Transfer.power_split",
+  "EulerPower": "Transfer.row_eval Transfer.row_step Transfer.euler_row",
+  "PowerSlope": "Transfer.row_power Transfer.power_pde Transfer.contact_slope"
+}

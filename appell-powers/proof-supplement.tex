@@ -1,0 +1,64 @@
+\newpage
+\heading{6}{The fixed disk and the power-time splitting law}
+
+\labelled{Finite operator identities} For complex $\alpha,\beta$ the operator $L=\alpha D^2+\beta D^3$ lowers degree by at least two when its value is nonzero, so the Taylor sum for $e^Lz^n$ ends at $j=\lfloor n/2\rfloor$. The two derivative powers commute. Expanding them gives
+\[
+ e^L z^n=\sum_{2j+3k\le n}
+ \frac{n!\,\alpha^j\beta^k\,z^{n-2j-3k}}{j!\,k!\,(n-2j-3k)!}.
+\]
+This is $n![w^n]\exp(zw+\alpha w^2+\beta w^3)$; the choices
+$(\alpha,\beta)=(q,1/12)$ and
+$(-t/(2n),-t\lambda/(3n^2))$ prove both identities.
+
+\labelled{Which roots appear} Suppose $t_0\ne0$ is a real discriminant zero. Then $\lambda\ne0$. Write
+$T(q)=-128\lambda^2q^3/n$, $b(q)=8\lambda q/n$, $t_0=T(q_0)$,
+and let $a$ be the heat contact at $q_0$. It is the rightmost real root. Choose $r>0$ so the closed disk of radius $3r$ about $a$ contains no other root at $q_0$. By Rouch\'e's theorem on the radius-$r$ circle, for all nearby $q$ that open disk contains precisely the two local roots counted with multiplicity. These tend to $a$ by the local expansion in Section 4. All other real roots lie at $z\le a-2r$ for sufficiently close real $q$: otherwise a sequence of such roots has, by the uniform monic root bound, a real limit at the central heat satisfying $z\ge a-2r$. Its only possible value is $a$, contradicting exclusion from the radius-$r$ disk.
+
+The clock is strictly decreasing, so before $t_0$ the local pair is conjugate nonreal and after $t_0$ it is real. Put $A=b(q_0)a$ and $w=\lambda t_0$. Since
+\[
+ w b(q_0)=-1024\lambda^4q_0^4/n^2<0,
+\]
+the weighted order reverses under the spatial dilation at nearby heats. At $q_0$ also $wA<w b(q_0)(a-r)$; this strict inequality persists nearby. Before $t_0$ it bounds every real root in weighted order against $A$. After $t_0$, every other real root lies strictly beyond \emph{both} members of the pair in that order. Thus the emerging pair consists of the two smallest real roots for $\lambda t_0>0$ and the two largest for $\lambda t_0<0$. At $t_0$ the double root is the respective extreme.
+
+\labelled{A fixed disk} Set $R=|b(q_0)|r/2$. For all sufficiently close real $q$,
+$R+|b(q)a-A|<|b(q)|r$. Therefore every point of the fixed disk $|x-A|<R$ pulls back into $|z-a|<r$ under $x=b(q)z$. Conversely the two tracked roots enter the fixed disk because their images tend to $A$. At $t_0$ only $A$ is present, and nearby there are exactly two distinct roots in this same disk. All roots away from the collision are simple for sufficiently close real $t\ne t_0$, since the discriminant has a simple parameter zero at $t_0$.
+
+\newpage
+\labelled{Universal coefficient} The heat pair has $(z_1-z_2)^2/(q-q_0)\to-8$ on both sides, by the expansion in Section 4. Its power-time image satisfies
+\[
+ \frac{(x-y)^2}{t-t_0}
+ =
+ \frac{b(q)^2}{-128\lambda^2(q^2+qq_0+q_0^2)/n}
+ \frac{(z_1-z_2)^2}{q-q_0}
+ \ \longrightarrow\ \frac4{3n}.
+\]
+The first factor tends to $-1/(6n)$ because $q_0\ne0$. The real clock is a strictly decreasing bijection, so this is a limit over all sufficiently close real times, not a subsequence. The numerator is the complex square, negative on the incoming side, not a squared norm. It is unchanged by exchanging the two roots.
+
+As a separate algebraic check, the monomial coefficient formula gives
+$6ntF_t=2n(nF-xF_x)-tF_{xx}$: on terms indexed by $i+2j+3k=n$, the weight $3(j+k)-(n-i)$ equals $j$. Thus at a nonzero double contact $F_t=-F_{xx}/(6n)$, giving the same leading square-gap coefficient $-8F_t/F_{xx}$.
+
+\bigskip
+\heading{7}{Proof of the heat census}
+Let $N(q)$ count distinct real roots of $P_n(\cdot,q)$ and let $E$ be the set of real discriminant zeros. It is finite: the discriminant is a polynomial and is not identically zero. Indeed, either it has no real zero or its derivative at a real zero is nonzero by Section 4. At a regular heat all real roots persist locally as simple real roots. No extra real root can appear: all roots are bounded uniformly on a compact parameter interval by the monic root bound, and a sequence of extra real roots would limit to a real root at the central heat, already covered by a simple-root neighbourhood. At an event the same argument applies to all roots other than the unique double root. Section 4 shows that the central root is counted twice as two distinct real roots just below the event, once at it, and not at all just above. Thus
+\[
+ N(q)+\mathbf 1_{q\in E}+2\#\{s\in E:s<q\}
+\]
+is locally constant on the real line, including at the events.
+
+For the ends of the heat line, rescale $z=b x$ at $q=\pm b^2/2$ and divide by $b^n$. For $b\to+\infty$ the coefficients tend to those of $n![w^n]\exp(xw\pm w^2/2)$. The negative sign gives a real-rooted simple Hermite polynomial. For the positive sign, the zeros are the imaginary rotations of those of the negative sign, and zero is a root exactly for odd $n$. All limiting roots are simple. By simple-root continuity and conjugation, the real counts for sufficiently large $b$ are respectively $n$ and $n\bmod2$. The locally constant expression is therefore $n$, and at the far right it gives $\#E=\lfloor n/2\rfloor$.
+
+\newpage
+\labelled{The count at zero heat} Write $p_i(x)=P_i(x,0)$. At $x<0$, each consecutive triple $A=p_i(x),B=p_{i+1}(x),C=p_{i+2}(x)$ satisfies
+\[
+ BC\ge0,\ C\ne0\ \Longrightarrow\ AC<0,
+ \qquad C=0\ \Longrightarrow\ AB<0 .
+\]
+For $1,x,x^2$ this is immediate. Set $D=xC+KA$, $K=(i+2)(i+1)/4>0$, for the next term. If $C=0$, then $BD<0$. If $C\ne0$ and $CD\ge0$, then $BC<0$: otherwise $CD=xC^2+KAC<0$. When $D=0$ this is the required second assertion for the shifted triple; when $D\ne0$ the positive product $CD$ and negative product $BC$ give $BD<0$. This proves the induction without dividing by any row entry.
+
+In particular at a negative zero of $p_i$ with $i\ge1$, its two neighbours have opposite signs, and $p_i'=i p_{i-1}$ gives $p_{i+1}p_i'<0$. At a zero of $p_{i+1}$ the product derivative $p_{i+1}'p_i=(i+1)p_i^2$ is positive. Common zeros are impossible there; the case $i=0$ has no zero of $p_0$. Define the flag to be one if $p_{i+1}=0$ or $p_{i+1}p_i<0$, and zero otherwise. It takes its left limit at each zero, jumps up at a zero of $p_i$, and down at a zero of $p_{i+1}$. It starts at one at $-\infty$ by monicity.
+
+The recurrence gives $p_i(0)>0$ when $3\mid i$ and $p_i(0)=0$ otherwise. Immediately to the left of zero the signs in residues $0,1,2$ modulo three are $+,-,+$. In residue zero this follows by continuity; in residues one and two both terms of the recurrence have the asserted sign, starting with $1,x,x^2$. Hence the flag just left of zero is zero exactly when $i\equiv2\pmod3$. The number of negative roots increases by one exactly on those steps from degree $i$ to $i+1$. Thus $p_n$ has $\lfloor n/3\rfloor$ negative roots. It has no positive root by positivity in the recurrence. Its origin counts as one distinct root when $3\nmid n$ and is double exactly when $n\equiv2\pmod3$, by the derivative recurrence. There is no other multiple root at zero heat, by the negative-line sign relation and the nonreal exclusion.
+
+Writing $n=3k+r$ and $\delta=\mathbf1_{r=2}$, we have $N(0)=k+\mathbf1_{r\ne0}$ and $\mathbf1_{0\in E}=\delta$. Substitution in the running count gives $\#\{s\in E:s<0\}=k$. The positive count is the total minus $k$ and $\delta$. Degree zero and degree one have constant discriminant one.
+
+\labelled{Reproducibility} The companion Lean sources verify the coefficient and finite-operator identities, the real-heat exclusion, the real collision theorem, the fixed-disk splitting statement, and the discriminant censuses. The formal exclusion uses a pointwise polynomial argument rather than the Airy factorization in Section 2. The build instructions and exact finite checks are included with the source package.

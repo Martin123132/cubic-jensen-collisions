@@ -4,12 +4,23 @@
 
 Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
 
-Two research drafts for independent review study the same cubic Appell polynomials. The first fixes the degree and asks which real roots collide. The second varies the degree and asks how the first collision time changes.
+Three research drafts for independent review study the same cubic Appell polynomials. Revision 3 asks which real roots collide. The companion studies how the first collision changes with degree. The third paper rules out nonreal collisions at real times and counts the real events.
 
 | Paper | Read | Check |
 | --- | --- | --- |
 | **Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
 | **Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
+| **No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
+
+## Cubic Appell powers RC2: real collisions
+
+At real heat, every nonreal zero of the cubic Appell family is simple. At any **nonzero real** power-time collision, one conjugate pair becomes two real roots as time increases. They are the two smallest real roots when $\lambda t_0>0$ and the two largest when $\lambda t_0<0$. In degree $n$, the pair in a fixed disk satisfies
+
+$$
+\lim_{t\to t_0}\frac{(x(t)-y(t))^2}{t-t_0}=\frac{4}{3n}.
+$$
+
+The numerator is the complex square, not the squared distance. The [verification package](appell-powers/) includes the Lean sources, a replay script and exact finite checks. The [statement map](appell-powers/FORMAL-SCOPE.md) distinguishes the formal results from the paper's alternative analytic proofs.
 
 ## Companion 1.1: sharp curvature in degree
 
@@ -21,7 +32,7 @@ $$
 
 Only degree 4 attains the minimum and only degree 13 attains the maximum. Corollary 2 uses strict convexity to show that the first adjacent comparison determines the optimal stability shift for **every** starting degree. Appendix A shows why knowing which pair collides is not enough to prove convexity.
 
-The [companion folder](companion/) contains the standalone argument and a separate verification package. Use a fresh environment for each paper: the companion requires python-flint 0.9.0 and Revision 3 requires 0.8.0. [Verification runs for both papers](https://github.com/Martin123132/cubic-jensen-collisions/actions/workflows/verify.yml).
+The [companion folder](companion/) contains the standalone argument and a separate verification package. Use a fresh environment for each paper: the companion requires python-flint 0.9.0 and Revision 3 requires 0.8.0. [Verification runs for Revision 3 and the companion](https://github.com/Martin123132/cubic-jensen-collisions/actions/workflows/verify.yml).
 
 ## Revision 3: finite Jensen limits and collision order
 
@@ -70,10 +81,12 @@ To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir 
 
 ## History and citation
 
-The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. Use [CITATION.cff](CITATION.cff) for Revision 3. Cite the companion separately:
+The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. Use [CITATION.cff](CITATION.cff) for Revision 3. Cite the other papers separately:
 
 Martin Ollett. [Sharp curvature bounds for first collisions in a cubic Appell family](companion/convexity.pdf). Research draft 1.1, 18 December 2026.
 
+Martin Ollett. [No nonreal collisions at real times for cubic Appell powers](appell-powers/Cubic-Appell-Powers.pdf). Research draft RC2, 20 December 2026.
+
 ## Licence
 
-The [MIT License](LICENSE) covers this project's original code, both manuscripts (TeX and PDF), documentation and verification materials. Third-party material and dependencies retain their own terms. Academic citation is appreciated but is not an additional licence condition.
+The [MIT License](LICENSE) covers this project's original code, manuscripts (TeX and PDF), documentation and verification materials. Third-party material and dependencies retain their own terms. Academic citation is appreciated but is not an additional licence condition.

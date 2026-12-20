@@ -1,0 +1,17 @@
+SymPy 1.14.0
+ m    q- q0 q+      t- t+       ord0    degR
+ 2     0  1  0       0  0          1      0
+ 3     1  0  0       0  1          2      1
+ 4     1  0  1       1  1          4      2
+ 5     1  1  0       0  1          7      3
+ 6     2  0  1       1  2         10      5
+ 7     2  0  1       1  2         14      7
+ 8     2  1  1       1  2         19      9
+ 9     3  0  1       1  3         24     12
+10     3  0  2       2  3         30     15
+11     3  1  1       1  3         37     18
+12     4  0  2       2  4         44     22
+13     4  0  2       2  4         52     26
+14     4  1  2       2  4         61     30
+PASS: degrees 2..14; 117 running samples; 26 signed nonzero-lambda clocks; 13 zero-lambda controls.
+Degrees 0 and 1: initial polynomials checked. Constant discriminant convention left to Lean.

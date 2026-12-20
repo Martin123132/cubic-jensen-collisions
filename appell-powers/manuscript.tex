@@ -1,0 +1,182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\definecolor{ink}{RGB}{11,84,82}
+\definecolor{muted}{RGB}{64,81,87}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={No nonreal collisions at real times for cubic Appell powers},pdfauthor={Martin Ollett},pdfsubject={Airy duality, real collision census, and the splitting law.}]{hyperref}
+\setlength\headheight{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}Airy duality and real times}
+\fancyfoot[C]{\small\color{muted}20 December 2026\hfill\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{0pt}\setlength\parskip{7pt}
+\setlength\emergencystretch{1em}
+\raggedbottom
+\linespread{1.105}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\labelled}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\parent}{\href{https://github.com/Martin123132/cubic-jensen-collisions/blob/ed4dd6d388dbe94d5b2397661df1c7d9e7ba72b0/paper/Cubic-Jensen-collisions-v3.tex}{Ollett, \emph{Cubic Jensen limits and the order of real collisions}, Theorem 2}}
+\begin{document}
+\setlength\abovedisplayskip{9pt}
+\setlength\belowdisplayskip{9pt}
+\thispagestyle{first}
+{\small\bfseries\color{ink}FINITE FREE POWERS \quad / \quad RESEARCH NOTE\par}
+{\LARGE\bfseries No nonreal collisions at real times\\[2pt] for cubic Appell powers\par}
+{\large Martin Ollett\par}
+\smallskip
+\labelled{Theorem} For $n\ge 2$, $q\in\R$ and $D=\partial_z$, every nonreal zero of
+\[
+ P_n(z,q)=e^{qD^2+D^3/12}z^n
+          =n![w^n]\exp(zw+qw^2+w^3/12)
+\]
+is simple. Consequently, for $n\ge 1$, $\lambda\in\R$ and $t\in\R\setminus\{0\}$, the same holds for
+\[
+ F_{n,t}(x)=\exp\!\left(-\frac{t}{2n}\partial_x^2
+              -\frac{t\lambda}{3n^2}\partial_x^3\right)x^n .
+\]
+At any real heat collision, or any nonzero real power-time collision, there is just one double zero and every other zero is simple. This concerns \emph{real times}, not necessarily real-rooted polynomials.
+
+\heading{1}{A double zero annihilates a derivative}
+Hold $q$ fixed and set $P_{-1}=P_{-2}=0$. Coefficient extraction gives $P_0=1$, $P_j'=jP_{j-1}$ and
+\[
+ P_{j+1}=zP_j+2qjP_{j-1}+\tfrac14 j(j-1)P_{j-2}.\tag{1}
+\]
+Take any solution of the second-order equation
+\[
+ \tfrac14 f''-2q f'+z f=0,\qquad f_j=f^{(j)}. \tag{2}
+\]
+Differentiating $j$ times gives $z f_j-2q f_{j+1}+f_{j+2}/4=-j f_{j-1}$, with right side zero at $j=0$. For $n\ge1$ put
+\[
+ C_n=P_n f_{n-1}
+   -\big(2qP_{n-1}+\tfrac{n-1}{4}P_{n-2}\big) f_n
+   +\tfrac14 P_{n-1}f_{n+1} .\tag{3}
+\]
+Now $C_1=0$ by (2). Substitute (1) into $C_{n+1}$. The terms in $P_n$ combine to $-nP_nf_{n-1}$; the other two terms give exactly the rest of $-nC_n$. Thus $C_n=0$ identically.
+
+At a repeated zero $a$ of $P_n$, $P_n(a)=P_{n-1}(a)=0$ but $P_{n-2}(a)\ne0$: three consecutive zeros would propagate backwards by (1) to $P_0=0$. In particular $P_n''(a)\ne0$. Equation (3) now forces
+\[
+ \boxed{\ f^{(n)}(a)=0\quad\text{for every solution of (2).}\ }\tag{4}
+\]
+It remains to find just one solution whose $n$th derivative has only real zeros. Sections 2 and 3 give alternative proofs of this step; neither needs a finite verification. Sections 4--7 treat uniqueness, splitting and the exact discriminant census.
+\newpage
+\heading{2}{An explicit Airy solution}
+Assume $q$ is real. Write $f(z)=e^{4qz}v(z)$. Equation (2) becomes
+\[
+ v''=4(4q^2-z)v .
+\]
+Thus, with the positive cube root, one can use
+\[
+ f(z)=e^{4qz}\Ai\!\left(4^{1/3}(4q^2-z)\right).\tag{5}
+\]
+By \href{https://dlmf.nist.gov/9.2}{NIST DLMF, \S9.2(i)} and
+\href{https://dlmf.nist.gov/9.9\#i}{\S9.9(i)}, $\Ai$ solves $u''(w)=wu(w)$, is real entire, and has infinitely many zeros, all negative real. Hence $f$ is real entire with infinitely many zeros, all real. It is the choice of $\Ai$, not merely the reality of (2), that matters.
+
+\labelled{Growth} Write $u(w)=\sum a_j w^j$ for $\Ai$. Then $a_{3k+2}=0$ and, for $j=0,1$,
+\[
+ |a_{3k+j}|=\frac{|a_j|}{\prod_{\ell=1}^k(3\ell+j)(3\ell+j-1)}
+       \le \frac{|a_j|}{(k!)^2}.
+\]
+On $|w|\le R$ this gives $|u(w)|\le(|a_0|+R|a_1|)e^{2R^{3/2}}$, by bounding the diagonal sum by the square of $\sum R^{3k/2}/k!$. Consequently $f$ and each fixed derivative have order at most $3/2$, by (5) and Cauchy's estimate on unit circles.
+
+\labelled{Passing to derivatives} Let $g$ be any such derivative, including $f$ itself, with infinitely many zeros all real. By
+\href{https://pages.uoregon.edu/jamu/Math5351-lecture-notes.pdf\#page=57}{Jason Murphy, \emph{Introduction to Complex Analysis}, Theorem 5.15 (Hadamard factorization), p.~57}, its genus is at most one. For $z\notin\R$,
+\[
+ \Im\frac{g'(z)}{g(z)}
+   =-(\Im z)\sum_{\rho:\,g(\rho)=0}\frac1{|z-\rho|^2}\ne0 .\tag{6}
+\]
+Indeed each nonzero zero contributes $1/(z-\rho)$ plus at most a real constant to the logarithmic derivative. Count multiplicities and include zeros at zero. The exponential factor has real logarithmic derivative by reality on the line. The sum converges since $\sum_{\rho\ne0}|\rho|^{-2}<\infty$.
+
+Thus $g'$ has no nonreal zeros, and Rolle gives infinitely many real zeros of $g'$. Induction starting at $f$ proves the claim for every derivative. This and (4) exclude nonreal multiple roots, including at $q=0$.\done
+
+\labelled{Scope} No information about the separation of the zeros is needed. The proof fails for general complex $q$: the zeros in (5) need not be real and the exponential can contribute a nonreal constant in (6).
+
+\labelled{Why the derivative step is necessary} Real zeros of an entire function alone would not suffice. For example $g(z)=ze^{z^2}$ has a single real zero, while $g'(z)=(1+2z^2)e^{z^2}$ has two nonreal zeros. The strict order bound rules out just such a quadratic exponential in the factorization.
+\newpage
+\heading{3}{A second proof using Hermite polynomials}
+Here is a replacement for Section 2. It needs neither the Airy zero theorem nor entire-function factorization. Fix $q\in\R$. Let $H_m$ be the physicists' Hermite polynomial. The function $\psi_m(x)=e^{-x^2/2}H_m(x)$ satisfies
+\[
+ \psi_m''(x)=(x^2-2m-1)\psi_m(x),
+\]
+and $H_m$ has only real zeros. These facts also follow from the Rodrigues formula $H_m=(-1)^m e^{x^2} (d/dx)^m e^{-x^2}$ by differentiation and orthogonality.
+
+Put $r=\sqrt{2m+1}$, $h=(2/r)^{1/3}$, $y=4q^2-z$ and
+\[
+ F_m(z)=c_m e^{4qz}\psi_m(r+hy),\qquad
+ |F_m(0)|^2+|F'_m(0)|^2=1 ,
+\]
+where $c_m>0$ exists by uniqueness of the initial-value problem. Since $2rh^3=4$,
+\[
+ F_m''-8qF_m'+4z F_m=h^4(4q^2-z)^2F_m .\tag{7}
+\]
+
+\labelled{No nonreal zeros before the limit} Each $F_m$ is a nonzero constant times $e^{-\alpha z^2+\beta z}$ times a polynomial with only real zeros, with $\alpha=h^2/2>0$ and $\beta$ real. This form persists under differentiation. In fact, off the real line the imaginary part of its logarithmic derivative is
+\[
+ -(\Im z)\left(2\alpha+\sum_\rho |z-\rho|^{-2}\right)\ne0,
+\]
+where the finite sum counts polynomial zeros with multiplicity. The new polynomial factor has degree one higher. This proves the assertion for all derivatives.
+
+\labelled{Taking the limit} Pass to a subsequence of the real initial vectors converging on the unit circle. Since $h\to0$, (7) gives local uniform convergence on $\C$ to the solution $F$ of (2) with the limiting initial vector. Indeed the first-order system matrices converge uniformly on each closed disk. Integration on straight radii and Gronwall's inequality bound the vector error by a disk-dependent constant times the initial error plus the uniform matrix error.
+
+The limit is nonzero by the normalization and cannot be a polynomial: $zF$ in (2) would have uniquely highest degree. Each fixed derivative therefore has a nonzero analytic limit, by Cauchy's formula. Hurwitz's theorem on each open half-plane excludes nonreal zeros of $F^{(n)}$. Apply (4) again.\done
+
+{\small\color{muted}The auxiliary degree $m$ tends to infinity with $n$ fixed. No estimate uniform in $n$, and no identification of the limiting solution with (5), is required.}
+\newpage
+\heading{4}{One real double root, one simple event}
+\labelled{The converse to (4)} For independent solutions $f,g$ of (2) let $V_j=(f^{(j)},g^{(j)})$ and $W_j=\det(V_j,V_{j+1})$. Taking the determinant of the vector version of (3) against $V_n$ gives
+\[
+ 4P_n W_{n-1}=P_{n-1}W_n,\qquad W_n=4^n P_n W_0 .\tag{8}
+\]
+The second equality follows inductively as an identity of entire functions: cancel $P_{n-1}$ off its zeros and continue. Also $W_0'=8qW_0$, so $W_0$ never vanishes. If $V_n(a)=0$, both $W_n(a)$ and $W_n'(a)=\det(V_n(a),V_{n+2}(a))$ vanish. Thus $P_n$ has a double zero at $a$. This converse and (4) even hold over $\C$.
+
+\labelled{Uniqueness on the real line} We recall the argument of \parent, Section 4. Put $c=-8q/3$, $p=e^{-cz}P_n$. From (1),
+\[
+ \tfrac14P_n'''+2qP_n''+zP_n'-nP_n=0.
+\]
+Substitute $P_n=e^{cz}p$ and differentiate the following expression on $\R$ to obtain the boundary identity
+\begin{align*}
+ B&=\tfrac14pp''-\tfrac18(p')^2+\tfrac12(z-3c^2/4)p^2,\\
+ B'&=(n+\tfrac12+c^3/2-cz)p^2 .
+\end{align*}
+At any real zero $B\le0$, with equality at a double zero. For $c>0$ the decreasing part of $B$ ends at limit zero at $+\infty$, hence is strictly positive. For $c<0$ the decreasing part starts at limit zero at $-\infty$, hence is strictly negative. In both cases this includes the turning point and uses the isolated zeros of $p$. For $c=0$ the function increases strictly throughout. Thus any double zero $a$ has $B(z)>0$ for every $z>a$. It is the rightmost real zero and there is no other double zero.
+
+\labelled{Multiplicity in time} If $P_n(a,q_0)=P'_n(a,q_0)=0$, the heat identity $\partial_qP_n=P_n''$ gives
+\[
+ s^{-2}P_n(a+su,q_0+s^2)
+     =P_n''(a,q_0)(1+u^2/2)+O(s).
+\]
+The quotient extends analytically to $s=0$. Its two local roots in $u$ approach $\pm i\sqrt2$ and are analytic there by the implicit function theorem. Their squared separation in $z$ is $-8s^2+O(s^3)$. All other root differences stay nonzero by Sections 1--3 and uniqueness above. Hence $\Disc_z P_n$ has a \emph{simple} zero in $q$; the pair leaves the real line as $q$ increases. Indeed the real equation locally has the form $q=q_0-(z-a)^2/2+O((z-a)^3)$ by implicit differentiation, so the local real pair exists on the lower-$q$ side only.\done
+\newpage
+\heading{5}{Complete real-time discriminant census}
+For $\lambda\ne0$ and real $t\ne0$, use the real cube root $b^3=-4t\lambda/n^2$. Direct substitution gives
+\[
+ b^{-n}F_{n,t}(bz)=P_n(z,q),\qquad
+ q=-\frac{t}{2nb^2},\qquad t=-\frac{128\lambda^2}{n}q^3 .\tag{9}
+\]
+The dilation is real and nonsingular. The clock reverses and has nonzero derivative off zero. Consequently every nonzero real discriminant zero is simple. For $\lambda=0$ the polynomial is a nonzero dilation of a Hermite polynomial (possibly by an imaginary scale), hence simple for $t\ne0$. Degree one is immediate. At $t=0$ the original polynomial is $x^n$; (9) is not used there.
+
+\labelled{Counting corollary} Write $n=3k+r$, $0\le r<3$, and put $\delta=1$ if $r=2$, $0$ otherwise. For $\lambda\ne0$ the numbers of \emph{all} nonzero real discriminant zeros are
+\[
+ \boxed{\quad t>0:\ k,\qquad t<0:\ \lfloor n/2\rfloor-k-\delta .\quad}
+\]
+The proof in Section~7 counts $\lfloor n/2\rfloor$ events in $q$, with $k$ negative and $\delta$ at zero. Sections 1--4 exclude any additional nonreal-root events at real heat. The clock in (9) reverses signs; Section~6 identifies the emerging pair at every nonzero event.
+
+\labelled{Sign check} In degree three $F_{3,t}=x^3-tx-2t\lambda/9$, whose discriminant is $4t^2(t-\lambda^2/3)$. For $\lambda\ne0$ the sole nonzero event is at $t=\lambda^2/3$, with double root $-\lambda/3$ and simple root $2\lambda/3$. The heat parameter there is $q=-1/2^{7/3}$.
+
+\labelled{The origin} Assume $\lambda\ne0$. Set $M=n(n-1)$, $a=-2\lambda/(3n)$ and $t=8\lambda^2 T/(9n)$. Then $a^{-n}F_{n,t}(ax)=G_n(x,T)=e^{T(-\partial_x^2+\partial_x^3)}x^n$. Taking $u^3=12T$ gives $G_n(uz,T)=u^nP_n(z,-u/12)$, hence
+\[
+ \Disc_xG_n=u^M\Disc_zP_n(\cdot,-u/12)=T^{\lceil M/3\rceil}R_n(T).
+\]
+The order in $u$ is $M+\delta$ by Section 4 and the zero-heat criterion in Section~7. This gives $(M+\delta)/3=\lceil M/3\rceil$, so $R_n(0)\ne0$. For large positive $T$, scaling $x$ by $\sqrt T$ and making the result monic gives a simple Hermite limit. Hence $\deg R_n=M/2-\lceil M/3\rceil=\lfloor M/6\rfloor$. Every \emph{real} root of $R_n$ is simple.
+
+\input{proof-supplement.tex}
+
+{\small\labelled{Scope and credit} This is one explicit family of formal powers in the setting of \href{https://www.researchgate.net/publication/405271422_FINITE_HERMITE-POULAIN_SEMIGROUPS_AND_FINITE_FREE_ADDITIVE_CONVOLUTION}{Borcea and Shapiro, Problem 7.4(c)}. The results do not assert squarefreeness at general complex times or cover arbitrary initial polynomials. Martin Ollett directed the research. OpenAI Codex contributed mathematical arguments, drafting, Lean formalization and exact controls. No independent human peer review or priority claim is implied.}
+\label{end}
+\end{document}

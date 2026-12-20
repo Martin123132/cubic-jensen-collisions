@@ -1,0 +1,33 @@
+SymPy 1.14.0
+PASS: two free coefficients and zero tail, n=0..18; symbolic PDE, n=1..18.
+n= 3 lambda=   1 t=+ real=1->3 left
+n= 3 lambda=-3/2 t=+ real=1->3 right
+n= 4 lambda=   1 t=- real=0->2 right
+n= 4 lambda=   1 t=+ real=2->4 left
+n= 4 lambda=-3/2 t=- real=0->2 left
+n= 4 lambda=-3/2 t=+ real=2->4 right
+n= 7 lambda=   1 t=- real=1->3 right
+n= 7 lambda=   1 t=+ real=3->5 left
+n= 7 lambda=   1 t=+ real=5->7 left
+n= 7 lambda=-3/2 t=- real=1->3 left
+n= 7 lambda=-3/2 t=+ real=3->5 right
+n= 7 lambda=-3/2 t=+ real=5->7 right
+n=10 lambda=   1 t=- real=0->2 right
+n=10 lambda=   1 t=- real=2->4 right
+n=10 lambda=   1 t=+ real=4->6 left
+n=10 lambda=   1 t=+ real=6->8 left
+n=10 lambda=   1 t=+ real=8->10 left
+n=10 lambda=-3/2 t=- real=0->2 left
+n=10 lambda=-3/2 t=- real=2->4 left
+n=10 lambda=-3/2 t=+ real=4->6 right
+n=10 lambda=-3/2 t=+ real=6->8 right
+n=10 lambda=-3/2 t=+ real=8->10 right
+PASS: 22 nonzero events, all four sign combinations with nonvacuous ordering.
+Two rational samples per event; signed gap quotient within 3% on both sides.
+cubic 1 event 1/3 wrong event 3
+wrong orientation rejected at degree 10 lambda 1 time sign -1
+wrong orientation rejected at degree 10 lambda 1 time sign 1
+cubic -3/2 event 3/4 wrong event 27/4
+wrong orientation rejected at degree 10 lambda -3/2 time sign -1
+wrong orientation rejected at degree 10 lambda -3/2 time sign 1
+PASS: six deliberate negative controls rejected.

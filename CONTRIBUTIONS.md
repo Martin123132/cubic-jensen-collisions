@@ -13,3 +13,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## Sharp curvature, companion draft 1.1
 
 **Martin Ollett** initiated and directed the research and is the human author responsible for the claims. **OpenAI Codex** developed the continuous-degree argument, curvature bounds and Appendix A example, implemented the verification programs and drafted the manuscript. **ChatGPT** and **Dot** assisted with checks and literature comparisons. These are AI-assisted checks, not independent human peer review. See [page 15 of the companion](companion/convexity.pdf#page=15) for the full statement.
+
+## Cubic Appell powers, RC2
+
+**Martin Ollett** directed the research and is the human author responsible for the claims. **OpenAI Codex** contributed mathematical arguments, drafting, Lean formalization and exact controls. **Dot** assisted with review and verification. These AI-assisted checks are not independent human peer review. See [page 8 of the paper](appell-powers/Cubic-Appell-Powers.pdf#page=8) and the [formal statement map](appell-powers/FORMAL-SCOPE.md).
