@@ -11,3 +11,5 @@ appell-powers/** -text
 appell-powers/*.pdf binary
 contact-packing/** -text
 contact-packing/*.pdf binary
+quartic-separation/** -text
+quartic-separation/*.pdf binary

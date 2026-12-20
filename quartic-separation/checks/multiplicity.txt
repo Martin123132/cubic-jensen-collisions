@@ -1,0 +1,6 @@
+n=2..14: 455 heat roots (49 real, 406 nonreal).
+Each has order one and a single double location by principal subresultants.
+External control n=5, p=53: three order-two heats with gcd degree two.
+Auxiliary characteristic-zero heat flows: orders 2, 3, 4 at q=i.
+Both negative controls distinguished: lost transversality and a triple point.
+PASS

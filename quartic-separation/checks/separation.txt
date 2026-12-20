@@ -1,0 +1,5 @@
+n=2..10: differential identities, degree and exact leading coefficient pass.
+n=2..7: exact nested discriminants have order 0 over Q.
+Synthetic heat clusters (3,2,1): order 8; equal-slope control: order 10.
+F_53 product factors: [10, 39, 10, 28, 2]
+Direct outer coefficients 0..6: [0, 0, 0, 0, 0, 0, 40]

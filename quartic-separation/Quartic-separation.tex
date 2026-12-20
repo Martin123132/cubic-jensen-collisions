@@ -1,0 +1,315 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\definecolor{ink}{RGB}{11,84,82}
+\definecolor{muted}{RGB}{64,81,87}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Quartic separation and triple contacts of cubic Appell polynomials},
+ pdfauthor={Martin Ollett},pdfsubject={Complex heat roots, signed splitting and the outer discriminant}]{hyperref}
+\setlength\headheight{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}Quartic separation}
+\fancyfoot[L]{\small\color{muted}Research draft\quad / \quad RC4\quad / \quad 20 December 2026}
+\fancyfoot[R]{\small\color{muted}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{0pt}\setlength\parskip{7pt}
+\setlength\emergencystretch{1em}
+\raggedbottom
+\linespread{1.15}
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\labelled}[1]{\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\CC}{\mathbb C}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ruleline}{\par\smallskip{\color{ink}\hrule height 0.8pt}\smallskip}
+\newcommand{\repo}{https://github.com/Martin123132/cubic-jensen-collisions/tree/dd4b871939be67bed506a6da37f2923f9dd1de26/appell-powers}
+\begin{document}
+\setlength\abovedisplayskip{10pt}
+\setlength\belowdisplayskip{10pt}
+\thispagestyle{first}
+
+\pdfbookmark[1]{Quartic separation}{theorem}
+{\small\bfseries\color{ink}CUBIC APPELL POLYNOMIALS \quad / \quad RESEARCH NOTE\par}
+{\LARGE\bfseries Quartic separation and triple contacts\\[2pt]of cubic Appell polynomials\par}
+{\large Martin Ollett\par}
+
+\labelled{Abstract} In each fixed degree, the fourth-order flow separates the complex collision times of the cubic Appell family. At a given initial heat the velocity of a collision time determines the spatial location that produced it. We compute the order of the resulting discriminant at the unperturbed parameter. At an isolated triple spatial root we obtain a signed splitting law and determine how the other heat roots enter the first nonzero coefficient. The main results are formalized in Lean.
+
+\labelled{Origin of the problem} In \href{https://github.com/Martin123132/Motion-TimeSpace-/commit/308abd8a20f974c84f510b402efef960773b5499}{November 2025} the author asked how a simple zero moves under a flow. The \href{https://github.com/Martin123132/Motion-TimeSpace-/commit/2653279e56a37c8e898c2a07813c05b7b1a64d78}{January 2026 experiments} tracked zeros under Gaussian smoothing. The \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md\#L7-L46}{August Jensen analysis} then gave $P_m$ in \eqref{family} at the $N^{-4/3}$ collision scale for Jensen degree $N$. At a double root the simple-root velocity formula fails. Here we instead track the heat at which the collision occurs.
+
+\labelled{Notation} Fix an integer $m\ge0$. All variables are complex. With $\partial=\partial_x$, define the finite operator exponentials
+\begin{equation}\label{family}
+ P_m(x,q)=e^{q\partial^2+\partial^3/12}x^m,\qquad
+ F_m(x,q,r)=e^{r\partial^4}P_m(x,q).
+\end{equation}
+Call $q$ the heat and $r$ the quartic parameter. Take two discriminants in order:
+\[
+ D_m(q,r)=\disc_x F_m(x,q,r),\qquad B_m(r)=\disc_q D_m(q,r).
+\]
+Let $V$ be the set of distinct zeros of $D_m(\cdot,0)$. For $v\in V$, let $A_v$ be the set of distinct double roots of $P_m(\cdot,v)$ and put $k_v=|A_v|$.
+
+\ruleline
+\labelled{Theorem A (quartic separation)} Each $a\in A_v$ determines a unique local analytic solution $(q_a(r),x_a(r))$ of $F_m=F_{m,x}=0$ through $(v,a)$ at $r=0$. Its heat velocity is
+\begin{equation}\label{slope}
+ q_a'(0)=4a-64v^2 .
+\end{equation}
+There is an $\epsilon_m>0$ such that $D_m(\cdot,r)$ is squarefree whenever $0<|r|<\epsilon_m$. Moreover $B_m$ is not the zero polynomial and
+\begin{equation}\label{outer}
+ \boxed{\displaystyle \ord_{r=0} B_m=\sum_{v\in V}k_v(k_v-1).}
+\end{equation}
+\ruleline
+
+At $r=0$ the order detects simultaneous contacts: it is positive exactly when some heat has two or more distinct double roots. The conclusion for nonzero perturbations neither assumes nor asserts squarefreeness at zero.
+
+\newpage
+\heading{1}{Counting the heat roots}
+
+Suppress $m$ in $P,F,D,B$. For a polynomial of positive degree $d$ with leading coefficient $c$ and roots $\rho_i$ listed with multiplicities, we use
+\[
+ \disc H=c^{2d-2}\prod_{i<j}(\rho_i-\rho_j)^2 .
+\]
+The discriminant of a nonzero constant is one. In particular these are complex squares, not absolute squares.
+
+\labelled{Differential equations} The generating function of $F_m$ is
+$\exp(xw+qw^2+w^3/12+rw^4)$ in the basis $w^m/m!$. This is a specialization of the multivariable Gould--Hopper family \cite[\S9.1]{gh}. Differentiate in $q,r$ and apply $w\partial_w$ to obtain
+\begin{equation}\label{euler}
+ F_q=F_{xx},\qquad F_r=F_{xxxx},\qquad
+ mF=xF_x+2qF_{xx}+\tfrac14F_{xxx}+4rF_r .
+\end{equation}
+At $r=0$ the last equation is a third-order linear ODE in $x$. A triple or higher root would give zero initial data for $P,P_x,P_{xx}$ and hence the zero solution, contrary to monicity.
+
+\labelled{Heat multiplicity} For the multiplicities $m_i$ at distinct roots of $F(\cdot,v,r)$,
+\begin{equation}\label{heatorder}
+ \ord_{q=v}D(q,r)=\sum_i\binom{m_i}{2}.
+\end{equation}
+Koide \cite[\S2.2, p.~4]{koide} gives the leading term for complex monic polynomials as $u\to0^+$. Since the discriminant is polynomial in $u$, this one-sided limit determines its order over $\CC$. Schubr \cite[Lemma~3.1, (3.1)]{schubr} gives an explicit remainder. Take $u=-2h$ in $e^{-u\partial^2/2}$ to shift $v$ to $v+h$. Thus $\ord_{q=v}D(q,0)=k_v$.
+
+To see the local mechanism, set $h=t^2$. If $F(\alpha_i+z,v,r)=c_i z^{m_i}+\cdots$ with $c_i\ne0$, then coefficientwise
+\[
+ t^{-m_i} F(\alpha_i+ty,v+t^2,r)
+ =c_i e^{\partial_y^2}y^{m_i}+O(t).
+\]
+The limiting roots are simple by the ODE below and lift analytically. Gaps within a cluster have order one in $t$; all others have nonzero limits. Squaring the gaps gives \eqref{heatorder} since $h=t^2$.
+
+\labelled{Fixed heat degree} Set $d=\binom m2$. For $u\ne0$,
+\[
+ u^m F(y/u,u^{-2},r)=
+ \exp\big(\partial_y^2+u^3\partial_y^3/12+ru^4\partial_y^4\big)y^m.
+\]
+The discriminant in $y$ on the left is $u^{2d}D(u^{-2},r)$. At $u=0$ the polynomial on the right is $H=e^{\partial_y^2}y^m$, with simple roots by $2H''+yH'=mH$ and uniqueness. Hence $\deg_q D=d$ with fixed leading coefficient $\disc H\ne0$. Specialization in $r$ preserves the degree for the outer discriminant, and \eqref{heatorder} gives
+\begin{equation}\label{count}
+ \sum_{v\in V}k_v=d.
+\end{equation}
+
+\newpage
+\heading{2}{Why the fourth derivative separates contacts}
+
+\labelled{Proof of Theorem A} Fix $v\in V$ and $a\in A_v$. Put $b=P_{xx}(a,v)\ne0$ and evaluate at $(x,q,r)=(a,v,0)$. By \eqref{euler} the Jacobian of the two equations, with columns ordered as $(q,x)$, is
+\[
+ \frac{\partial(F,F_x)}{\partial(q,x)}
+ =\begin{pmatrix} b&0\\ P_{xxx}(a,v)&b\end{pmatrix}.
+\]
+The analytic implicit function theorem gives the asserted solution and local uniqueness. The spatial root stays exactly double near the base point since $F_{xx}$ stays nonzero.
+
+\labelled{The slope} At the contact, \eqref{euler} gives $P_{xxx}=-8vb$. Differentiate the cubic equation in $x$ before evaluating at the contact. Then
+\[
+ 0=ab+2vP_{xxx}+\tfrac14 P_{xxxx},
+ \qquad P_{xxxx}=(64v^2-4a)b .
+\]
+Differentiating $F(x_a(r),q_a(r),r)=0$ now gives
+\[
+ 0=0\cdot x_a'(0)+bq_a'(0)+(64v^2-4a)b .
+\]
+This proves \eqref{slope}. In particular two contacts over the same heat satisfy
+\begin{equation}\label{difference}
+ q_a(r)-q_{a'}(r)=4(a-a')r+O(r^2).
+\end{equation}
+This explains the choice of perturbation. A change in the cubic coefficient instead would give heat velocity $-P_{xxx}/b=8v$, the same for every location above $v$. Differentiating once beyond the cubic ODE is what brings $a$ into the velocity.
+
+\labelled{Exhaustion} Index the branches by the pairs $(v,a)$. Those starting at distinct heats stay apart by continuity. Those over the same heat separate by \eqref{difference}. There are finitely many pairs of branches, so one punctured disk works for all comparisons. Each heat obtained this way is a root of $D(\cdot,r)$, since its spatial polynomial has a double root. By \eqref{count} there are $d$ distinct such heats, exactly the degree. Thus they exhaust the roots and all are simple.
+
+\labelled{Order} In the squared difference product for $B$, the leading coefficient factor is fixed and nonzero. A pair over the same heat contributes order two by \eqref{difference}; a pair over different heats contributes zero. The product of the first nonzero coefficients cannot vanish. Summing $2\binom{k_v}{2}$ proves \eqref{outer}. For $m=0,1$ there are no heat roots and $B=1$; for $m=2$ the single heat root has no partner.\done
+
+\labelled{Connection to the earlier calculations} The author's \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/a78d6926d894efbc4de403399feb5dde0aca4c58/outputs/jensen_window_pf_newman_positive_boundary_attainment_lemma.md\#L55-L75}{July cluster calculation} used the Newman sign. For a single cluster, the \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/16e17f533b59ada6ec8fd331e37756e8b27fb3ac/outputs/jensen_window_pf_newman_first_jet_winding_gate.md\#L15-L29}{26 July note}, committed 1 August, recorded
+\[
+ \disc_x(e^{-\tau\partial^2}x^m)
+ =(2\tau)^{\binom m2}\prod_{j=1}^{m}j^j .
+\]
+Here $u=2\tau$ in the convention of \eqref{heatorder}. The \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md\#L7-L46}{13 August snapshot} then gave the cubic model in \eqref{family} with coefficient $1/12$. The fourth derivative in Theorem~A is an added direction, not a term assumed in that model.
+\newpage
+\heading{3}{An isolated triple spatial root}
+
+Suppose $F(\cdot,v,r_0)$ has a root of multiplicity exactly three at $a$. By the multiplicity formula \eqref{heatorder} of Koide and Schubr \cite{koide,schubr}, the heat $v$ has multiplicity at least three in $D(\cdot,r_0)$, with equality if and only if every other spatial root at $(v,r_0)$ is simple. We call the latter condition \emph{spatial isolation}. It places no restriction on the multiplicities of heats other than $v$.
+
+\ruleline
+\labelled{Theorem B (signed splitting)} Under spatial isolation, $r_0\ne0$. Put
+\[
+ C=-\frac{9}{2048r_0^2}.
+\]
+There is a fixed disk about $v$ in which $D(\cdot,r_0+s)$ has exactly three distinct roots for all sufficiently small $s\ne0$. The same disk works for every tolerance in the following limits, taken over all three roots as $s\to0$ in the complex plane:
+\begin{equation}\label{split}
+ \boxed{\displaystyle\frac{(q-v)^3}{s^2}\longrightarrow C,}
+ \qquad
+ \frac{|q-v|}{|s|^{2/3}}\longrightarrow |C|^{1/3}.
+\end{equation}
+If $L_s$ denotes the monic cubic on these three roots, then
+\begin{equation}\label{local}
+ \lim_{s\to0}\frac{\disc L_s}{s^4}=-27 C^2 .
+\end{equation}
+\ruleline
+
+\labelled{Proof} Evaluate derivatives at $(a,v,r_0)$ and set $b=F_{xxx}\ne0$. As $F=F_x=F_{xx}=0$, the weighted equation \eqref{euler} reduces to
+\begin{equation}\label{kappa}
+ 16r_0 F_r=-b,\qquad \kappa:=\frac{F_r}{b}=-\frac1{16r_0}.
+\end{equation}
+In particular $r_0$ and $F_r$ are nonzero. Since $F_r=F_{xxxx}$, this also forces $m\ge4$. The perturbation therefore supplies a nonzero constant term in the following rescaled equation without an additional hypothesis.
+
+\labelled{Rescaling} Set $s=t^3$, $q=v+t^2z$, $x=a+ty$. After substitution write
+\[
+ F=bt^3 G(t,z,y),\qquad F_x=bt^2 J(t,z,y).
+\]
+These are polynomial identities. The terms of weight less than three in $F$ vanish since $F=F_x=F_{xx}=F_q=0$ at the contact. Its mixed term of weight three uses $F_{xq}=F_{xxx}=b$. Thus the quotients are defined even at $t=0$, where
+\begin{equation}\label{base}
+ G(0,z,y)=y^3/6+zy+\kappa,\qquad J(0,z,y)=y^2/2+z .
+\end{equation}
+
+\newpage
+\heading{4}{Three branches in one fixed disk}
+
+\labelled{The three limits} Solving \eqref{base} gives
+\[
+ z=-y^2/2,\qquad y^3=3\kappa,\qquad z^3=-9\kappa^2/8=C.
+\]
+Since $y=y^3/y^2$, the three nonzero values of $y$ have distinct squares. Hence the three initial $z$ values are distinct. At each solution the Jacobian of $(G,J)$ with respect to $(z,y)$ is
+\[
+ \begin{pmatrix} y&0\\1&y\end{pmatrix}.
+\]
+It is invertible, so each solution gives analytic functions $z_i(t),y_i(t)$ near zero. For small nonzero $t$, the three heats
+\[
+ q_i(t)=v+t^2z_i(t),\qquad 1\le i\le3,
+\]
+are distinct and are zeros of $D(\cdot,r_0+t^3)$, witnessed by the corresponding locations $a+ty_i(t)$.
+
+\labelled{No further roots in the disk} Divide $D(q,r_0+t^3)$ by the monic product $\prod_i(q-q_i(t))$. The quotient has coefficients continuous at zero, since monic division uses only sums and products. The remainder vanishes for nonzero $t$ and thus also at zero. At zero the quotient takes a nonzero value at $v$ by spatial isolation and \eqref{heatorder}. It remains nonzero for $q$ in a fixed disk about $v$ and $t$ sufficiently small. All three constructed heats enter that disk.
+
+For any choice $t^3=s$, the unordered set in the disk is consequently the same. We need no continuous choice of a cube root on the punctured disk. Since $|t|=|s|^{1/3}$, the three limits $z_i(t)^3\to C$ prove \eqref{split} in every direction, with the disk chosen before the tolerance. Moreover,
+\[
+ \frac{\disc L_s}{s^4}
+ =\frac{t^{12}}{s^4}\prod_{i<j}(z_i(t)-z_j(t))^2
+ \longrightarrow \disc_Z(Z^3-C)=-27C^2 .
+\]
+This proves \eqref{local} with its complex sign.\done
+
+\labelled{Relation to the cusp model} The exponent $2/3$ is classical. For example, the critical equations in Kuijper and Florack \cite[\S3.1.2]{kf} read $y^3/3+2hy+\eta=0$, $y^2+2h=0$. Eliminating $y$ gives $h^3=-9\eta^2/32$. Here the leading model in the original increments has $h=q-v$ and $\eta=2\kappa s$. Equation \eqref{kappa} fixes that conversion at every triple contact.
+
+\newpage
+\heading{5}{The full leading coefficient}
+
+Retain the hypotheses of Theorem B. Write $D_*(q)=D(q,r_0)$ and set
+\[
+ R(q)=\frac{D_*(q)}{(q-v)^3},\qquad
+ R_s(q)=\frac{D(q,r_0+s)}{L_s(q)},\qquad U=-27 C^2 R(v)^6.
+\]
+Here $R(v)\ne0$ and $U\ne0$. Neither residual polynomial is to be rescaled: both retain the leading coefficient of the heat discriminant.
+
+\ruleline
+\labelled{Theorem C (residual contribution)} The fourth Taylor coefficient is
+\begin{equation}\label{fourth}
+ \boxed{[s^4]B(r_0+s)=U\disc R .}
+\end{equation}
+It vanishes exactly when $\Res_q(R,D_*')=0$, equivalently when $D_*$ has another multiple heat besides $v$. In all cases there exist an integer $j\ge0$ and $A\in\CC\setminus\{0\}$ such that
+\begin{equation}\label{moving}
+ \frac{\disc R_s}{s^j}\longrightarrow A,\qquad
+ \ord_{r_0}B=4+j,\qquad [s^{4+j}]B(r_0+s)=UA .
+\end{equation}
+In particular $j>0$ exactly in the vanishing case. When $j=0$, $A=\disc R$.
+\ruleline
+
+\labelled{Proof} The discriminant product formula gives
+\begin{equation}\label{product}
+ B(r_0+s)=\disc L_s\cdot\Res_q(L_s,R_s)^2\cdot\disc R_s .
+\end{equation}
+Indeed the pairs of roots split into pairs within each factor and pairs across factors. The squared resultant accounts for all cross pairs, including their leading coefficient factors. Since $L_s$ is monic, this resultant is $\prod_i R_s(q_i(t))$. Monic division as in Section~4 gives $R_s\to R$ coefficientwise. Thus
+\[
+ W(s):=\frac{\disc L_s}{s^4}\Res_q(L_s,R_s)^2\longrightarrow
+ -27C^2R(v)^6=U .
+\]
+The degree of $R_s$ is fixed, so $B(r_0+s)/s^4\to U\disc R$. This proves \eqref{fourth}, including the possible zero limit. At any root $w$ of $R$ one has $w\ne v$ and $D_*'(w)=(w-v)^3R'(w)$, proving the resultant criterion.
+
+By Theorem A, $B$ is a nonzero polynomial. Its order at $r_0$ is finite and at least four, say $4+j$, with leading coefficient $b_*\ne0$. Divide $B(r_0+s)/s^{4+j}$ by $W(s)$ to get $\disc R_s/s^j\to b_*/U$. Conversely, given any such residual limit $A\ne0$, multiplication by $W(s)$ proves the two conclusions in \eqref{moving} directly. Neither argument divides by a vanishing residual discriminant.\done
+\newpage
+\heading{6}{Two checks on the coefficient}
+
+\labelled{An Appell quartic} In degree four the operator gives
+\[
+ F_4=x^4+12qx^2+2x+12q^2+24r.
+\]
+Choose any $a^3=1/4$ and put $v=-a^2/2$, $r_0=-a/16$. Substitution gives
+\[
+ F_4(x,v,r_0)=(x-a)^3(x+3a),\qquad r_0^3=-1/16384.
+\]
+The other spatial root is simple. In this case $C=-9/(8a^2)$, so even for real $a$ the sign in \eqref{split} carries information that a norm limit would lose.
+
+One can check the outer order without following any branch. Taking the two polynomial discriminants in succession gives
+\begin{equation}\label{quarticexample}
+ B_4(r)=B_4(0)(1+16384r^3)^4,\qquad B_4(0)\ne0 .
+\end{equation}
+Thus the fourth coefficient at $r_0$ is $B_4(0)(49152r_0^2)^4$, and $D_4(\cdot,r_0)$ has no other multiple heat. In particular the restriction to a small punctured disk in Theorem A matters: already in degree four the largest admissible radius is $2^{-14/3}$.
+
+\labelled{An algebraic control with a second cluster} To see why \eqref{fourth} can give zero while \eqref{moving} still detects the leading term, consider the polynomial product
+\[
+ H_s(q)=\underbrace{\big((q-3)^3-7s^2\big)}_{L_s(q)}
+        \underbrace{\big((q-1)^3+5s^2\big)}_{R_s(q)}.
+\]
+This is a test of \eqref{product}, not an assertion that $H_s$ occurs as an Appell heat discriminant. At the first cluster the local signed coefficient is $-27\cdot7^2$, whereas $\disc R_s=-27\cdot5^2 s^4$. The cross factor tends to $R_0(3)^6=8^6$, so
+\[
+ \lim_{s\to0}\frac{\disc_q H_s}{s^8}
+ =(-27\cdot7^2)\,8^6\,(-27\cdot5^2)=234\,101\,145\,600.
+\]
+Here the local contribution is still four, but the full order is eight. Knowing only that the fourth coefficient vanishes would not identify the order: replacing the second factor by $(q-1)^2-s$ gives full order five.
+
+\labelled{Exact checks} The accompanying scripts verify \eqref{quarticexample} and compare \eqref{fourth} with direct Taylor coefficients at three, six and fifteen algebraic triple locations in degrees four, five and six, respectively. These calculations illustrate the formulas; the proofs do not use finite sampling.
+
+\newpage
+\heading{7}{Formal verification and sources}
+
+\labelled{What is formalized} The supplied Lean proofs use the actual polynomial discriminant in both variables. In the namespace \texttt{CubicAppell}, the arguments of \texttt{Quartic.F} are $m,q,r$ and the result is a polynomial in $x$. The expressions \texttt{Quartic.D m r} and \texttt{Quartic.outer m} are polynomials in $q$ and $r$, respectively.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}p{.39\linewidth}p{.57\linewidth}@{}}
+\toprule
+\textbf{Statement} & \textbf{Declaration in the CubicAppell namespace}\\
+\midrule
+Heat count on the cubic slice & \texttt{Multiplicity.all\_heats}\\
+Theorem A: branches and degree & \texttt{Quartic.branch}, \texttt{Quartic.fixed\_degree}\\
+Punctured-disk separation & \texttt{Quartic.quartic\_separation}\\
+Order at zero & \texttt{Quartic.outer\_order}\\
+Triple multiplicity test & \texttt{Triple.inner\_order}\\
+Theorem B: disk and signed limits & \texttt{Triple.splitting\_law}, \texttt{Triple.three\_branches}\\
+Theorem C: fourth coefficient & \texttt{Leading.full\_coefficient}, \texttt{Leading.vanishing}\\
+First nonzero coefficient & \texttt{Leading.true\_leading}, \texttt{Leading.from\_residual}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean proves the two specializations of \eqref{heatorder} used here, not the general formula. The quartic contact is \texttt{Triple.boundary}; the discriminant calculations in Section~6 are separate exact checks. The package includes the required sources from \cite{powers} and a replay against pinned, prebuilt Mathlib. The 88 sources yield 216 axiom reports listing only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+{\small\labelled{Contributions} Martin Ollett initiated and directed the investigation. OpenAI Codex contributed to the proofs, Lean formalization, computations and drafting. ChatGPT and Dot assisted with mathematical review and checks of the underlying arguments. These AI-assisted checks are not independent human peer review.}
+
+\begingroup\small\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{5}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{gh} C. Cassisa and P. E. Ricci, \href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/31/30/136\#page=10}{Multi-variable Gould--Hopper and Laguerre polynomials}, \emph{Le Matematiche} \textbf{62} (2007), fasc.~II, 107--125. See \S9.1, equations (1)--(2).
+\bibitem{koide} A. Koide, \href{https://doi.org/10.6084/m9.figshare.35231329.v1}{Discriminants, Fisher Information, and Edge Collapse in Polynomial Heat Flow}, Figshare, version 1, 5 December 2026, \S2.2, p.~4.
+\bibitem{kf} A. Kuijper and L. M. J. Florack, \href{https://webdoc.sub.gwdg.de/ebook/serien/ah/UU-CS/2001-23.pdf\#page=14}{The application of catastrophe theory to image analysis}, Utrecht University, Technical Report UU-CS-2001-23 (2001), \S3.1.2, pp.~13--14.
+\bibitem{powers} M. Ollett, \href{\repo}{No nonreal collisions at real times for cubic Appell powers}, research draft and Lean sources, RC2, 20 December 2026, commit \texttt{dd4b871939be}.
+\bibitem{schubr} S. Schubr, \href{https://research.luminaryoddities.org/LO-2026-0467/v/1/files/Hermite_Collision_Classification.pdf\#page=5}{Collinear collision times characterize Hermite polynomials}, preprint, Luminary Research Archive LO-2026-0467, edition 1, 8 December 2026. See Lemma~3.1, equation~(3.1), pp.~5--6.
+\end{thebibliography}
+\endgroup
+\label{end}
+\end{document}

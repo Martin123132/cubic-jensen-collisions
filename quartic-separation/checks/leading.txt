@@ -1,0 +1,8 @@
+Planted order 4: fourth -22196256768, residual order 0, residual lead 1, full lead -22196256768.
+Planted order 4: fourth -6947824718016, residual order 0, residual lead 17, full lead -6947824718016.
+Planted order 5: fourth 0, residual order 1, residual lead 4, full lead -21676032.
+Planted order 6: fourth 0, residual order 2, residual lead 36, full lead -142216445952.
+Planted order 8: fourth 0, residual order 4, residual lead -675, full lead 234101145600.
+Degree 4: 3 exact triple locations; signed full coefficient matched.
+Degree 5: 6 exact triple locations; signed full coefficient matched.
+Degree 6: 15 exact triple locations; signed full coefficient matched.

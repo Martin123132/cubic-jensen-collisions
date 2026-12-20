@@ -1,0 +1,5 @@
+n=4..15: exact heat, quartic and weighted Euler identities.
+n=4: 3 algebraic triples; isolated in space and heat; weight 6, signed ratio, local coefficient and outer order 4 verified.
+n=5: 6 algebraic triples; isolated in space and heat; weight 6, signed ratio, local coefficient and outer order 4 verified.
+n=5: 6 separate order-2 outer zeros off the triple locus.
+Synthetic residual controls: orders 4, 5, 6. Local cubic unchanged.

@@ -4,7 +4,7 @@
 
 Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
 
-Four research drafts for independent review study the same cubic Appell polynomials. Revision 3 asks which real roots collide. The companion studies how the first collision changes with degree. The third paper rules out nonreal collisions at real times and counts the real events. The fourth asks how many distinct pairs can collide at one fixed heat, including in positive characteristic.
+Five research drafts for independent review study the same cubic Appell polynomials. Revision 3 asks which real roots collide. The companion studies how the first collision changes with degree. The third paper rules out nonreal collisions at real times and counts the real events. The fourth asks how many distinct pairs can collide at one fixed heat, including in positive characteristic. The fifth shows how a fourth-order perturbation separates complex collision times.
 
 | Paper | Read | Check |
 | --- | --- | --- |
@@ -12,6 +12,17 @@ Four research drafts for independent review study the same cubic Appell polynomi
 | **Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
 | **No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
 | **Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
+| **Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
+
+## Quartic separation RC4: complex collision times
+
+If two double roots at distinct locations $a$ and $a'$ share a heat $v$, how can we tell their collision times apart? Under the quartic perturbation with parameter $r$, the difference between the two heat velocities is
+
+$$
+q_a'(0)-q_{a'}'(0)=4(a-a').
+$$
+
+In each fixed degree, the heat discriminant is squarefree for all sufficiently small **nonzero** complex $r$. This does not assert squarefreeness at $r=0$. The paper also gives the signed splitting law at an isolated triple spatial root and the leading coefficient of the outer discriminant. The [project history](quartic-separation/PROVENANCE.md) traces the question back to the earlier zero-motion experiments. The [verification package](quartic-separation/) includes the Lean sources, replay instructions and four exact checks.
 
 ## Contact packing RC1: simultaneous collisions
 
@@ -99,6 +110,8 @@ Martin Ollett. [Sharp curvature bounds for first collisions in a cubic Appell fa
 Martin Ollett. [No nonreal collisions at real times for cubic Appell powers](appell-powers/Cubic-Appell-Powers.pdf). Research draft RC2, 20 December 2026.
 
 Martin Ollett. [Packing double roots of cubic Appell polynomials](contact-packing/Packing-double-roots.pdf). Research draft RC1, 20 December 2026.
+
+Martin Ollett. [Quartic separation and triple contacts of cubic Appell polynomials](quartic-separation/Quartic-separation.pdf). Research draft RC4, 20 December 2026.
 
 ## Licence
 

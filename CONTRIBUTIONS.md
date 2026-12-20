@@ -21,3 +21,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## Contact packing, RC1
 
 **Martin Ollett** initiated and directed the investigation and is the human author responsible for the claims. AI-assisted review supplied the initial full-packing obstruction and quintic example. **OpenAI Codex** developed the stronger bounds, formalized the proof in Lean, wrote the computations and drafted the paper. **ChatGPT** and **Dot** assisted with mathematical checks. This is not independent human peer review. See [page 6 of the paper](contact-packing/Packing-double-roots.pdf#page=6) and the [proof map](contact-packing/formal/PROOF.md).
+
+## Quartic separation, RC4
+
+**Martin Ollett** initiated and directed the investigation and is the human author responsible for the claims. **OpenAI Codex** contributed to the proofs, Lean formalization, computations and drafting. **ChatGPT** and **Dot** assisted with mathematical review and checks of the arguments. These AI-assisted checks are not independent human peer review. See [page 8 of the paper](quartic-separation/Quartic-separation.pdf#page=8), the [formal proof map](quartic-separation/FORMAL-SCOPE.md) and the [research chronology](quartic-separation/PROVENANCE.md).
