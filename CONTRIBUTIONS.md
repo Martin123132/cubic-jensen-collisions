@@ -17,3 +17,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## Cubic Appell powers, RC2
 
 **Martin Ollett** directed the research and is the human author responsible for the claims. **OpenAI Codex** contributed mathematical arguments, drafting, Lean formalization and exact controls. **Dot** assisted with review and verification. These AI-assisted checks are not independent human peer review. See [page 8 of the paper](appell-powers/Cubic-Appell-Powers.pdf#page=8) and the [formal statement map](appell-powers/FORMAL-SCOPE.md).
+
+## Contact packing, RC1
+
+**Martin Ollett** initiated and directed the investigation and is the human author responsible for the claims. AI-assisted review supplied the initial full-packing obstruction and quintic example. **OpenAI Codex** developed the stronger bounds, formalized the proof in Lean, wrote the computations and drafted the paper. **ChatGPT** and **Dot** assisted with mathematical checks. This is not independent human peer review. See [page 6 of the paper](contact-packing/Packing-double-roots.pdf#page=6) and the [proof map](contact-packing/formal/PROOF.md).

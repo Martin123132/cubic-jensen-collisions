@@ -4,13 +4,24 @@
 
 Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
 
-Three research drafts for independent review study the same cubic Appell polynomials. Revision 3 asks which real roots collide. The companion studies how the first collision changes with degree. The third paper rules out nonreal collisions at real times and counts the real events.
+Four research drafts for independent review study the same cubic Appell polynomials. Revision 3 asks which real roots collide. The companion studies how the first collision changes with degree. The third paper rules out nonreal collisions at real times and counts the real events. The fourth asks how many distinct pairs can collide at one fixed heat, including in positive characteristic.
 
 | Paper | Read | Check |
 | --- | --- | --- |
 | **Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
 | **Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
 | **No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
+| **Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
+
+## Contact packing RC1: simultaneous collisions
+
+Fix a heat $q$ and a degree $n\ge4$. Over an algebraically closed field of characteristic zero or characteristic $p>n$, the number $K$ of distinct double roots satisfies
+
+$$
+8K\le 3n+2,\qquad q=0\ \Longrightarrow\ 8K\le3n.
+$$
+
+The only way to have all $\lfloor n/2\rfloor$ pairs collide is $n=5$, characteristic $53$ and $q^3=-1$. At $q=-1$, neither double root is visible in the prime field. The [verification package](contact-packing/) includes the Lean proof of both bounds and the classification, plus exact checks of the examples.
 
 ## Cubic Appell powers RC2: real collisions
 
@@ -86,6 +97,8 @@ The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypoth
 Martin Ollett. [Sharp curvature bounds for first collisions in a cubic Appell family](companion/convexity.pdf). Research draft 1.1, 18 December 2026.
 
 Martin Ollett. [No nonreal collisions at real times for cubic Appell powers](appell-powers/Cubic-Appell-Powers.pdf). Research draft RC2, 20 December 2026.
+
+Martin Ollett. [Packing double roots of cubic Appell polynomials](contact-packing/Packing-double-roots.pdf). Research draft RC1, 20 December 2026.
 
 ## Licence
 

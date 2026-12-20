@@ -1,0 +1,12 @@
+F_5^2, u^2=2: 25 heats x 25 locations
+p=11 n=5 q=(0, 0): [(0, 0)]
+F_11^2, u^2=2: 1 heats x 121 locations
+p=17 n=10 q=(4, 0): [(13, 0), (14, 0)]
+F_17^2, u^2=3: 1 heats x 289 locations
+p=53 n=5 q=(27, 21): [(6, 14), (23, 40)]
+p=53 n=5 q=(27, 32): [(6, 39), (23, 13)]
+p=53 n=5 q=(52, 0): [(24, 26), (24, 27)]
+p=53 n=5 q=(0, 0): [(0, 0)]
+p=53 n=5 q=(1, 0): []
+F_53^2, u^2=21: 5 heats x 2809 locations
+PASS: sampled extension fields only; the all-degree statements are in TheoremA.lean.

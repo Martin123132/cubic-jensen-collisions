@@ -1,0 +1,174 @@
+Lean 4.34.0-rc2 6a10ac8c22beadecabdbb0919c2b50214762f91d
+Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0
+PackBase.lean 30619401df6c3af0363635c48605759e9c6c8df6355bd89aa22b93cb9075ea4d
+Core.lean 41dba254f0f3c7895c957ed465b4b760dd8ae2ca5da562bef39cb16732942ff0
+CubicAppell.double_iff.{u_1} {K : Type u_1} [Field K] [CharZero K] (q a : K) (n : ℕ) :
+  eval a (P q (n + 2)) = 0 ∧ eval a (derivative (P q (n + 2))) = 0 ↔ ∀ (u v : K), jet q a u v (n + 2) = 0
+'CubicAppell.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.appell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.noTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.double_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jets.lean bc372937ded627918eb7ca1ae2cad971e8c7cecb8a6f12e89f9e21aa132f6370
+'CubicAppell.Solves.jet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Solves.contact_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.single_jet_warning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bounds.lean ebf9632828beb1cfe4f1303b6fb8f46835e0eabb15c6352a240142a29b77718e
+'CubicAppell.Construction.converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Existence.lean a6f3f1a73f01bbfb7768ad1fb7efb33bf70ce28c1e76bb4ce4285f8c1b7c77a8
+'CubicAppell.entire_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.entire_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Series.lean 334e35d7cdd292850cc5ee5b5d85fcbb49eb64782d0c714ea7b1c8dc1a4f9cb0
+'CubicAppell.exponential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.lean 6f984cd2cf28b7062fa61fa4f4899ed32435cb7b03af482a18cecd19ce1e0ad5
+'CubicAppell.cubic_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.two_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicAppell.cubic_double_iff (q a : ℂ) (n : ℕ) :
+  cubic q (n + 2) a = 0 ∧ deriv (cubic q (n + 2)) a = 0 ↔ ∀ (f : ℂ → ℂ), Solves q f → iteratedDeriv (n + 2) f a = 0
+CubicAppell.cubic_second_ne {q a : ℂ} {n : ℕ} (hz : cubic q (n + 2) a = 0) (hd : deriv (cubic q (n + 2)) a = 0) :
+  deriv (deriv (cubic q (n + 2))) a ≠ 0
+CubicAppell.one_solution_is_not_enough :
+  cubic 0 2 1 = 1 ∧ ∃ f, Solves 0 f ∧ f 1 = 0 ∧ deriv f 1 = 1 ∧ iteratedDeriv 2 f 1 = 0
+'CubicAppell.cubic_double_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.cubic_second_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.one_solution_is_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Heat.lean 1df02633631da0a86872cbc55e89aaae2c25a31c0ae0f064a5c76b82444345fc
+'CubicAppell.Event.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstOrder.lean e9fed8f443fd4044f5f8dbcfa01aa893da73561ff845f27b17d622a6a615c0ef
+'CubicAppell.Event.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.eval_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signs.lean 128876f5db1960a27a2e5f73a5f9decdf2c66b5c3cec7c495270a0f4f69c3c6d
+'CubicAppell.Edge.row_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder.lean 56225834a88e1e8b1e6322a9872c56042d25eaa4bd76947b43eca838b8d639ef
+'CubicAppell.Edge.H_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Edge.finite_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Approx.lean e0d19ae6fcd469e48ebb4d1b0d8c3a1ab03e4711a9e1e43ba7e7878ac7d9ca45
+'CubicAppell.Edge.approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Descent.lean 01409556e9e939056a3fc01d11e52e95551e673ec717abbdc1ae5a9ea3d863e8
+'CubicAppell.Edge.all_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Edge.full_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit.lean 556e2a26b42d8684bf9bf26db1ba6549b27e7b280e60638f0628f4e071fed308
+'CubicAppell.Edge.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exclusion.lean 14abd13ee1982d00fc285c5ee388b61bd6ef509dadd737d6e75c3918eb0afd83
+CubicAppell.entire_witness (q : ℝ) {a : ℂ} (ha : a.im ≠ 0) : ∃ f, Solves (↑q) f ∧ ∀ (j : ℕ), iteratedDeriv j f a ≠ 0
+CubicAppell.multiple_real (q : ℝ) (m : ℕ) (a : ℂ) (hz : cubic (↑q) m a = 0) (hd : deriv (cubic (↑q) m) a = 0) : a.im = 0
+CubicAppell.real_and_double (q : ℝ) (n : ℕ) (a : ℂ) (hz : cubic (↑q) (n + 2) a = 0)
+  (hd : deriv (cubic (↑q) (n + 2)) a = 0) : a.im = 0 ∧ deriv (deriv (cubic (↑q) (n + 2))) a ≠ 0
+'CubicAppell.entire_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.multiple_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.real_and_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.lean d915986fd9c531dca8131bcbe0d9adfa3397f9580a57e3585c88bb88c18da69d
+'CubicAppell.Boundary.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.end_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict.lean 248a77a61dd4cc30c4a1b628e4698662a9d2da7c7de799171943e7ee5e40f3e7
+'CubicAppell.Boundary.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.right_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.left_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ordering.lean 7cbe1d9259b1db5b679fd871f2747af75f1f678b30a4c754ce5be924a34109fa
+'CubicAppell.Boundary.past_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Boundary.no_root_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rightmost.lean 5dc96a486814145952463b314403e00149b250eede9b99f0bc6abc110019295c
+CubicAppell.collision_location (q : ℝ) (n : ℕ) (a : ℂ) (hz : cubic (↑q) (n + 2) a = 0)
+  (hd : deriv (cubic (↑q) (n + 2)) a = 0) :
+  a.im = 0 ∧
+    deriv (deriv (cubic (↑q) (n + 2))) a ≠ 0 ∧
+      ∀ (b : ℂ), cubic (↑q) (n + 2) b = 0 → b ≠ a → deriv (cubic (↑q) (n + 2)) b ≠ 0 ∧ (b.im = 0 → b.re < a.re)
+'CubicAppell.rightmost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.unique_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.collision_location' depends on axioms: [propext, Classical.choice, Quot.sound]
+ContactFactor.lean a4b9e06dfd21a99b3934af5fad9bb2e1bc3e8b5140f4151f606dc540c3463efc
+'CubicAppell.Event.residual_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClockSimple.lean 4e28a19a7751bba74022e98142b281656701624e064afa865bdae6974557b95f
+'CubicAppell.Event.moving_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Event.clock_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Discriminant.lean b8db52902e6e81401148e21122e566768dab6d78d3e009b35c960e9872edc75d
+CubicAppell.discr_contact (t : ℂ) (n : ℕ) :
+  (P t (n + 2)).discr = 0 ↔ ∃ a, cubic t (n + 2) a = 0 ∧ deriv (cubic t (n + 2)) a = 0
+CubicAppell.real_event (q : ℝ) (n : ℕ) (hz : (P (↑q) (n + 2)).discr = 0) :
+  deriv (fun t => (P t (n + 2)).discr) ↑q ≠ 0 ∧
+    ∃ a,
+      cubic (↑q) (n + 2) a = 0 ∧
+        deriv (cubic (↑q) (n + 2)) a = 0 ∧
+          a.im = 0 ∧
+            deriv (deriv (cubic (↑q) (n + 2))) a ≠ 0 ∧
+              ∀ (b : ℂ), cubic (↑q) (n + 2) b = 0 → b ≠ a → deriv (cubic (↑q) (n + 2)) b ≠ 0 ∧ (b.im = 0 → b.re < a.re)
+'CubicAppell.Event.discr_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.discr_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.simple_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.real_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Directions.lean 573789dedec64f7e489665615edf45ecf047a97c34694ecc7ec41e353aa75ec4
+'CubicAppell.Split.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.gap_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chart.lean a48f52943c6c83718f2bf3430254583cc34d52039e22d39cda8fff4856169070
+'CubicAppell.Split.inverse_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Division.lean 36b3d33f9f51a610bff63a75d052dfcaea40ef511ef14d1cb87575ae34a40c9f
+'CubicAppell.Split.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+Branches.lean 820717987b477195b9764dc9ce477b746329c83ef70220505a6cbe4b1beb2ce7
+'CubicAppell.Split.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.parametrization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pair.lean a777dc76cf87d7e8884ec7c3b9469a26c96a0704a81ca480ce562cf49a7a7627
+'CubicAppell.Split.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.both_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.conjugate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+SplitHeat.lean 2814eb82635613caadb66b78e06460067e48c7e4b3e50add299145d12c7f0e29
+'CubicAppell.Split.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+Splitting.lean 33f017b71782baa708ea78ba95ac7388a07f07e60b38c3f3f1f19e304c589266
+'CubicAppell.Split.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.real_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ray.lean 1dd08b9cdf7df39e076eba966341445299d40ec9c7a484451f7a6564f87a2067
+'CubicAppell.Split.rev_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.clear_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+TopPair.lean 53acb0fbf91d6250d33251c27ede01bc6f296d57232f40428a64eab5fede4e5b
+CubicAppell.Split.rightmost_split (q : ℝ) (n : ℕ) (he : (P (↑q) (n + 2)).discr = 0) :
+  ∃ a r δ b,
+    0 < r ∧
+      0 < δ ∧
+        cubic (↑q) (n + 2) ↑a = 0 ∧
+          deriv (cubic (↑q) (n + 2)) ↑a = 0 ∧
+            deriv (deriv (cubic (↑q) (n + 2))) ↑a ≠ 0 ∧
+              (∀ (z : ℂ), dist z ↑a < r → (cubic (↑q) (n + 2) z = 0 ↔ z = ↑a)) ∧
+                b 0 = ↑a ∧
+                  HasDerivAt b 1 0 ∧
+                    (∀ (h : ℝ), 0 < h → h < δ → Top (n + 2) q a r b h) ∧
+                      Rates b ∧ Tendsto (fun s => (b s - b (-s)) ^ 2 / (-s ^ 2 / 2)) (𝓝[≠] 0) (𝓝 (-8))
+'CubicAppell.Split.top_of_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Split.rightmost_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerPoly.lean 540da2a6c1ab94f5e2f474e1e57527539cd3b072e67b73a8c2d72b3ee176a6e5
+'CubicAppell.Census.at_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Q_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Q_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAppell.Census.Q_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackFamily.lean c7ababc63dd45831cdb4666d15f5eadd371696627adcbac0ada8acd9b679171f
+PackBoundary.lean fe50f145d82bceb0cca609ec6d0bed968cbc9083843cc6bb72329f531fbe240c
+PackSecond.lean 258ccabdb0ac3f89f4476f033c967f77e7e18330e34c92807a8ec036ded57568
+PackDegree.lean e0c6ce37888c48001ef1efab692874ee542d5cd17e60fd0824c2a9a44d641619
+PackZero.lean 24a9228d8492423b2c2175694fc2dac348fbfaa09a33da8b7360697e1f6022fd
+PackBound.lean 1f7ae76e23068d07858c285a0e6afd03b4e6ca015c9ee55255eeebcdae84ee0b
+'Packing.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackCount.lean 93bdcf460a630bd54e809cf7b7556910f78dea8aaa9180b6889626972f2100f3
+'Packing.exact_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.gcd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackFive.lean 410f67378ea8b8ad6347eceb2a712128748dee628001002ac089313c5787004e
+PackException.lean d754d19ed9980ae88760084ac169b74247279d4f373594a436b9c3621065fef1
+TheoremA.lean 7ad9336f1d65679635727541dfd209f3eb474c736fde8811f3652107e5b2ad04
+Packing.theoremA.{u_1} {F : Type u_1} [Field F] [IsAlgClosed F] (n : ℕ) (hn : 4 ≤ n)
+  (hv : ringChar F = 0 ∨ n < ringChar F) (q : F) :
+  have S := {x | rootMultiplicity x (poly q n) = 2};
+  S.Finite ∧
+    8 * S.ncard ≤ 3 * n + 2 ∧ (q = 0 → 8 * S.ncard ≤ 3 * n) ∧ (S.ncard = n / 2 ↔ n = 5 ∧ ringChar F = 53 ∧ q ^ 3 = -1)
+'Packing.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.second_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.only53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.two53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.complex_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 42 files, 85 reports including 12 packing reports.

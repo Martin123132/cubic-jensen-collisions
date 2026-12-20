@@ -9,3 +9,5 @@ companion/** -text
 companion/*.pdf binary
 appell-powers/** -text
 appell-powers/*.pdf binary
+contact-packing/** -text
+contact-packing/*.pdf binary
