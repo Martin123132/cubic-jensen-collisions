@@ -4,17 +4,24 @@
 
 Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
 
-Five research drafts for independent review study the same cubic Appell polynomials. Revision 3 asks which real roots collide. The companion studies how the first collision changes with degree. The third paper rules out nonreal collisions at real times and counts the real events. The fourth asks how many distinct pairs can collide at one fixed heat, including in positive characteristic. The fifth shows how a fourth-order perturbation separates complex collision times.
+Six research drafts for independent review, organised into two series:
+
+- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5). Which roots collide, in what order, and how do perturbations separate their collision times?
+- [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](wild-cubic-traces/Cubic-trace-precision.pdf).
+
+## Part I: Polynomial Collisions and Heat Flow
+
+The first five papers study cubic Appell polynomials. They start with the local limit of a finite Jensen transform and follow collisions from real heat flow to complex collision times.
 
 | Paper | Read | Check |
 | --- | --- | --- |
-| **Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
-| **Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
-| **No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
-| **Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
-| **Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
+| **1. Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
+| **2. Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
+| **3. No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
+| **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
+| **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
 
-## Quartic separation RC4: complex collision times
+### Quartic separation RC4: complex collision times
 
 If two double roots at distinct locations $a$ and $a'$ share a heat $v$, how can we tell their collision times apart? Under the quartic perturbation with parameter $r$, the difference between the two heat velocities is
 
@@ -24,7 +31,7 @@ $$
 
 In each fixed degree, the heat discriminant is squarefree for all sufficiently small **nonzero** complex $r$. This does not assert squarefreeness at $r=0$. The paper also gives the signed splitting law at an isolated triple spatial root and the leading coefficient of the outer discriminant. The [project history](quartic-separation/PROVENANCE.md) traces the question back to the earlier zero-motion experiments. The [verification package](quartic-separation/) includes the Lean sources, replay instructions and four exact checks.
 
-## Contact packing RC1: simultaneous collisions
+### Contact packing RC1: simultaneous collisions
 
 Fix a heat $q$ and a degree $n\ge4$. Over an algebraically closed field of characteristic zero or characteristic $p>n$, the number $K$ of distinct double roots satisfies
 
@@ -34,7 +41,7 @@ $$
 
 The only way to have all $\lfloor n/2\rfloor$ pairs collide is $n=5$, characteristic $53$ and $q^3=-1$. At $q=-1$, neither double root is visible in the prime field. The [verification package](contact-packing/) includes the Lean proof of both bounds and the classification, plus exact checks of the examples.
 
-## Cubic Appell powers RC2: real collisions
+### Cubic Appell powers RC2: real collisions
 
 At real heat, every nonreal zero of the cubic Appell family is simple. At any **nonzero real** power-time collision, one conjugate pair becomes two real roots as time increases. They are the two smallest real roots when $\lambda t_0>0$ and the two largest when $\lambda t_0<0$. In degree $n$, the pair in a fixed disk satisfies
 
@@ -44,7 +51,7 @@ $$
 
 The numerator is the complex square, not the squared distance. The [verification package](appell-powers/) includes the Lean sources, a replay script and exact finite checks. The [statement map](appell-powers/FORMAL-SCOPE.md) distinguishes the formal results from the paper's alternative analytic proofs.
 
-## Companion 1.1: sharp curvature in degree
+### Companion 1.1: sharp curvature in degree
 
 Let $q_n$ be the first collision time in degree $n$ and $a_n=(-8q_n/3)^3$. Theorem 1 gives sharp bounds for the change in successive gaps:
 
@@ -56,7 +63,7 @@ Only degree 4 attains the minimum and only degree 13 attains the maximum. Coroll
 
 The [companion folder](companion/) contains the standalone argument and a separate verification package. Use a fresh environment for each paper: the companion requires python-flint 0.9.0 and Revision 3 requires 0.8.0. [Verification runs for Revision 3 and the companion](https://github.com/Martin123132/cubic-jensen-collisions/actions/workflows/verify.yml).
 
-## Revision 3: finite Jensen limits and collision order
+### Revision 3: finite Jensen limits and collision order
 
 Revision 3, 17 December 2026. Research draft for independent review. The results concern a fixed local cluster, conditional on a multiple zero. This is **not a proof of the Riemann Hypothesis** or a claim that a multiple zeta zero exists.
 
@@ -67,7 +74,7 @@ When the leading heat and finite Jensen effects cancel, what sets the next colli
 - **Page 6:** Equation (10) bounds the scaled distance from first contact to the sign change in the boundary identity. The lower bound $175/27$ is attained only by the cubic. This is not a root-spacing estimate.
 - **Pages 9–10:** Classical inputs, references and limits of the claims. [Provenance](PROVENANCE.md) distinguishes the August notes from the December proofs.
 
-## Reproduce the Revision 3 checks
+### Reproduce the Revision 3 checks
 
 Use 64-bit Python 3.13 in a fresh environment. No RH checkout, private data or external computation service is needed. After installing the dependencies the tests run offline.
 
@@ -101,6 +108,34 @@ The first three are the revision 3 checks. The last two preserve earlier computa
 
 To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir <separate-output-directory>` with an existing output directory. Different TeX installations and build dates may change the PDF bytes. The archived PDF is checked as supplied.
 
+## Part II: Local Fields and Trace Forms
+
+| Paper | Read | Check |
+| --- | --- | --- |
+| **6. The precision of cubic trace forms in a wild Eisenstein family** · RC1 | [PDF, 7 pages](wild-cubic-traces/Cubic-trace-precision.pdf) · [TeX](wild-cubic-traces/Cubic-trace-precision.tex) | [Lean proof map](wild-cubic-traces/FORMAL-SCOPE.md) · [Replay instructions](wild-cubic-traces/README.md#replay-the-formal-proof) · [Sealed ZIP](archives/wild-cubic-traces-RC1.zip) |
+
+Suppose we know the values of $x\mapsto\operatorname{Tr}(x^3)$ only to finite precision, and the integral basis is unknown. For the fields generated by
+
+$$
+X^e+eaX^{e-1}+p,\qquad e=p^t,\quad p>3\text{ prime},\quad t\ge1,\quad a\in\mathbb Z_p^\times,
+$$
+
+Theorem A gives the sharp uniform threshold: **$2t+2$ base-$p$ digits** identify the field up to isomorphism within this family. At $p=7$ and degree $49$, the six fields form three indistinguishable pairs at digits four and five. Digit six separates all six fields. Theorem B gives one explicit change of basis that works throughout the intermediate range.
+
+### Verify paper 6
+
+From the repository root, with Python 3.10 or newer:
+
+```sh
+python -B wild-cubic-traces/verify.py --controls
+```
+
+Alternatively, unpack the [sealed RC1 archive](archives/wild-cubic-traces-RC1.zip) into an empty directory and run the same command from that directory. The verifier checks 52 file hashes, the exact inventory and two arithmetic suites. Keep Git metadata and build outputs outside the extracted `wild-cubic-traces/` folder.
+
+ZIP SHA-256: `e80631ff5cfb6b14cd48af682744be76c68b285ce8a825b743740803d2533e2c`
+
+The [Lean replay](wild-cubic-traces/README.md#replay-the-formal-proof) is separate from the arithmetic checks. It rebuilds 39 modules against pinned, prebuilt Mathlib and compares 219 axiom reports with the [reference transcript](wild-cubic-traces/formal/replay.txt).
+
 ## History and citation
 
 The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. Use [CITATION.cff](CITATION.cff) for Revision 3. Cite the other papers separately:
@@ -112,6 +147,8 @@ Martin Ollett. [No nonreal collisions at real times for cubic Appell powers](app
 Martin Ollett. [Packing double roots of cubic Appell polynomials](contact-packing/Packing-double-roots.pdf). Research draft RC1, 20 December 2026.
 
 Martin Ollett. [Quartic separation and triple contacts of cubic Appell polynomials](quartic-separation/Quartic-separation.pdf). Research draft RC4, 20 December 2026.
+
+Martin Ollett. [The precision of cubic trace forms in a wild Eisenstein family](wild-cubic-traces/Cubic-trace-precision.pdf). Research draft RC1, 21 December 2026.
 
 ## Licence
 

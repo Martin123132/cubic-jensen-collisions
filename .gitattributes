@@ -13,3 +13,6 @@ contact-packing/** -text
 contact-packing/*.pdf binary
 quartic-separation/** -text
 quartic-separation/*.pdf binary
+wild-cubic-traces/** -text
+wild-cubic-traces/*.pdf binary
+archives/*.zip binary

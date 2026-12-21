@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=25mm,top=26mm,bottom=26mm]{geometry}
+\definecolor{ink}{RGB}{11,84,82}
+\definecolor{muted}{RGB}{64,81,87}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={The precision of cubic trace forms in a wild Eisenstein family},
+ pdfauthor={Martin Ollett},pdfsubject={Local fields, integral equivalence and truncated valuation rings}]{hyperref}
+\setlength\headheight{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}M. Ollett\quad / \quad Cubic trace forms}
+\fancyhead[R]{\small\color{ink}Wild Eisenstein extensions}
+\fancyfoot[L]{\small\color{muted}Research draft for independent review\quad / \quad RC1\quad / \quad 21 December 2026}
+\fancyfoot[R]{\small\color{muted}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\setlength\emergencystretch{1.3em}
+\raggedbottom
+\linespread{1.13}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\lab}[1]{\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\ruleline}{\par\smallskip{\color{ink}\hrule height .75pt}\smallskip}
+\newcommand{\Q}{\mathbb Q_p}
+\newcommand{\Z}{\mathbb Z_p}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\Tr}{Tr}
+\begin{document}
+\setlength\abovedisplayskip{8pt}\setlength\belowdisplayskip{8pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{6pt}
+\thispagestyle{first}
+\pdfbookmark[1]{The precision law}{prec}
+{\color{ink}\LARGE\bfseries The precision of cubic trace forms\\[3pt]in a wild Eisenstein family\par}
+{\large Martin Ollett}\par
+\ruleline
+\lab{Abstract} How many digits of $x\mapsto\Tr(x^3)$ determine a local field if one
+may change the integral basis without preserving the identity vector?
+For a family of degree $p^t$ over $\Q$, the exact answer is $2t+2$.
+In an intermediate range the cubic distinguishes residue classes modulo cubes,
+even though the rings it recovers are all isomorphic. We give one explicit
+integral change of basis for the whole range and determine the least exponent
+in its power construction. Both the classification and the construction
+are formalised in Lean.
+
+\lab{Setting} Let $p>3$ be prime, $t\ge1$ and $e=p^t$. For $a\in\Z^\times$ put
+\begin{equation}\label{family}
+ f_a(X)=X^e+eaX^{e-1}+p,\qquad f_a(\theta_a)=0,\qquad E_a=\Q(\theta_a).
+\end{equation}
+Write $\OO_a,\PP_a$ for the integer ring and its maximal ideal, and $\Tr_a$
+for the field trace to $\Q$. For $s\ge1$ set $R_s=\Z/p^s\Z$ and
+\[
+ C_{a,s}:\OO_a/p^s\OO_a\longrightarrow R_s,\qquad
+ x\longmapsto\Tr_a(x^3)\bmod p^s.
+\]
+Equivalence means $C_{a,s}=C_{b,s}\circ G$ for one invertible $R_s$-linear
+map $G$. There is no output multiplier or division by the degree.
+
+\ruleline
+\lab{Theorem A} The fields $E_a,E_b$ are isomorphic over $\Q$ precisely
+when $\bar a=\bar b$ in $\F$. The equivalence classes of their cubic forms
+are given by the following table.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Precision & Necessary and sufficient condition & Classes\\
+\midrule
+$1\le s\le t$ & None: every form vanishes & $1$\\
+$s=t+1$ & None: one nonzero class & $1$\\
+$t+2\le s\le 2t+1$ & $\bar a/\bar b\in(\F^\times)^3$ & $\gcd(3,p-1)$\\
+$s\ge 2t+2$ & $\bar a=\bar b$ & $p-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For distinct residues the first distinguishing digit is $t+2$ for a noncube
+ratio and $2t+2$ otherwise. In contrast, the first distinguishing length of
+$\OO_a/\PP_a^L$ is $L=(t+1)e$ for every distinct pair.
+\ruleline
+
+\lab{Example} At $p=7$, $t=2$, the six fields have degree $49$.
+Digits one and two give zero; digit three gives one nonzero class.
+Digits four and five give the pairs $\{1,6\}$, $\{2,5\}$ and $\{3,4\}$.
+All six separate at digit six. The ring lengths seen at digits five and six
+are $100$ and $149$, straddling the first distinguishing length $147$.
+
+\lab{Reading the proof} Section~1 gives the change of basis. Section~2
+recovers a quotient ring from the cubic. Section~3 identifies the first
+length that distinguishes the rings. Sections~4 and 5 explain what the
+trace still distinguishes before that length.
+
+\newpage
+\head{1}{One substitution for all middle digits}
+Call $t+2\le s\le 2t+1$ the middle range. Suppose that the residue ratio
+is a cube. Choose any $c\in\Z^\times$ with $\bar a=\bar b\bar c^{\,3}$.
+Let $F:\OO_a\to\OO_b$ be the linear map matching the power bases:
+$F(\theta_a^i)=\theta_b^i$ for $0\le i<e$. It need not preserve products.
+In the target ring put $X=\theta_b$ and define
+\begin{equation}\label{weights}
+ w_d(X)=X-d-p^{t-1}d^2X^{e-1},\qquad
+ U=\frac{w_a(X)}{c^3w_b(X)},\qquad v_k=cU^k.
+\end{equation}
+The weights reduce to $-\bar d$ at $X=0$ in the residue field. Thus $U$
+and $v_k$ are units and $G_k(z)=v_k F(z)$ is an integral linear isomorphism
+for each integer $k\ge0$.
+
+\ruleline
+\lab{Theorem B} In the middle range the following congruences suffice.
+When $\bar a\ne\bar b$, each is also necessary for its stated requirement.
+Here $G_k$ also denotes the reduction of that same integral map.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Requirement & At precision $s$ & At all middle precisions\\
+\midrule
+$C_{b,s}\circ G_k=C_{a,s}$ &
+ $3k\equiv1\bmod p^{s-1}$ & $3k\equiv1\bmod p^{2t}$\\
+$v_k^3w_b=w_a\bmod p^s\OO_b$ &
+ $3k\equiv1\bmod p^{s+t-1}$ & $3k\equiv1\bmod p^{3t}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, $K=(2p^{2t}+1)/3$ works for the cubic at every middle
+precision. For distinct labels it is the least such exponent, yet
+\begin{equation}\label{defect}
+ v_K^3 w_b-w_a \ \in\ p^{t+1}\OO_b^\times .
+\end{equation}
+This error is nonzero modulo $p^s$ at \emph{every} middle digit. The
+optimality assertion concerns the family \eqref{weights} with $F,c$ fixed.
+\ruleline
+
+\lab{Why two exponents?} A cubic trace only tests a weight up to the
+radical of a trace pairing. The second row asks for equality in the full
+ring instead. At $p=13$, $t=2$, take $a=24$, $b=3$, $c=2$. At both
+digits four and five the same map with $K=19\,041$ preserves the cubic.
+The least common exponent for the weight identity is $3\,217\,873$.
+
+\sub{Relation to earlier work}
+In degree $p$ the field representatives are already in Amano's
+classification \cite{amano}, as tabulated in \cite[Prop.~1.8]{yy}:
+take $\lambda=p-1$ in the first family and parameter zero in the second
+for label $-1$. Fejzullahu and Keating \cite{fk} study three-term
+presentations for extensions with two indices of inseparability.
+Our question concerns how much of the \emph{trace form} survives reduction.
+We do not assume a classification of the fields.
+
+The unit-times-isomorphism argument below follows the regrouping used
+by Shapiro and O'Ryan \cite[Lemmas 12 and 14]{so} for trace forms over
+fields. Here we compare two quotients over $R_s$. They need not be free
+over $R_s$, and the final change of basis must act on the original modules.
+
+\newpage
+\head{2}{The ring determined by the cubic}
+The polynomial \eqref{family} is Eisenstein. In the valuation normalised by
+$v(p)=1$ its root has value $1/e$. In a power-basis expansion the nonzero
+summands have distinct fractional parts of their valuations. The minimum
+cannot cancel, so an element is integral exactly when all its coefficients
+are integral. In particular
+\[
+ \OO_a=\Z[\theta_a],\qquad \PP_a=(\theta_a),\qquad
+ p\OO_a=\PP_a^e,\qquad \OO_a/\PP_a=\F .
+\]
+Newton sums give the traces of the basis elements:
+\begin{equation}\label{newton}
+ \Tr_a(1)=e,\qquad
+ \Tr_a(\theta_a^m)=(-ea)^m\qquad (1\le m<e).
+\end{equation}
+Thus the cubic vanishes through precision $t$; evaluating at $1$ gives
+a nonzero value at every greater precision.
+
+\sub{2.1. The largest ideal killed by trace}
+Take $s=t+1+j$, $j\ge0$. The largest ideal of $\OO_a$ whose trace lies
+in $p^s\Z$ is
+\begin{equation}\label{rad}
+ I_{a,s}=p^j\PP_a^2=\PP_a^{L_s},\qquad L_s=je+2.
+\end{equation}
+Indeed $\PP_a^2$ has integral basis $p,p\theta_a,\theta_a^2,\ldots,
+\theta_a^{e-1}$, as one sees by valuation. Its traces lie in
+$p^{t+1}\Z$ by \eqref{newton}, since $2t\ge t+1$. Multiplication by $p^j$
+gives the inclusion. The preceding ideal contains $p^j\theta_a$ with
+trace $-p^{s-1}a$, proving maximality. Equivalently, this is the usual
+inverse-different calculation for a monogenic order, here made directly
+on the basis.
+
+\sub{2.2. Recovering multiplication without a marked identity}
+Write $C=C_{a,s}$. The combination
+\[
+ C(x+y+z)-C(x+y)-C(y+z)-C(z+x)+C(x)+C(y)+C(z)
+\]
+equals $6\Tr_a(xyz)$ in $R_s$. Since $6$ is a unit, equivalence preserves
+the trilinear form, and the converse follows by taking the diagonal.
+Its radical in one slot is $I_{a,s}/p^s\OO_a$: setting $z=1$ tests the
+trace on the ideal generated by $x$.
+
+Let $A_d=\OO_d/I_{d,s}$, $d=a,b$, and let $\lambda_d$ denote the
+descended field trace modulo $p^s$, not a trace computed on $A_d$.
+The pairing $\lambda_d(xy)$ has zero radical by construction.
+A cubic equivalence induces a linear bijection $g:A_a\to A_b$.
+Regrouping the products $xyz=(xy)1z$ as in \cite[Lemma 12]{so} gives
+\[
+ \lambda_b\big((g(x)g(y)-g(1)g(xy))g(z)\big)=0
+ \quad\text{for all }z.
+\]
+Hence $g(x)g(y)=g(1)g(xy)$. Taking $x=y=g^{-1}(1)$ proves that
+$u=g(1)$ is a unit. Thus $\phi=u^{-1}g$ is a unital ring isomorphism and
+\begin{equation}\label{rigidity}
+ \lambda_a(x)=\lambda_b(u^3\phi(x)).
+\end{equation}
+This deduction uses neither division by a nonunit nor freeness of $A_d$.
+
+\newpage
+\head{3}{Where the truncated rings separate}
+Put $H=(t+1)e$. The perturbing term $ea\theta_a^{e-1}$ has order $H-1$
+when the uniformizer has order one. Therefore for $1\le L<H$,
+\begin{equation}\label{small}
+ \OO_a/\PP_a^L \simeq \Z[X]/(X^e+p,X^L).
+\end{equation}
+The indicated map is onto. Both sides have $p^L$ elements, by the same
+power-basis argument for the Eisenstein polynomial $X^e+p$ on the right.
+
+\sub{3.1. Distinct residues}
+Use the valuation $\nu$ of $E_b$ with $\nu(\theta_b)=1$ and $\nu(p)=e$.
+Write $\theta=\theta_b$. For $\bar a\ne\bar b$ we claim
+\begin{equation}\label{maximum}
+ \max_{y\in\OO_b}\nu(f_a(y))=H-1 .
+\end{equation}
+A unit gives value zero, and an element of order at least two gives $e$.
+For a uniformizer $y=\theta u$ with $u$ a unit,
+\begin{equation}\label{eval}
+ f_a(y)=\theta^e(u^e-1)+e\theta^{e-1}(a u^{e-1}-b).
+\end{equation}
+Value above $e$ requires $\bar u^e=1$, hence $\bar u=1$. The second
+term then has order $H-1$. Cancellation could occur only if
+$\nu(u^e-1)=te-1$.
+
+For $z$ of positive finite order $d$, the binomial expansion gives
+\begin{equation}\label{raise}
+ \nu((1+z)^p-1)=\min(pd,e+d).
+\end{equation}
+The intermediate terms have orders $e+id$ for $2\le i<p$, and a tie
+would require $(p-1)d=e$, impossible. Iterate $t$ times starting at
+$z=u-1$. Once a multiplication by $p$ occurs the result stays divisible
+by $p$, since $p\mid e$. Otherwise it is $d+te$. Neither can be $te-1$.
+For $u=1$ we attain $H-1$, proving \eqref{maximum}.
+
+Every unital map between the two length-$L$ rings fixes the scalar images:
+at finite length they are represented by integers. Lifting the image of
+$\theta_a$ would give $\nu(f_a(y))\ge L$. Thus at $L\ge H$ there is
+not even such a map, and an isomorphism of the fields is impossible.
+
+\sub{3.2. Equal residues}
+If $\bar a=\bar b$, substitute $u=1+pZ$ in \eqref{eval} and divide by
+$ep\theta^{e-1}$. The result is the integral polynomial
+\[
+ \theta\sum_{i=1}^{e}\binom{e-1}{i-1}\frac{p^{i-1}}{i} Z^i
+       +\frac{a(1+pZ)^{e-1}-b}{p}.
+\]
+Indeed $v_p(i)\le i-1$. Modulo $\theta$ this is $(a-b)/p+a(e-1)Z$,
+with unit slope. Hensel's lemma gives a root in $\OO_b$. Hence $f_a$
+has a root in $E_b$ and the equal degrees give a $\Q$-isomorphism.
+It preserves integer rings and field traces, proving equivalence at
+every precision for equal residues.
+
+\lab{Two scales} Ordinary reduction modulo $p^s$ has length $es$.
+In contrast, once the trace is visible, its radical quotient has length
+$es-(H-2)$ by \eqref{rad}. Its last length below $H$ is $te+2$ and
+its next length is $H+2$. Thus the ring obstruction is first available
+to the cubic at $s=2t+2$.
+
+\newpage
+\head{4}{A common ring with different trace forms}
+\lab{The first visible digit} At $s=t+1$ the length in \eqref{rad} is two.
+Both quotients are the dual numbers $\F[X]/(X^2)$, with descended
+trace $x+yX\mapsto p^t(x-\bar a y)$ on the source. Scaling $X$ by
+$\bar a/\bar b$ matches the traces, hence also the cubics. It lifts to the
+invertible linear map $\theta_a^i\mapsto(a/b)^i\theta_b^i$ on the power
+bases. Terms of index at least two vanish in the quotient.
+
+\lab{Necessity in the middle} Write $s=t+1+j$ with $1\le j\le t$.
+Then $e<L_s=je+2<H$. By \eqref{small} the two radical quotients have a
+common presentation. Any isomorphism between them sends $X$ to
+$\gamma X\bmod X^2$ with $\gamma\in\F^\times$. Since $X^e=-p$, comparison
+modulo $X^{e+1}$ gives $\gamma^e=1$, so $\gamma=1$.
+Thus every such isomorphism fixes $p^j X$ because $p^j X^2=0$.
+This element spans the last nonzero layer and is killed by $X$.
+Equation \eqref{rigidity} on that layer now gives
+\[
+ -p^{s-1}a\equiv -p^{s-1}b\bar u^3\pmod {p^s}.
+\]
+In particular $\bar a/\bar b$ must be a cube.
+
+\sub{4.1. An explicit test for sufficiency}
+To realise the substitution on the original modules we use
+the weights in \eqref{weights}. Write $X$ for the common generator and
+$\lambda_d$ for the functional on the common quotient. The key identity is
+\begin{equation}\label{symmetry}
+ \lambda_a(w_b z)=\lambda_b(w_a z)\qquad\text{for every }z.
+\end{equation}
+Here is a basis check in $R_s$. The values of the left side are
+\[
+\begin{array}{c|ccccc}
+z&1&X&X^2&X^m\ (3\le m\le e-2)&X^{e-1}\\ \hline
+\lambda_a(w_b z)&-e(a+b)&e^2(a^2+b^2)+eab&-e^2ab(a+b)&0&-pe .
+\end{array}
+\]
+For $m\ge1$, multiply out to get
+$\lambda_a(X^{m+1})-b\lambda_a(X^m)+eb^2\lambda_a(X^{m-1})$,
+using $X^e=-p$. Apply \eqref{newton} and $e^3=0$ in $R_s$.
+Every entry is symmetric. Omitting the high term of $w_b$ would leave
+a discrepancy $e^2(a^2-b^2)$ at $X$.
+
+\lab{A check on the sign} For $p=5$, $t=1$, $a=2$, $b=1$, the ratio
+is a cube since $3^3\equiv2\bmod5$. Without the correction, the two
+values at $X$ are $110$ and $35$ modulo $125$. The missing terms add
+$25$ and $100$, respectively. Both corrected values are $10$ modulo
+$125$.
+
+For any unit $v\in\OO_b$, the linear map $vF$ preserves the cubic
+at precision $s$ exactly when
+\begin{equation}\label{test}
+                     v^3 w_b=w_a\quad\text{in the common quotient}.
+\end{equation}
+Indeed $F$ induces the identity there. Polarising and testing $(z,1,1)$
+gives $\lambda_b(v^3z)=\lambda_a(z)$, which conversely suffices by testing
+cubes. Replace $z$ by $w_bz$ and use \eqref{symmetry} and the zero radical.
+All steps reverse since $w_b$ is a unit. No multiplicativity of $F$ on
+the full modules is assumed.
+
+\newpage
+\head{5}{The two exact periods}
+Keep $s=t+1+j$ in the middle range. Choose $c$ as in Section~1.
+By \eqref{weights}, the numerator of $U-1$ is
+\[
+ (c^3b-a)+(1-c^3)X-p^{t-1}(a^2-c^3b^2)X^{e-1}.
+\]
+The constant lies in $p\Z$, the last term in $(X^2)$, and the
+denominator is a unit. Hence $\nu(U-1)\ge1$, with equality when
+$\bar a\ne\bar b$ because then $1-c^3$ is a unit. We take $\nu(0)=+\infty$.
+
+\lab{Orders of the principal unit} For distinct residues start
+\eqref{raise} at order one. The first $t$ steps give $p,p^2,\ldots,p^t=e$,
+since $(p-1)p^{t-1}<e$. Each subsequent step adds $e$, so
+\begin{equation}\label{climb}
+ \nu(U^{p^{t+r}}-1)=e(r+1)\quad(r\ge0).
+\end{equation}
+For equal residues the same right side is a lower bound.
+The trace quotient has length $je+2$, whereas the full reduction
+has length $se$. Thus for distinct residues we have
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Ring & Order $p^n$ of $U$ & $\nu(U^{p^{n-1}}-1)$ & $\nu(U^{p^n}-1)$\\
+\midrule
+$\OO_b/\PP_b^{je+2}$ & $p^{s-1}$ & $je$ & $(j+1)e$\\
+$\OO_b/p^s\OO_b$ & $p^{s+t-1}$ & $(s-1)e$ & $se$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are the valuations of $U^{p^n}-1$ one step before,
+and at, the indicated order. Checking both is essential for necessity.
+
+\lab{Proof of Theorem B} In either ring, cancelling $c^3w_b$ turns the
+weight equation for $v_k$ into $U^{3k}=U$. By \eqref{test} the first ring
+tests the cubic. The second tests the stronger equation. The table proves
+the individual congruences, and taking the top digit $2t+1$ proves the
+simultaneous ones. All the reductions use the same integral map.
+
+The least nonnegative inverse of $3$ modulo $p^n$, $n>0$, is $(2p^n+1)/3$ if
+$p^n\equiv1\bmod 3$, and $(p^n+1)/3$ otherwise. At $n=2t$ this gives
+$K$. For distinct residues put $q=U^{p^{2t}}$. Since $3K=2p^{2t}+1$,
+\[
+ v_K^3w_b-w_a=(q-1)(q+1)U c^3w_b .
+\]
+Only $q-1$ is a nonunit. Its value by \eqref{climb} is $e(t+1)$, proving
+\eqref{defect}. The error survives at every $s\ge t+2$ in the middle range.\done
+
+\lab{Completion of Theorem A} Theorem B supplies middle sufficiency.
+At $s=2t+2$, \eqref{rad} gives $L_s=H+2$; by Section~3 distinct labels
+cannot be equivalent then or later. The class count follows from cyclicity
+of $\F^\times$. The labels $1,-1$ are distinct with cube ratio, so no
+earlier precision distinguishes all fields.\done
+
+\newpage
+\head{6}{Formal verification and reproducibility}
+The formal statements are in Lean 4 with Mathlib. The first three entries
+below are in the namespace \texttt{WildTrace}; the remaining entries are
+in \texttt{WildTrace.Explicit}. The accompanying proof map gives the files,
+definitions and replay instructions.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean entry points\\
+\midrule
+Theorem A, all precisions and counts & \texttt{complete}, \texttt{pairwise}\\
+Field and ring comparison & \texttt{fields\_iff}, \texttt{ring\_cutoff}\\
+Sharp detection threshold & \texttt{first\_complete}, \texttt{witness}\\
+Substitution and compatibility & \texttt{preserves\_iff}, \texttt{single\_multiplier}\\
+Two orders and exponent tests & \texttt{orders}, \texttt{pointwise}, \texttt{uniform}\\
+Least exponents and nonzero error & \texttt{least\_both}, \texttt{exact\_saving}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lab{Scope} The formal comparison uses the full integer rings and ordinary
+field traces. The proof identifies integral coordinates and reduction maps
+before it applies the finite computation. It proves the stated results,
+not a line-by-line transcription of this exposition. For example, where
+Section~3 uses Hensel's lemma, the formal proof constructs finite solutions
+and passes to an integral root by compactness. It tracks associations to
+powers by units in truncated rings, without defining a valuation on zero
+divisors. For \eqref{defect} it proves nonvanishing and association to
+$p^{t+1}$ in every middle reduction.
+
+\lab{Verification} The bundle contains 38 proof modules and one audit
+module. The 219 transitive axiom reports involve only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The replay uses pinned,
+prebuilt Mathlib dependencies. Two separate integer-arithmetic programs
+check sample substitutions, ring cutoffs and deliberately incorrect
+weights. These finite checks are not hypotheses of the formal proofs.
+
+\lab{Contributions} Martin Ollett initiated and directed the research.
+OpenAI Codex contributed to the mathematical arguments, formal proofs,
+computations and writing. Additional AI-assisted checks included the
+power construction in Section~1. These checks do not constitute independent
+human peer review.
+
+\begingroup
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{amano} S. Amano, Eisenstein equations of degree $p$ in a $p$-adic
+field, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} \textbf{18} (1971), 1--21.
+\bibitem{fk} E. Fejzullahu and K. Keating,
+\href{https://arxiv.org/abs/2101.01858}{Extensions of local fields given by
+3-term Eisenstein polynomials}, arXiv:2101.01858 (2021).
+\bibitem{so} D. B. Shapiro and M. O'Ryan,
+\href{https://doi.org/10.1016/j.jpaa.2013.03.005}{Centers of higher degree
+trace forms}, \emph{J. Pure Appl. Algebra} \textbf{217} (2013), 2263--2273.
+\bibitem{yy} S. Yokoyama and M. Yoshida,
+\href{https://arxiv.org/pdf/1105.5520\#page=3}{An identification for
+Eisenstein polynomials over a $p$-adic field}, arXiv:1105.5520v2 (2013),
+Proposition 1.8 and Table 1.1.
+\end{thebibliography}
+\endgroup
+\label{end}
+\end{document}

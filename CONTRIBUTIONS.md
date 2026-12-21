@@ -25,3 +25,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## Quartic separation, RC4
 
 **Martin Ollett** initiated and directed the investigation and is the human author responsible for the claims. **OpenAI Codex** contributed to the proofs, Lean formalization, computations and drafting. **ChatGPT** and **Dot** assisted with mathematical review and checks of the arguments. These AI-assisted checks are not independent human peer review. See [page 8 of the paper](quartic-separation/Quartic-separation.pdf#page=8), the [formal proof map](quartic-separation/FORMAL-SCOPE.md) and the [research chronology](quartic-separation/PROVENANCE.md).
+
+## Cubic trace precision, RC1
+
+**Martin Ollett** initiated and directed the research and is the human author responsible for the claims. **OpenAI Codex** contributed mathematical arguments, Lean proofs, computations and writing. Additional AI-assisted checks covered the power construction in Section 1. These checks are not independent human peer review. See [page 7 of the paper](wild-cubic-traces/Cubic-trace-precision.pdf#page=7) and the [formal proof map](wild-cubic-traces/FORMAL-SCOPE.md).

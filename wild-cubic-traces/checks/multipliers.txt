@@ -1,0 +1,46 @@
+p=5 t=1 a=2 b=1 c=3 K=17 J=42
+  cycle 125 exponents: trace=5 strong=1
+  s=3: powers=2,3; defect p^2; failed k=2 at X^0+0: source=5 target=30
+p=7 t=1 a=1 b=6 c=3 K=33 J=229
+  cycle 343 exponents: trace=7 strong=1
+  s=3: powers=2,3; defect p^2; failed k=5 at X^0+0: source=7 target=56
+p=5 t=2 a=7 b=1 c=8 K=417 J=10417
+  cycle 3125 exponents: trace=25 strong=1
+  s=4: powers=3,5; defect p^3; failed k=17 at X^0+0: source=25 target=525
+  cycle 15625 exponents: trace=25 strong=1
+  s=5: powers=4,6; defect p^3; failed k=42 at X^0+0: source=25 target=1275
+p=7 t=2 a=9 b=12 c=3 K=1601 J=78433
+  s=4: powers=3,5; defect p^3; failed k=33 at X^0+0: source=49 target=735
+  s=5: powers=4,6; defect p^3; failed k=229 at X^0+0: source=49 target=4851
+p=13 t=2 a=24 b=3 c=2 K=19041 J=3217873
+  s=4: powers=3,5; defect p^3; failed k=113 at X^0+0: source=169 target=15548
+  s=5: powers=4,6; defect p^3; failed k=1465 at X^0+0: source=169 target=200096
+p=11 t=1 a=8 b=1 c=2 K=81 J=444
+  cycle 1331 exponents: trace=11 strong=1
+  s=3: powers=2,3; defect p^2; failed k=4 at X^0+0: source=11 target=1221
+p=5 t=3 a=2 b=1 c=-2 K=10417 J=651042
+  s=5: powers=4,7; defect p^4; failed k=42 at X^0+0: source=125 target=1375
+  s=6: powers=5,8; defect p^4; failed k=417 at X^0+0: source=125 target=12625
+  s=7: powers=6,9; defect p^4; failed k=1042 at X^0+0: source=125 target=31375
+p=7 t=3 a=1 b=6 c=10 K=78433 J=26902405
+  s=5: powers=4,7; defect p^4; failed k=229 at X^0+0: source=343 target=9947
+  s=6: powers=5,8; defect p^4; failed k=1601 at X^0+0: source=343 target=67571
+  s=7: powers=6,9; defect p^4; failed k=11205 at X^0+0: source=343 target=470939
+p=5 t=1 a=-1 b=1 c=-1 K=17 J=42
+  trap: source=target=5 at 1, not at 1+X
+  cycle 125 exponents: trace=5 strong=1
+  s=3: powers=2,3; defect p^2; failed k=2 at X^1+1: source=95 target=70
+p=7 t=1 a=-1 b=1 c=-1 K=33 J=229
+  trap: source=target=7 at 1, not at 1+X
+  cycle 343 exponents: trace=7 strong=1
+  s=3: powers=2,3; defect p^2; failed k=5 at X^1+1: source=175 target=273
+p=11 t=1 a=-1 b=1 c=-1 K=81 J=444
+  trap: source=target=11 at 1, not at 1+X
+  cycle 1331 exponents: trace=11 strong=1
+  s=3: powers=2,3; defect p^2; failed k=4 at X^1+1: source=407 target=1012
+p=13 t=1 a=-1 b=1 c=-1 K=113 J=1465
+  trap: source=target=13 at 1, not at 1+X
+  cycle 2197 exponents: trace=13 strong=1
+  s=3: powers=2,3; defect p^2; failed k=9 at X^1+1: source=559 target=728
+Equal labels p=7 t=2 s=5 a=8 b=1 c=1: powers=2,4 instead of 4,6
+PASS: 19 levels, 17427 targeted tensor index sums, 7 adjacent reductions.

@@ -1,0 +1,17 @@
+p= 5 t=1 a= 2 b= 1 :   39 tensor index sums
+p= 5 t=2 a= 2 b= 1 :  365 tensor index sums
+p= 7 t=1 a= 1 b= 6 :   57 tensor index sums
+p= 7 t=2 a= 1 b= 6 :  725 tensor index sums
+p= 7 t=2 a= 9 b=12 :  725 tensor index sums
+p=11 t=1 a= 8 b= 1 :   93 tensor index sums
+p=13 t=1 a= 8 b= 1 :  111 tensor index sums
+p= 5 t=3 a= 7 b= 1 : 2611 tensor index sums
+Verified tensor index sums: 4726
+Uncorrected weight rejected; defects: [75, 1875, 1859, 46875]
+Unequal-label generator tests: 172
+Middle labels at 7: [(1, 6), (2, 5), (3, 4)]
+Final digit: p=5 t=1 b=1 a=11: 6 lifts; 13 index sums
+Final digit: p=5 t=2 b=2 a=7: 51 lifts; 73 index sums
+Final digit: p=7 t=1 b=3 a=31: 8 lifts; 19 index sums
+Final digit: p=7 t=2 b=5 a=61: 99 lifts; 145 index sums
+PASS: finite controls only.
