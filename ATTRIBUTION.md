@@ -1,5 +1,7 @@
 # Attribution and related results
 
+The [reading editions](editions/) incorporate these clarifications in the papers themselves. The linked base versions below preserve the wording that was reviewed.
+
 **Martin Ollett, papers 1–6.** This note clarifies the wording in the [six archived drafts](https://github.com/Martin123132/cubic-jensen-collisions/tree/914d374d52a38263b7a6105e30c99f7a656ec23a). The [contribution statement](CONTRIBUTIONS.md) records the work of the author and the AI tools. The [research chronology](quartic-separation/PROVENANCE.md) gives the underlying records.
 
 Three questions matter here: **What did the project derive? What did the proof use? Where else does the result occur?** A reference added during revision may justify a step the project had already proved. Dates identify versions. Neither a date nor a mathematical match establishes who read or influenced whom, in either direction.

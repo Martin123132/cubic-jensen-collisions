@@ -1,0 +1,346 @@
+% Attribution edition 1; mathematical source and verification packet: Revision 3.
+% https://github.com/Martin123132/cubic-jensen-collisions/blob/914d374d52a38263b7a6105e30c99f7a656ec23a/paper/Cubic-Jensen-collisions-v3.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[margin=25mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{10,78,76}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Cubic Jensen limits and the order of real collisions},pdfauthor={Martin Ollett},pdfkeywords={Attribution edition 1, Revision 3},pdfsubject={Mathematical and computational contributions by OpenAI Codex; see Methodology}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}CUBIC JENSEN LIMITS\quad / \quad REAL COLLISIONS}
+\fancyhead[R]{\small Research draft}
+\fancyfoot[L]{\small\color{ink}Revision 3\quad / \quad \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/f569c59b00f15e8bbec2418f66d0205a448fa222/ATTRIBUTION.md\#1-finite-jensen-limits}{Attribution edition 1}\quad / \quad 21 December 2026}
+\fancyfoot[R]{\small\thepage}
+\setlength\headheight{15pt}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\newcommand{\heading}[1]{\par\pdfbookmark[1]{#1}{s\thepage}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dd}{\partial}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\delta}
+\newcommand{\oi}{\frac{1}{2\pi i}\oint}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Cubic Jensen limits and the order\\[3pt] of real collisions\par}
+{\large\bfseries Martin Ollett\par}
+{\color{ink}\normalsize Mathematical and computational contributions by OpenAI Codex\par}
+\textbf{Abstract.} At a multiple zero of a radial heat family the leading effects of heat evolution and finite Jensen projection can cancel. We resolve this cancellation on a time scale $D^{-4/3}$ by an exact contour formula with a uniform remainder. The limit is a three-variable Hermite polynomial. As its heat parameter increases, each real collision removes the two largest remaining real roots. We bound the location of first contact, count these events and transfer them to a fixed local cluster for all sufficiently large degrees.
+
+{\small
+\textbf{Methodology and contributions.} Martin Ollett initiated and directed the heat-flow project. His August notes [5] give the cubic model and the $D^{-4/3}$ correction. \textbf{OpenAI Codex} developed the uniform estimate (6), the rightmost-pair argument and the sharp bound (10), drafted the paper and implemented the checks. ChatGPT assisted with checks. In a subsequent literature review, Dot identified the boundary identity in Hanan [7] and the kernel in Meixner form [8]. See Sections 9--10.\par}
+\heading{1. Two local results}
+\begingroup\small
+\setlength\parskip{4pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{5pt}
+Let $n\ge0$ be an integer, $b=4n+2$, and let $F$ be holomorphic for complex $t$ near zero and $z\in\C$, real for real arguments, with
+\[
+ F_t=LF,\qquad L=4z\dd_z^2+b\dd_z,\qquad
+ F(0,z)=\sum_{k=m}^\infty a_k(z-\rho)^k .
+\]
+Assume $\rho<0$, $m\ge3$, $a_m\ne0$ and $k!|a_k|\le A K^k$ for some $A,K>0$. All data are fixed. For degree parameter $D$ use the Jensen polynomial
+\[
+ J_D(t,w)=\sum_{j=0}^D\binom Dj\dd_z^jF(t,0)w^j,\qquad
+ \J_D(t,z)=J_D(t,z/D).
+\]
+Set $\e=D^{-1/3}$, $t=\rho\e^3/8+\rho q\e^4/4$, $z=\rho(1+\e^2 y)$ and
+\[
+ G_\e(y,q)=\frac{\J_D(t,z)}{a_m(\rho\e^2)^m},\qquad
+ P_m(y,q)=m![u^m]\exp(yu+qu^2+u^3/12).
+\]
+\textbf{Theorem 1 (finite Jensen limit).} Locally uniformly in complex $(y,q)$, with all fixed derivatives, the normalized functions admit the expansion
+\[
+ G_\e=P_m+\e\bigl((b/8)\dd_y-(y/2)\dd_y^2\bigr)P_m+O(\e^2). \tag{1}
+\]
+The remainder order is in general sharp. At any real double root $(y_*,q_*)$ of $P_m$ there is a unique nearby real collision of this cluster for all sufficiently large $D$. Its time is
+\[
+ t_{D,*}=\frac{\rho}{8D}+\frac{\rho q_*}{4}D^{-4/3}
+              +\frac{\rho y_*}{8}D^{-5/3}+O(D^{-2}). \tag{2}
+\]
+\textbf{Theorem 2 (order).} For $m\ge2$, as real $q$ increases, $P_m$ has exactly $\lfloor m/2\rfloor$ real collision parameters. At each, the two rightmost remaining real roots merge and leave the line. Exactly $\lfloor m/3\rfloor$ parameters are negative; zero occurs precisely for $m\equiv2\pmod3$. For $m\ge3$ this ordering persists locally in Theorem 1 on every fixed compact interval with noncollision endpoints. The reversal from $y$ to $w$ is important: the merging pair is leftmost within the original cluster. Section 6 gives a sharp scaled bound at the first limiting contact.\par\endgroup
+\newpage
+\heading{2. An exact contour for the growing degree}
+\textbf{Initial data.} The coefficient condition includes every entire function of finite exponential type. Indeed, a bound $C\exp(H|z-\rho|)$ with $H>0$ gives $|a_k|\le C(eH/k)^k$ by Cauchy's estimate, and $k!\le k^k$ for $k\ge1$. Conversely the coefficient condition bounds the initial function by $A\exp(K|z-\rho|)$. No bound uniform in complex time is needed for the argument below.
+
+Define the exterior series
+\[
+ W(v)=\sum_{k=m}^\infty k!a_k v^{-k-1},\qquad |v|>K.
+\]
+For $R>K$, P\'olya inversion [10] gives
+\[
+ F(0,z)=\oi_{|v|=R} W(v)e^{(z-\rho)v}\,dv .
+\]
+This follows here by coefficient extraction. On this circle replace the exponential by
+\[
+ E(t,z,v)=e^{-\rho v}(1-4tv)^{-b/4}\exp\!\left(\frac{zv}{1-4tv}\right).
+\]
+This expression solves $E_t=LE$ by direct differentiation, with the desired initial exponential. All branches are taken from $t=0$. For $4|t|R<1$ the contour gives a holomorphic solution. It agrees with $F$ on the common time disk: both have $t$-derivatives $L^j F(0,z)$ at zero. Applying the finite sum defining $\J_D$ inside the integral gives the exact identity
+\[
+ \J_D(t,z)=\oi_{|v|=R} W(v)e^{-\rho v}(1-4tv)^{-b/4}
+     \left(1+\frac{zv}{D(1-4tv)}\right)^D dv. \tag{3}
+\]
+This calculation does not invert any multiplier or replace a finite truncation by an infinite one.
+
+\textbf{Moving the circle.} For bounded $q$ and small positive $\e=D^{-1/3}$, expand the contour to $|v|=1/(|\rho|\e^2)$. This radius exceeds $R$ and on the enlarged disk $4|tv|\le\e |1+2q\e|/2<1$. The annulus is therefore free of singularities. Set $u=\rho\e^2v$ and
+\[
+ d_-=1-\e u/2-q\e^2u,\qquad
+ d_+=1+\e u/2-q\e^2u+\e^3yu.
+\]
+The change preserves orientation. Equation (3) becomes
+\[
+ G_\e=\oi_{|u|=1}\V_\e(u)
+   \left(\sum_{k=m}^\infty \frac{k!a_k}{a_m}\frac{(\rho\e^2)^{k-m}}{u^{k+1}}\right)du, \tag{4}
+\]
+where
+\[
+ \V_\e(u)=d_-^{-b/4}
+  \exp\!\left(\frac{\log d_+-\log d_--\e u}{\e^3}\right). \tag{5}
+\]
+For small complex $\e$ use the logarithms near $1$. At the original integer degrees the expression is exactly the binomial times its prefactors. Equations (4)--(5) will supply an analytic interpolation through $\e=0$.
+\newpage
+\heading{3. Uniform control of the full remainder}
+Let $S\subset\C^2$ be compact in $(y,q)$ and let $S^+$ contain its closed unit polydisk enlargement, with $S^+$ compact. Choose $r>0$ so small that, on $S^+$ for $|u|\le1$ and $|\e|\le r$,
+\[
+ |d_\pm-1|<1/2,\qquad \sigma=K|\rho|r^2<1.
+\]
+Expanding the two logarithms in (5) yields
+\[
+ \log d_+-\log d_-=\e u+\e^3(yu+qu^2+u^3/12)
+                          -\e^4yu^2/2+O(\e^5).
+\]
+In particular there is no quadratic term in $\e$. After subtracting $\e u$ the quotient by $\e^3$ is holomorphic. Including the factor $d_-^{-b/4}$ gives
+\[
+ \V_\e=V\left[1+\e\left(\frac{bu}{8}-\frac{yu^2}{2}\right)\right]+O(\e^2),
+ \qquad V=\exp(yu+qu^2+u^3/12).
+\]
+Write $M=\max|\V_\e|$ on the above compact set, including the removable value. The series in (4) converges normally because its $k$th term on $|u|=1$ is at most $(AK^m/|a_m|)\sigma^{k-m}$ in modulus, before multiplication by $\V_\e$. Hence (4) is holomorphic also at $\e=0$.
+
+\textbf{Two errors.} For $|\e|\le r/2$ the leading summand is $m![u^m]\V_\e$. The displayed expansion gives exactly the two explicit terms of (1), since differentiating $V$ in $y$ multiplies it by $u$. Cauchy's inequality in $\e$ bounds the rest of this summand by $2m!M|\e|^2/r^2$. For the whole remaining sum, starting at $k=m+1$, use the geometric majorant on the circle. Thus, with $\D=(b/8)\dd_y-(y/2)\dd_y^2$,
+\[
+ \boxed{\displaystyle
+ |G_\e-P_m-\e\D P_m|
+ \le M|\e|^2\left(\frac{2m!}{r^2}
+      +\frac{AK^{m+1}|\rho|}{|a_m|(1-\sigma)}\right).} \tag{6}
+\]
+This holds on $S^+$. Cauchy's formula on the unit polydisks multiplies the same bound by $i!j!$ for $\dd_y^i\dd_q^j$ on $S$. The constants depend on the data and compact set; no uniformity in growing $m$ or in a varying initial function is asserted.
+
+\textbf{Why the scale matters.} For $m=3$, put $X=(z-\rho)/\rho$ and $\Delta t=t-\rho/(8D)$. Equation (1) implies, on the specified shrinking scales,
+\[
+ \frac{\J_D(t,z)}{a_3\rho^3}
+ =X^3+\frac{24\Delta t}{\rho}X+\frac{1}{2D^2}+O(D^{-7/3}).
+\]
+Balancing the residual against $X^3$ gives $X$ of order $D^{-2/3}$, and the linear term then requires $\Delta t$ of order $D^{-4/3}$. The cubic here is an asymptotic expression, not the exact finite polynomial.
+\newpage
+\heading{4. The boundary term selects the rightmost pair}
+Fix $m\ge2$ and write $P=P_m$. Primes denote $y$ derivatives. Comparing coefficients in $\dd_q V=u^2V$ and $u\dd_u V=(yu+2qu^2+u^3/4)V$ gives the Appell equation of Douak [6] at $d=2$, $\gamma_1=-2q$, $\gamma_0=-1/2$:
+\[
+ P_q=P'',\qquad \tfrac14P'''+2qP''+yP'-mP=0. \tag{7}
+\]
+Since $P$ is monic, uniqueness for the third-order equation excludes a triple root. There is a further restriction on the location of every real double root.
+
+\textbf{Edge lemma.} If $q\in\R$ and $P(a,q)=P'(a,q)=0$ for real $a$, then $P(y,q)\ne0$ for all real $y>a$.
+
+\textit{Proof.} Put $c=-8q/3$ and $g=e^{-cy}P$. Substitution into (7) gives
+\[
+ \tfrac14g'''+(y-3c^2/4)g'+(cy-m-c^3/2)g=0.
+\]
+Differentiation gives the identity in Hanan [7, (2.2), (5.7)]; see Section~9:
+\[
+ B(y)=\tfrac14gg''-\tfrac18(g')^2+\tfrac12(y-3c^2/4)g^2,\qquad
+ B'(y)=(m+\tfrac12+c^3/2-cy)g^2. \tag{8}
+\]
+At every real root $B=-(g')^2/8\le0$, with equality precisely at a multiple root. For $q\ne0$ the weight in (8) changes sign; the decay end matters.
+
+If $c>0$, $B$ is strictly increasing up to its turning point and strictly decreasing thereafter. As $y\to+\infty$, $g$ and its derivatives decay exponentially times polynomials, so $B\to0$. Thus $B$ is strictly positive on the decreasing part, including the turning point. A finite zero of $B$ must lie on the increasing part.
+
+If $c<0$, $B$ strictly decreases and then strictly increases. Now $B\to0$ at $-\infty$; $B$ is strictly negative on the decreasing part, including the turning point. A finite zero must again lie on the increasing part. For $c=0$ it is strictly increasing everywhere. The strict inequalities in all three cases follow by integration of (8), since $g$ has isolated zeros.
+
+Consequently $B(a)=0$ forces $B(y)>0$ for all $y>a$, which proves the lemma. \hfill$\square$
+
+\textbf{Orientation.} At a real double root $P_q=P''\ne0$. Solving $P(y,q)=0$ for $q=q(y)$ gives $q'(a)=0$ and $q''(a)=-1$. Exactly two real roots disappear locally as $q$ increases. No second real double root can occur at this parameter by the lemma. The other real roots are simple and strictly smaller; nonreal ones remain off the line locally by separation. Hence it is always the two largest remaining real roots that meet. This argument does not assert simplicity of every nonreal root.
+
+\textbf{A two-event example.} For $P_4=y^4+12qy^2+2y+12q^2$, no double root is at zero. Eliminating $q$ from $P_4=P_4'=0$ gives
+\[
+ q=-\frac{2y^3+1}{12y},\qquad 8y^6-16y^3-1=0.
+\]
+Thus $y^3=1\pm3\sqrt{2}/4$. The positive root gives the negative-$q$ event, and the negative root gives the positive-$q$ event. The first pair disappears on the right; the second event involves the remaining two real roots.
+\newpage
+\heading{5. Counting all real collisions}
+As $R\to+\infty$, rescale the polynomial at $q=\pm R$:
+\[
+ (2R)^{-m/2}P_m(\sqrt{2R}\,x,\pm R)
+ =\exp\!\left(\pm\tfrac12\dd_x^2+\frac{\dd_x^3}{12(2R)^{3/2}}\right)x^m .
+\]
+The limits for the two signs are the probabilists' Hermite polynomial $\mathrm{He}_m$ for the minus sign and $i^m\mathrm{He}_m(x/i)$ for the plus sign. Their roots are simple by Hermite orthogonality. Thus the respective real-root counts for large $R$ are $m$ and $m\bmod 2$; an isolated root near zero for odd $m$ is real by conjugation. The discriminant is a nonzero polynomial in $q$. No root escapes to infinity on a bounded parameter interval by monicity and coefficient bounds. Section 4 therefore gives exactly $\lfloor m/2\rfloor$ distinct real collision parameters.
+
+\textbf{The slice $q=0$.} Write $m=3k+r_0$ with $0\le r_0\le2$. The count below is known from the threefold symmetric Appell sequence [2, Proposition 2.2 and (3.45)] by scaling its monic polynomial $A_m$ to $s^mA_m(y/s)$ with $s=-4^{-1/3}$. We include an elementary proof to make the count self-contained.
+
+Remove $1$ from the three numbers $(r_0+1)/3,(r_0+2)/3,(r_0+3)/3$, and call the other two $a,d$. With $(a)_j$ the rising factorial, expansion of $V$ gives
+\[
+ P_m(y,0)=\frac{m!y^{r_0}}{12^k k!r_0!}
+    \sum_{j=0}^{k}\binom{k}{j}\frac{(4y^3/9)^j}{(a)_j(d)_j}. \tag{9}
+\]
+For $a>0$, the coefficient multiplier $T_a:x^j\mapsto x^j/(a)_j$ sends a degree-$k$ polynomial with all roots strictly negative to one with simple strictly negative roots. To see this, put $\theta=x\dd_x$. For $h>0$ the factor $1+\theta/h$ preserves negative roots: differentiate $(-x)^hp(x)$ on $x<0$. Each old multiplicity drops by one and Rolle's theorem supplies a root in each gap and between the last root and zero. These account for the full degree, so the new gap roots are simple.
+
+Scale $x$ by $1/N$ and apply $\prod_{\ell=0}^{N-1}(1+\theta/(a+\ell))$. The multiplier is $(a+N)_j/[N^j(a)_j]\to1/(a)_j$. The limit retains degree and nonzero constant term, hence all roots remain strictly negative. Finally $T_a=\prod_{\ell=0}^{k-1}(1+\theta/(a+\ell))T_{a+k}$, so the preceding multiplicity argument gives simplicity.
+
+Apply $T_aT_d$ to $(1+x)^k$ in (9). There are $k$ simple negative real roots in $y$, $2k$ nonreal roots and multiplicity $r_0$ at zero. Just below $q=0$ the real count is $k+r_0$ by (7). Hence exactly $k$ collisions occur at negative $q$ and a collision at zero occurs precisely when $r_0=2$. This proves the limiting count in Theorem 2.
+
+\textbf{First contact.} For $m\ge3$ let $q_m$ denote the least real collision parameter. It is negative, and $P_m$ has only real roots exactly when $q\le q_m$. At $q_m$ all but the double root are simple. For $m\ge4$, Rolle's theorem and counting give only simple real zeros of $P_m'=mP_{m-1}$ there. Consequently $q_m<q_{m-1}$.
+\newpage
+\heading{6. A sharp distance at the first negative contact}
+Let $m\ge3$, $a=y_m$ be the double root at $q_m<0$ and $c=-8q_m/3>0$. The derivative in (8) changes sign at $Y=(m+1/2+c^3/2)/c$. Although the sign argument gives $a<Y$, it does not quantify the distance.
+
+\textbf{Corollary.} In these coordinates the first contact satisfies
+\[
+ \boxed{\displaystyle 2c(Y-a)=2m+1+c^3-2ca\ \ge\ \frac{175}{27}.} \tag{10}
+\]
+Equality holds exactly for $m=3$. This is a distance to the sign change in the identity, not an estimate for the gap between neighboring roots.
+
+\textit{Proof.} By Sections 4--5 all remaining roots $r_1,\ldots,r_{m-2}$ are real and strictly smaller than $a$. Write $P(y)=(y-a)^2Q(y)$ and set
+\[
+ R(x)=\frac{Q(a+x/(2c))}{Q(a)}
+     =\prod_{i=1}^{m-2}\left(1+\frac{x}{2c(a-r_i)}\right).
+\]
+Equation (7) gives $3Q'(a)/Q(a)=P'''(a)/P''(a)=-8q_m=3c$.
+Thus $R(0)=1$, $R'(0)=1/2$ and all coefficients through degree $m-2$ are positive.
+
+Both $B(a)$ and $B(+\infty)$ vanish. Integrate (8) between them and change variables by $x=2c(y-a)$. Cancelling common positive factors gives the exact identity
+\[
+ 2c(Y-a)=
+ \frac{\int_0^\infty x^5 e^{-x} R(x)^2\,dx}
+      {\int_0^\infty x^4 e^{-x} R(x)^2\,dx}.
+\]
+For a monomial $h_j x^j$ in $R^2$ the denominator weight is $h_j(4+j)!$ and the numerator weight is $(5+j)$ times as large. Now
+\[
+ R(x)^2=(1+x/2)^2+S(x),
+\]
+where $S$ has nonnegative coefficients, all of degree at least two. With $S=0$ the ratio is
+\[
+ \frac{5!+6!+7!/4}{4!+5!+6!/4}=\frac{175}{27}<7.
+\]
+Any nonzero $S$ adds terms with individual ratios at least $7$, so it strictly increases the result. Precisely when $m=3$, $R=1+x/2$ and $S=0$. \hfill$\square$
+
+This argument uses real-rootedness at first contact. It does not carry over unchanged to later negative contacts, where some roots are already nonreal.
+\newpage
+\heading{7. Returning to the finite Jensen polynomial}
+Fix a compact real interval $I$ whose endpoints are not real collision parameters of the limit. Fix also a small disk about $\rho$ containing no other initial zero and with zero-free boundary. On that boundary, (3) on its original fixed circle converges uniformly to the formula for $F(0,z)$ as $D\to\infty$, uniformly in $q\in I$. Indeed, $t\to0$ and the binomial tends uniformly to $e^{zv}$. By Rouch\'e's theorem there are precisely $m$ roots in the disk with multiplicity.
+
+Choose a fixed $Y$ so large that all roots of $P_m(\cdot,q)$ for $q\in I$ lie in $|y|<Y$, strictly away from its boundary. By (1) and Rouch\'e's theorem the same disk in $y$ contains $m$ roots of $G_\e$ for every $q\in I$ and sufficiently small positive $\e$. Its image in $z$ lies inside the first disk. These are therefore all the roots of the cluster, even when only some are real.
+
+\textbf{Persistence of each real event.} At any limiting real contact $(y_*,q_*)$ in this range, the Jacobian determinant of $(P,P_y)$ with respect to $(y,q)$ is $-(P'')^2\ne0$. By (4) and the analytic implicit function theorem there is a unique nearby branch $(y(\e),q(\e))$ of double roots, real for real $\e$ by conjugation. Its local graph in the $(y,q)$ plane still has negative second derivative at the contact, by continuity of $-(G_\e)_{yy}/(G_\e)_q$. There are no additional real contacts: outside disjoint small neighborhoods of the limiting ones, $|P|+|P_y|$ has a positive minimum on the remaining compact real rectangle $[-Y,Y]\times I$. Equation (6) and its derivative version preserve this exclusion.
+
+At each event the other real roots stay simple and to the left in $y$, by disjoint neighborhoods; nonreal roots can be enclosed in disks disjoint from the real axis. Thus the order of events and the rightmost-pair rule persist. Since $w=\rho(1+\e^2y)/D$ decreases in $y$, the pair is leftmost in $w$ within this cluster. Increasing $q$ decreases $t$.
+
+\textbf{Coefficients of the branch.} Set $q=q_*+u_1\e+O(\e^2)$ and $y=y_*+v_1\e+O(\e^2)$. The linear terms of $G_\e=(G_\e)_y=0$ in (1) give
+\[
+ (u_1-y_*/2)P''=0,\qquad
+ (v_1+b/8-1/2)P''+(u_1-y_*/2)P'''=0 .
+\]
+Therefore $u_1=y_*/2$ and $v_1=(1-2n)/4$. This proves (2) and
+\[
+ w_{D,*}=\rho/D+\rho y_*D^{-5/3}+\rho(1-2n)D^{-2}/4+O(D^{-7/3}).
+\]
+All estimates are for fixed data and fixed $I$. An event at $q_*=0$ need not stay exactly at zero. Neither a global first event among other clusters nor uniformity on an expanding interval is implied.
+\newpage
+\heading{8. Calibration, sharpness and scope}
+\textbf{Triple contact.} For $m=3$, $P_3=y^3+6qy+1/2$. Solving $P_3=P_3'=0$ yields $y_*=2^{-2/3}$ and $q_*=-2^{-7/3}$. The time correction after $\rho/(8D)$ is $-\rho\,2^{-13/3}D^{-4/3}>0$. Once the cubic is given, this is the usual depressed-cubic discriminant calculation; compare [3, Theorem 4.1(a)] with heat increment $\tau=2(q-q_0)$ starting at a sufficiently negative $q_0$.
+
+\textbf{The order in (6) is attained.} Take $F(0,z)=(z+1)^3e^{z+1}$, $n=0$, $y=1$, $q=0$. The solution is obtained by differentiating $E(t,z,\lambda)$ three times in $\lambda$ at $1$, with $\rho=-1$. In (4), $a_3=a_4=1$. The coefficient of $\e^2$ in $\V_\e$ is
+\[
+ V\left(\frac{u^3}{4}+\frac{u^5}{80}+\frac{u^2}{16}
+          +\frac12\left(\frac{u}{4}-\frac{u^2}{2}\right)^2\right),
+ \qquad V=e^{u+u^3/12}.
+\]
+Its cubic coefficient times $3!$ is $21/16$. The $k=4$ summand contributes $-4![u^4]V=-3$ at the same order; higher $k$ start at $\e^4$. Hence
+\[
+ G_\e(1,0)=\frac32-\frac94\e-\frac{27}{16}\e^2+O(\e^3).
+\]
+The nonzero last coefficient proves sharpness. Omitting the higher initial terms would even give the wrong sign here.
+
+\textbf{Comparison of scales.} Our limiting polynomial is the known $H_m(y,q,1/12)$ [1]. The August calculation [5] concerns the scale at which the quadratic term cancels. For comparison, in the unshifted case the primary limit in [4, (28)] has quadratic coefficient $4\gamma x^2-x^4/2$. Put $x^2=-\rho$, $N=D$, $\gamma=x^2/8+(x^2q/4)D^{-1/3}$ and use $u=\rho y D^{-1/6}$ in the notation of [4]. Its normalized principal term is then $O(D^{-m/6})$, at or below the size of the stated $O(D^{-1/2})$ error. Formula (6) resolves this smaller scale. This comparison concerns the displayed estimate, not what other arguments might be extracted from that work.
+
+\textbf{Scope.} The growth condition includes the radial transforms $2\dd_z^n H_{\lambda+t}(i\sqrt z)$ of even cosine heat integrals $H_\lambda(x)=\int_0^\infty e^{\lambda u^2}\Phi(u)\cos(xu)\,du$ with $|\Phi(u)|\le C\exp(Cu-ce^{4u})$, $c>0$. Indeed $\sqrt{|z|}u\le |z|+u^2/4$ gives finite exponential type; Cauchy's estimate handles the fixed derivatives. Evenness removes the square root ambiguity and $H_\lambda$ satisfies $\dd_\lambda H_\lambda=-\dd_x^2 H_\lambda$, giving the stated $L$. The argument requires the specified multiple zero as input. It neither establishes that such a zeta zero exists nor proves RH or simplicity.
+\newpage
+\heading{9. Related results and the scope of the claims}
+\textbf{The exact kernel.} In (3) remove $W(v)e^{-\rho v}$, put $s=4tv$, $\beta=b/4$ and use $C=(1-z/(4Dt))^{-1}$ for the Meixner parameter. Where defined, the remaining factor is exactly the classical generating function [8]:
+\[
+ (1-s/C)^D(1-s)^{-D-\beta}
+  =\sum_{j\ge0}\frac{(\beta)_j}{j!} M_j(D;\beta,C)s^j .
+\]
+Here $C\to-1$ and $\beta$ is fixed. This is a local power series identity, not an invocation of positive orthogonality at negative $C$. At $q=y=0$ the degree-dependent ratio is $((1+s)/(1-s))^D$. Its linear logarithm cancels the centering exponential. Since $s=\e u/2$, the cubic log term $2Ds^3/3$ is $u^3/12$. What (4)--(6) add is uniform control at moving $(t,z)$ for the entire initial tail. The exponential solution before projection is also a form of the squared-Bessel transform [11], with dimension $b/2$, time $2t$ and Laplace parameter $-v$ by continuation.
+
+\textbf{The sign condition.} Write the gauged equation in Section 4 as $g'''+p g'+r g=0$, with $p=4y-3c^2$, $r=4cy-4m-2c^3$. In the notation of Hanan's integral identity [7],
+\[
+ E=2gg''-(g')^2+p g^2=8B,\qquad E'=(p'-2r)g^2=8B'.
+\]
+His Theorem 2.2 uses a fixed sign. For $q<0$, $p'-2r$ changes from positive to negative, and the decay $B(+\infty)=0$ excludes even simple roots on the decreasing part. On the increasing part the identity orders the roots. For $q\ge0$ there is also a direct alternative: (7) gives
+\[
+ \frac{d}{dy}\left(PP''-\tfrac12(P')^2+8qPP'+2yP^2\right)
+       =8q(P')^2+(4m+2)P^2 .
+\]
+The expression in parentheses strictly increases and is nonpositive at every real root. For $q<0$ its derivative is negative at any simple real root.
+
+\textbf{Distinction from generic heat flow.} The polynomial $U=y^4+(12q-2)y^2+12q^2-4q+1$ satisfies $U_q=U_{yy}$, yet at zero it equals $(y^2-1)^2$. Two pairs can disappear simultaneously. Static counts and local heat loss give pair totals; it is the edge argument that makes the event parameters distinct in this family.
+
+\textbf{Project chronology.} The author's \href{https://github.com/Martin123132/Motion-TimeSpace-/commit/308abd8a20f974c84f510b402efef960773b5499}{November 2025 question} about moving zeros led to \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/1be186bff9b481de1278419b838ce18b92664113/part\%201}{January smoothing experiments}, then a \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3}{July Hermite splitting calculation} and a \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/6}{single-cluster discriminant} dated 26 July and committed 1 August. The cubic-layer note [5], dated 3 August and committed 13 August, gives the coefficient $1/12$ and the $D^{-4/3}$ correction. The December proof controls the full remainder at this scale.
+
+\textbf{Other clocks.} Earlier heated Jensen tests include [12]. The 11 August numerical record [9] reports the leading $|x_0|/(8D)$ clock in a Davenport--Heilbronn example, not (2). The dates identify records, not priority or influence.
+\newpage
+\heading{10. References and reproducibility}
+\setlength\parskip{3pt}
+\small
+The August notes [5] record the cubic scaling and a subsequent conditional correction. The uniform contour estimate, ordering, quantitative corollary and finite-degree transfer are December arguments. Responsibility for the mathematics and references rests with the human author. The AI reviews are not external peer review. Priority has not been established.
+
+\textbf{References}
+
+[1] N. Raza, U. Zainab, S. Araci and A. Esi, \emph{Identities involving 3-variable Hermite polynomials arising from umbral method}, Advances in Difference Equations (2020), article 640, equations (12)--(14). \href{https://doi.org/10.1186/s13662-020-03102-0}{doi:10.1186/s13662-020-03102-0}.
+
+[2] A. F. Loureiro and W. Van Assche, \emph{Threefold symmetric Hahn-classical multiple orthogonal polynomials}, \href{https://arxiv.org/abs/1901.01121v2}{arXiv:1901.01121v2} (2019), Proposition 2.2 and recurrence (3.45).
+
+[3] L. Eriksson, \emph{Backward Heat-Flow Collapse Times of Real-Rooted Polynomials: Universal Gap-Fisher-Variance Hierarchies, Exact Dyson-Stieltjes Trace Laws, Hermite Phase Transitions, and Hard-Edge Entire-Function Scaling}, \href{https://airr.science/papers/ARR-2026-0M50Y891ZT9MZR7P/versions/v1/}{AIRR, version 1}, 29 November 2026, Theorem 4.1(a). Preprint.
+
+[4] \emph{Finite tests for the simplicity of the Riemann zeros, after Suzuki and Montgomery--Taylor}, \href{https://hexagonmath.org/pdf/2611.00996v3\#page=33}{Hexagon 2611.00996v3}, 2 December 2026, Section 10.4, equation (28). Preprint.
+
+[5] M. Ollett (Martin123132), \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md}{secondary cubic layer} and \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_tertiary_universal_layer_gate.md}{tertiary correction}, research notes in the Git tree \texttt{ddefc5c910ac388c143274afb56daa6ce01489e9}, August 2026. The commit identifies the text, not a certified date of first public disclosure.
+
+[6] K. Douak, \href{https://doi.org/10.1016/0377-0427(95)00211-1}{The relation of the $d$-orthogonal polynomials to the Appell polynomials}, J. Comput. Appl. Math. 70 (1996), 279--295, Theorems 3.1 and 3.3.
+
+[7] M. Hanan, \href{https://msp.org/pjm/1961/11-3/pjm-v11-n3-p12-p.pdf\#page=5}{Oscillation criteria for third-order linear differential equations}, Pacific J. Math. 11 (1961), 919--944, pp. 922, 934. Theorem 2.2 credits earlier work of G. Mammana.
+
+[8] NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.23.E4}{18.23.4}, Meixner generating function.
+
+[9] teal-sea, \href{https://github.com/teal-sea/zeta-lab/commit/3c97860a5d1bafbccff6c534b17475e0d97e39c5}{Jensen clock: numerical results}, zeta-lab, commit 3c97860a, 11 August 2026.
+
+[10] A. Ch\'avez, H. Prado and E. G. Reyes, \href{https://arxiv.org/abs/1907.02617}{arXiv:1907.02617}, Theorem 3.1 (P\'olya inversion).
+
+[11] M. Gradinaru, B. Roynette, P. Vallois and M. Yor, \href{https://numdam.org/item/AIHPB_1999__35_4_531_0.pdf\#page=6}{Abel transform and integrals of Bessel local times}, Ann. Inst. H. Poincar\'e Probab. Statist. 35 (1999), 531--572, p. 535.
+
+[12] G. Csordas, T. S. Norfolk and R. S. Varga, \href{https://www.math.kent.edu/~varga/pub/paper_162.pdf}{A lower bound for the de Bruijn--Newman constant}, Numer. Math. 52 (1988), 483--497, Section 2.
+
+\textbf{Supplementary checks.} The proofs do not depend on numerical evidence. The accompanying Python scripts and results use SymPy for exact algebra and python-flint for interval arithmetic. Exact model versions were not recorded for all contributions.
+
+For degrees 2--16, a rational separator isolates the disappearing pair at each of 64 real events. At first contact (10) is exact for the cubic; strict inequality was independently tested for degrees 4--16 by certifying positivity of the Taylor coefficients at a rational barrier.
+
+For the example in Section 8, $E_N=N^2(G_{1/N}-3/2+9/(4N))$ with $D=N^3$. Exact-kernel evaluations by differentiation at 256 and 384 bits give, after rounding:
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$N$ & 16 & 32 & 64 & 128 & 256 & 512\\
+\midrule
+$E_N$ & $-1.5860$ & $-1.6351$ & $-1.6609$ & $-1.6741$ & $-1.6808$ & $-1.6841$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $N=1024$ we obtain $E_N\approx -1.68580806$. The limit is $-27/16=-1.6875$. These are evaluations on the exponential example, not observations of zeta zeros.
+\end{document}

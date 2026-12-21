@@ -1,0 +1,271 @@
+% Attribution edition 1; mathematical source and verification packet: RC1.
+% https://github.com/Martin123132/cubic-jensen-collisions/blob/914d374d52a38263b7a6105e30c99f7a656ec23a/contact-packing/Packing-double-roots.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\definecolor{ink}{RGB}{11,84,82}
+\definecolor{muted}{RGB}{64,81,87}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Packing double roots of cubic Appell polynomials},
+ pdfauthor={Martin Ollett},pdfkeywords={Attribution edition 1, RC1},pdfsubject={Bounds at a fixed heat parameter and the exceptional quintic in characteristic 53}]{hyperref}
+\setlength\headheight{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}Packing double roots}
+\fancyfoot[L]{\small\color{muted}RC1\quad / \quad \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/f569c59b00f15e8bbec2418f66d0205a448fa222/ATTRIBUTION.md\#4-contact-packing}{Attribution edition 1}\quad / \quad 21 December 2026}
+\fancyfoot[R]{\small\color{muted}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{0pt}\setlength\parskip{7pt}
+\setlength\emergencystretch{1em}
+\raggedbottom
+\linespread{1.15}
+\newcommand{\heading}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\labelled}[1]{\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\repo}{https://github.com/Martin123132/cubic-jensen-collisions/tree/dd4b871939be67bed506a6da37f2923f9dd1de26/appell-powers}
+\begin{document}
+\setlength\abovedisplayskip{10pt}
+\setlength\belowdisplayskip{10pt}
+\thispagestyle{first}
+\pdfbookmark[1]{The packing theorem}{theorem}
+{\small\bfseries\color{ink}CUBIC APPELL POLYNOMIALS \quad / \quad RESEARCH NOTE\par}
+{\LARGE\bfseries Packing double roots of cubic\\[2pt]Appell polynomials\par}
+{\large Martin Ollett\par}
+\smallskip
+\labelled{Abstract} At a fixed heat parameter, how many double roots can a cubic Appell polynomial have? For $n\ge4$ in characteristic zero or greater than $n$, two polynomial divisibility arguments give a uniform bound and a stronger estimate at zero heat. Only a quintic in characteristic $53$ can attain the elementary limit of $\lfloor n/2\rfloor$ pairs. We formalize both bounds and the classification in Lean.
+
+{\small\labelled{Origin} The author's \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md}{August Jensen analysis} led to this cubic family. Here we fix the heat and count distinct contacts, without imposing realness or a time ordering.\par}
+
+\labelled{The family} Fix $n\ge4$. Let $F$ be algebraically closed of characteristic zero or of prime characteristic $p>n$. Take any $q\in F$. Starting with $P_0=1$, $P_1=X$, $P_2=X^2+2q$, define $P_j=P_j(X,q)$ through degree $n$ by
+\begin{equation}
+ P_{j+1}=XP_j+2jqP_{j-1}+\tfrac14 j(j-1)P_{j-2}\qquad (2\le j<n).
+ \label{rec}
+\end{equation}
+A \emph{contact} is a root of $P_n$ of multiplicity exactly two. Write $K$ for the number of distinct contacts at this one value of $q$. We call $K=\lfloor n/2\rfloor$ \emph{full packing}.
+
+\medskip
+{\color{ink}\hrule height 0.8pt}
+\smallskip
+\labelled{Theorem A} For every $n,F,q$ as above,
+\[
+ \boxed{\quad 8K\le 3n+2,\qquad q=0\ \Longrightarrow\ 8K\le3n.\quad}
+\]
+Full packing holds if and only if
+\[
+ n=5,\qquad \operatorname{char} F=53,\qquad q^3=-1 .
+\]
+{\color{ink}\hrule height 0.8pt}
+\medskip
+\labelled{Why the field matters} At $q=-1$ in characteristic $53$,
+\[
+ P_5(X,-1)=(X^2+5X+1)^2(X-10).
+\]
+The quadratic has discriminant $21$, with $21^{26}=-1$ in $\FF_{53}$. Neither contact is visible in the prime field. Both are visible in its quadratic extension.
+
+\labelled{Two contacts need not fill the degree} In characteristic $17$, recurrence \eqref{rec} gives
+\[
+ \gcd\big(P_{10}(X,4),P_{10}'(X,4)\big)=(X+4)(X+3).
+\]
+Thus the contacts are $13$ and $14$: here $K=2$, whereas full packing would require $5$. Full packing refers to the elementary limit, not equality in either displayed bound.
+
+\newpage
+\heading{1}{Five factors from a double root}
+The recurrence gives $P_j'=jP_{j-1}$ by induction. The coefficient formula is
+\[
+ P_n=n![w^n]\exp(Xw+qw^2+w^3/12).
+\]
+The same family occurs as the three-variable Hermite polynomial $H_n(X,q,1/12)$ in \cite[(12)]{raza}. Over $\mathbb C$ it belongs to Douak's classification for $d=2$ \cite{douak}. These comparisons identify the family. Differentiation in $w$ gives \eqref{rec}; in positive characteristic only coefficients through degree $n$ are needed, so the factorials are units.
+
+Put $P=P_n$, $t=8q/3$. The recurrence and derivative rule give the equation (cf.\ \cite[Thm.~3.2]{horozov})
+\begin{equation}
+ O:=P'''+3tP''+4XP'-4nP=0.
+ \label{ode}
+\end{equation}
+If $P,P',P''$ vanished together, so would $P_n,P_{n-1},P_{n-2}$. Repeated application of \eqref{rec} downwards would give $P_0=0$ at the same point. Thus every multiple root is exactly double. With $A$ the monic product of $X-a$ over the contacts, write
+\[
+ P=A^2B,\qquad \deg A=K,\qquad \deg B=n-2K .
+\]
+Both factors are squarefree and coprime. In particular $K=\deg\gcd(P,P')$.
+
+\labelled{The boundary polynomial} Define
+\[
+ \begin{aligned}
+ H&=2PP''-(P')^2+2tPP'+(4X-2t^2)P^2,\\
+ L&=4+8n+8tX-4t^3 .
+ \end{aligned}
+\]
+Direct differentiation gives the polynomial identity
+\begin{equation}
+ H'+2tH-LP^2=2PO=0.
+ \label{boundary}
+\end{equation}
+Over $\mathbb C$, put $Y=e^{tX}P$. Then $2YY''-(Y')^2+(4X-3t^2)Y^2=e^{2tX}H$, matching Hanan's identity \cite{hanan}. The proof below uses the polynomial calculation \eqref{boundary} directly. It needs neither an exponential nor an order on the field.
+
+\labelled{Lifting a factor} At every contact, $P=P'=0$, so $A\mid H$. If $H=A^j V$ with $1\le j\le4$, cancel $A^{j-1}$ in \eqref{boundary} to get
+\[
+ jA'V+A(V'+2tV)=L A^{5-j}B^2.
+\]
+At a root of $A$, both $j$ and $A'$ are nonzero. Hence $A\mid V$. Iterating gives
+\begin{equation}
+ H=A^5D,\qquad \deg D=2n+1-5K .
+ \label{five}
+\end{equation}
+Indeed $4X^{2n+1}$ is the leading term of $H$. In particular $5K\le2n+1$, so $\deg B>0$. At $n=4$ this already proves both bounds, even in characteristic $5$.
+
+\newpage
+\heading{2}{A second factor count}
+Assume $n\ge5$. Substituting \eqref{five} into \eqref{boundary} and cancelling $A^4$ gives
+\begin{equation}
+ E:=5A'D+AD'+2tAD-LB^2=0 .
+ \label{exact}
+\end{equation}
+We differentiate this polynomial equality \emph{before} reducing modulo $A$.
+
+Define
+\[
+ \begin{aligned}
+ U&=BA''+(B'+tB)A',\\
+ W&=6LBD'-3tLBD-15LB'D-5L'BD .
+ \end{aligned}
+\]
+We claim that $A\mid W$. First, inserting $P=A^2B$ in \eqref{ode} gives $O\equiv 6A'U\pmod A$. Since $6$ is invertible and $A'$ is coprime to $A$, we have $A\mid U$. Next,
+\[
+ E'\equiv 5A''D+6A'D'+2tA'D-L'B^2-2LBB'\pmod A.
+\]
+Multiply by $B$ and subtract $5DU$. Using \eqref{exact} to replace $LB^2$ modulo $A$ gives
+\[
+ BE'-5DU\equiv A'(6BD'-3tBD-15B'D)-L'B^3\pmod A.
+\]
+Multiplying by $L$ and again using $LB^2\equiv5A'D$ gives $A'W\equiv0$. More explicitly, before setting $E$ and $E'$ to zero the full identity is
+\begin{equation}
+ A'W\equiv L(BE'-5DU-2B'E)-L'BE\pmod A .
+ \label{reduce}
+\end{equation}
+The right side vanishes by \eqref{exact} and $A\mid U$. Since $A'$ is invertible modulo $A$, this proves the claim even where $L$ or $D$ vanishes.
+
+\labelled{Nonzero heat} If $t\ne0$, only $-3tLBD$ contributes in degree $1+\deg B+\deg D$. Its leading coefficient is $-96t^2\ne0$. Thus
+\[
+ K\le1+\deg B+\deg D=3n+2-7K .
+\]
+
+\labelled{Zero heat with $L\ne0$} Now $L$ is constant and $W=L(6BD'-15B'D)$. Take a root $b$ of $B$. It is a simple root of $P$, so $H(b)=-P'(b)^2\ne0$ and $D(b)\ne0$. Hence $W(b)=-15LB'(b)D(b)\ne0$. Consequently
+\[
+ K\le\deg B+\deg D-1=3n-7K .
+\]
+
+\labelled{Zero heat with $L=0$} Equation \eqref{boundary} gives $H'=0$. The same lifting argument now works for $1\le j\le n$: the right side is identically zero at every step. Thus $A^{n+1}\mid H$, so $(n+1)K\le2n+1$ and $K\le1$. This proves both bounds.\done
+
+\newpage
+\heading{3}{Why characteristic 53 appears}
+If $n=2m\ge4$, full packing would imply $8m\le6m+2$, which is impossible. For $n=2m+1$ it gives $8m\le6m+5$, leaving only $n=5$.
+
+\labelled{A linear obstruction} In degree five, the contacts are precisely the common roots of $f=P_5$ and $g=P_5'/5=P_4$, where
+\[
+ \begin{aligned}
+ f&=X^5+20qX^3+5X^2+60q^2X+10q,\\
+ g&=X^4+12qX^2+2X+12q^2.
+ \end{aligned}
+\]
+Put $u=384q^3+13$ and set
+\[
+ \begin{aligned}
+ R&=(384q^3+9)X^2-192q^2X+2304q^4+126q,\\
+ S&=-(3072q^4+72q)X+384q^3-27 .
+ \end{aligned}
+\]
+The first subresultant of $f,g$ gives a linear obstruction (cf.\ \cite[Thm.~2.4]{caruso}). We verify it directly by multiplication:
+\begin{equation}
+ R(f-Xg)+Sg=\big((192q^3+4)u-106\big)X+72q^2u .
+ \label{linear}
+\end{equation}
+Two distinct common roots force \emph{both} coefficients on the right to vanish. At $q=0$ the slope is $-54\ne0$. Thus $q\ne0$, and the constant term forces $u=0$. The slope is now $-106$. Since $106=2\cdot53$, the characteristic must be $53$. Finally,
+\[
+ 384(q^3+1)=u+7\cdot53=0,
+\]
+so $q^3=-1$. No leading coefficient depending on $q$ was inverted.
+
+\labelled{All three rotations} Conversely suppose the characteristic is $53$. At $q=-1$, direct multiplication gives
+\[
+ f=(X^2+5X+1)^2(X-10),\qquad
+ g=(X^2+5X+1)(X^2-5X+12).
+\]
+The quadratic has two distinct roots $(-5\pm\sqrt{21})/2$. Neither equals $10$, since $10^2+5\cdot10+1=45$ in $\FF_{53}$. For any $q^3=-1$, let $w=q^2$. Then $w^3=1$ and $q=-w^2$. By \eqref{rec},
+\[
+ P_j(wX,-w^2)=w^jP_j(X,-1).
+\]
+Thus the two contacts at $q$ are precisely
+\[
+ \frac{q^2}{2}(-5+\sqrt{21}),\qquad \frac{q^2}{2}(-5-\sqrt{21}).
+\]
+They are distinct because $q\ne0$. This proves the converse and completes Theorem A.\done
+
+\newpage
+\heading{4}{What changes with the field}
+\labelled{One heat at a time} Theorem~A counts distinct double roots of one polynomial. It does not count parameter values. In particular, if $S$ is the number of simple roots, then $S=n-2K$ and the same bounds read
+\[
+ 4S\ge n-2,\qquad q=0\ \Longrightarrow\ 4S\ge n.
+\]
+When $n=5$ in characteristic $53$ and $q^3=-1$, the single simple root gives $4S=4>3$. Even in the fully packed case the first inequality is strict.
+
+\labelled{Complex coefficients} For real $q$ over $\mathbb C$, the real-heat theorem of \cite[Sections 1--4]{powers} gives $K\le1$. This applies whenever $q^3$ is real: if $q\ne0$, let $b$ be the real cube root of $q^3$ and take $w=(q/b)^2$. Then $w^3=1$, $w^2b=q$, and \eqref{rec} gives $P_n(wX,q)=w^nP_n(X,b)$. Theorem~A imposes no such restriction on $q$.
+
+\labelled{Zero heat in characteristic zero} For comparison only, we apply the known root count for threefold symmetric polynomials. Take $\lambda^3=-1/4$ over $\mathbb C$ and put $R_j(X)=\lambda^{-j}P_j(\lambda X,0)$. Then
+\[
+ R_0=1,\quad R_1=X,\quad R_2=X^2,\qquad
+ R_{j+1}=XR_j-j(j-1)R_{j-2}\quad(j\ge2).
+\]
+This is Case~A, equation (3.45), of Loureiro and Van Assche \cite{lva}. For $n=3d+r$, $0\le r<3$, their Proposition~2.2, citing \cite[Thm.~2.2]{ben}, gives $d$ distinct positive roots. By the recurrence $R_n(wX)=w^nR_n(X)$ for $w^3=1$. The positive roots therefore yield $3d$ distinct nonzero roots, and $X^r$ divides $R_n$. This accounts for the entire degree. Hence
+\[
+ K=\begin{cases}1& n\equiv2\pmod3,\\0&\text{otherwise}.\end{cases}
+\]
+The same count holds over any algebraically closed field of characteristic zero: $P_n(X,0)$ is rational and its gcd degree with its derivative is unchanged by field extension.
+
+\labelled{Why that count does not transfer} In characteristic $31$, the coefficient formula gives
+\[
+ P_{11}(X,0)=X^2(X^3-9)^2(X^3-8).
+\]
+The cubics are separable and coprime. Thus $K=4$ over the algebraic closure, attaining $\lfloor 33/8\rfloor$. Since $9^{10}=5\ne1$ in $\FF_{31}$, the cubic $X^3-9$ has no root there and is irreducible. Even $\FF_{31^2}$ sees only the double root at zero.
+
+\labelled{When the refinement matters} At zero heat the lowest term is $n!X^r/(12^d d!\,r!)$ in every allowed characteristic. Nonzero contacts occur in triples, so $K\equiv1\pmod3$ if $r=2$, and $K\equiv0\pmod3$ otherwise. A count allowed by $8K\le3n+2$ but not by $8K\le3n$ must have $8K-3n=1$ or $2$. Reduction modulo $3$ forces $2$ and $r=2$; modulo $8$ this gives $n\equiv2\pmod8$. Hence only $n=24j+2$ can distinguish the bounds. Then $K=9j+1$ passes the first bound and symmetry but fails the second. This compares constraints, not examples.
+
+\newpage
+\heading{5}{Formal statement and references}
+
+\labelled{Scope} Under the hypotheses on page~1, \texttt{Packing.theoremA} proves finiteness of the set of roots of multiplicity two, both bounds on its size and the full-packing equivalence. The formal definition uses \eqref{rec}. Over $\mathbb C$, \texttt{Packing.bridge} identifies this polynomial with the one in \cite{powers}. The proof does not use the real-heat theorem.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.49\linewidth}p{.46\linewidth}@{}}
+\toprule
+\textbf{Mathematical step} & \textbf{Lean declaration in Packing}\\
+\midrule
+Multiplicity and gcd degree & \texttt{exact\_multiplicity}, \texttt{gcd\_count}\\
+Fifth power and second divisibility & \texttt{fifth}, \texttt{second\_count}\\
+Zero heat and the uniform bounds & \texttt{flat\_case}, \texttt{zero\_w}, \texttt{packing}\\
+Exceptional quintic, both directions & \texttt{only53}, \texttt{two53}, \texttt{full\_iff}\\
+General and complex statements & \texttt{theoremA}, \texttt{complex\_A}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\labelled{Reproduction} The replay builds eleven Lean sources and 31 imports from \cite{powers} with Lean 4.34.0-rc2 and pinned, prebuilt Mathlib. The twelve packing reports list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Section~4 and the numerical examples are explanatory; they are not premises of Theorem~A.
+
+{\small\labelled{Contributions} Martin Ollett initiated and directed this work. AI-assisted review within the project gave the initial obstruction and quintic example. OpenAI Codex developed the stronger bounds, Lean proof, computations and draft. ChatGPT and Dot assisted with checks. This is not independent human peer review.}
+
+\begingroup\small\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{8}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{ben} N. Ben Romdhane, \href{https://doi.org/10.1016/j.jmaa.2008.02.038}{On the zeros of $d$-symmetric $d$-orthogonal polynomials}, \emph{J. Math. Anal. Appl.} \textbf{344} (2008), 888--897.
+\bibitem{caruso} X. Caruso, \href{https://doi.org/10.5802/jtnb.989}{Numerical stability of Euclidean algorithm over ultrametric fields}, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{29} (2017), 503--534.
+\bibitem{hanan} M. Hanan, \href{https://msp.org/pjm/1961/11-3/pjm-v11-n3-p12-p.pdf\#page=5}{Oscillation criteria for third-order linear differential equations}, \emph{Pacific J. Math.} \textbf{11} (1961), 919--944, especially (2.2), p.~922.
+\bibitem{horozov} E. Horozov, \href{https://arxiv.org/pdf/1512.03898\#page=6}{Automorphisms of algebras and Bochner's property for vector orthogonal polynomials}, \emph{SIGMA} \textbf{12} (2016), 050.
+\bibitem{lva} A. F. Loureiro and W. Van Assche, \href{https://arxiv.org/pdf/1901.01121v2}{Threefold symmetric Hahn-classical multiple orthogonal polynomials}, arXiv:1901.01121v2 (2019), pp.~8--9, 28.
+\bibitem{powers} M. Ollett, \href{\repo}{No nonreal collisions at real times for cubic Appell powers}, research draft and Lean sources, RC2, 20 December 2026, commit \texttt{dd4b871939be}.
+\bibitem{raza} N. Raza, U. Zainab, S. Araci and A. Esi, \href{https://doi.org/10.1186/s13662-020-03102-0}{Identities involving 3-variable Hermite polynomials arising from umbral method}, \emph{Adv. Difference Equ.} \textbf{2020} (2020), 640.
+\bibitem{douak} K. Douak, \href{https://doi.org/10.1016/0377-0427(95)00211-1}{The relation of the $d$-orthogonal polynomials to the Appell polynomials}, \emph{J. Comput. Appl. Math.} \textbf{70} (1996), 279--295.
+\end{thebibliography}
+\endgroup
+\label{end}
+\end{document}

@@ -7,21 +7,21 @@ Mathematical and computational contributions by **OpenAI Codex**. [Who did what]
 Six research drafts for independent review, organised into two series:
 
 - [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5). Which roots collide, in what order, and how do perturbations separate their collision times?
-- [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](wild-cubic-traces/Cubic-trace-precision.pdf).
+- [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](editions/06-cubic-traces.pdf).
 
 ## Part I: Polynomial Collisions and Heat Flow
 
 Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in 2025. His heat-flow project recorded [local Hermite splitting in July 2026](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3) and [the cubic model and $D^{-4/3}$ correction in August](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/7). The December papers develop that calculation into a uniform finite-degree result and study collisions of the model itself.
 
-The **Attribution** links distinguish the project's derivations, sources used in the arguments, and matches identified during review. A match alone does not establish influence in either direction.
+**[Attribution edition 1](editions/)** incorporates the source clarifications into all six papers. Each edition separates the project's derivations, the results it uses and the comparisons made later. The reviewed versions, page numbers and verification packages remain available below.
 
-| Paper | Read | Check |
-| --- | --- | --- |
-| **1. Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) · [Attribution](ATTRIBUTION.md#1-finite-jensen-limits) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
-| **2. Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) · [Attribution](ATTRIBUTION.md#2-sharp-curvature) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
-| **3. No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) · [Attribution](ATTRIBUTION.md#3-real-time-collisions) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
-| **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) · [Attribution](ATTRIBUTION.md#4-contact-packing) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
-| **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Attribution](ATTRIBUTION.md#5-quartic-separation) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
+| Paper | Attribution edition 1 | Reviewed version | Check |
+| --- | --- | --- | --- |
+| **1. Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](editions/01-jensen.pdf) · [TeX](editions/01-jensen.tex) · [Attribution](ATTRIBUTION.md#1-finite-jensen-limits) | [PDF](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
+| **2. Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](editions/02-curvature.pdf) · [TeX](editions/02-curvature.tex) · [Attribution](ATTRIBUTION.md#2-sharp-curvature) | [PDF](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
+| **3. No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](editions/03-appell-powers.pdf) · [TeX](editions/03-appell-powers.tex) · [Attribution](ATTRIBUTION.md#3-real-time-collisions) | [PDF](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
+| **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](editions/04-packing.pdf) · [TeX](editions/04-packing.tex) · [Attribution](ATTRIBUTION.md#4-contact-packing) | [PDF](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
+| **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](editions/05-quartic-separation.pdf) · [TeX](editions/05-quartic-separation.tex) · [Attribution](ATTRIBUTION.md#5-quartic-separation) | [PDF](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
 
 ### Quartic separation RC4: complex collision times
 
@@ -74,7 +74,7 @@ When the leading heat and finite Jensen effects cancel, what sets the next colli
 - **Pages 2–3, 7–8:** The exact finite transform gives a local $D^{-4/3}$ time correction. Equation (6) bounds the full normalized remainder, including the higher initial Taylor terms. Page 8 shows why dropping those terms changes a sign.
 - **Pages 4–5:** For the limiting cubic Appell family, increasing $q$ removes the two largest remaining real roots at each real contact. The ordering reverses in the original Jensen variable within this cluster.
 - **Page 6:** Equation (10) bounds the scaled distance from first contact to the sign change in the boundary identity. The lower bound $175/27$ is attained only by the cubic. This is not a root-spacing estimate.
-- **Pages 9–10:** Classical inputs, references and limits of the claims. [Provenance](PROVENANCE.md) distinguishes the August notes from the December proofs.
+- **Pages 9–10:** Related results, references and limits of the claims. [Provenance](PROVENANCE.md) distinguishes the August notes from the December proofs.
 
 ### Reproduce the Revision 3 checks
 
@@ -108,13 +108,13 @@ Expected final line: `All 5 checks reproduced.` The runner verifies [SHA256SUMS]
 
 The first three are the revision 3 checks. The last two preserve earlier computational work. Finite tests can expose mistakes; they do not establish the all-degree proofs, novelty or peer review.
 
-To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir <separate-output-directory>` with an existing output directory. Different TeX installations and build dates may change the PDF bytes. The archived PDF is checked as supplied.
+To rebuild the reviewed Revision 3 PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir <separate-output-directory>` with an existing output directory. Different TeX installations and build dates may change the PDF bytes. The archived PDF is checked as supplied.
 
 ## Part II: Local Fields and Trace Forms
 
-| Paper | Read | Check |
-| --- | --- | --- |
-| **6. The precision of cubic trace forms in a wild Eisenstein family** · RC1 | [PDF, 7 pages](wild-cubic-traces/Cubic-trace-precision.pdf) · [TeX](wild-cubic-traces/Cubic-trace-precision.tex) · [Attribution](ATTRIBUTION.md#6-cubic-trace-precision) | [Lean proof map](wild-cubic-traces/FORMAL-SCOPE.md) · [Replay instructions](wild-cubic-traces/README.md#replay-the-formal-proof) · [Sealed ZIP](archives/wild-cubic-traces-RC1.zip) |
+| Paper | Attribution edition 1 | Reviewed version | Check |
+| --- | --- | --- | --- |
+| **6. The precision of cubic trace forms in a wild Eisenstein family** · RC1 | [PDF, 7 pages](editions/06-cubic-traces.pdf) · [TeX](editions/06-cubic-traces.tex) · [Attribution](ATTRIBUTION.md#6-cubic-trace-precision) | [PDF](wild-cubic-traces/Cubic-trace-precision.pdf) · [TeX](wild-cubic-traces/Cubic-trace-precision.tex) | [Lean proof map](wild-cubic-traces/FORMAL-SCOPE.md) · [Replay instructions](wild-cubic-traces/README.md#replay-the-formal-proof) · [Sealed ZIP](archives/wild-cubic-traces-RC1.zip) |
 
 Suppose we know the values of $x\mapsto\operatorname{Tr}(x^3)$ only to finite precision, and the integral basis is unknown. For the fields generated by
 
@@ -139,6 +139,8 @@ ZIP SHA-256: `e80631ff5cfb6b14cd48af682744be76c68b285ce8a825b743740803d2533e2c`
 The [Lean replay](wild-cubic-traces/README.md#replay-the-formal-proof) is separate from the arithmetic checks. It rebuilds 39 modules against pinned, prebuilt Mathlib and compares 219 axiom reports with the [reference transcript](wild-cubic-traces/formal/replay.txt).
 
 ## History and citation
+
+For the corrected texts, cite Martin Ollett, the paper title, the base version listed below, and **Attribution edition 1, 21 December 2026**. The [edition index](editions/) links the self-contained sources to their reviewed counterparts. The original citations and the verification records refer to the base versions.
 
 The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. Use [CITATION.cff](CITATION.cff) for Revision 3. Cite the other papers separately:
 
