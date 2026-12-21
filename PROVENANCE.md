@@ -1,8 +1,10 @@
 # Research provenance
 
+The [project chronology](quartic-separation/PROVENANCE.md) traces Martin Ollett's zero-motion question from November 2025 through the January numerical experiments and the July and August calculations. The [attribution note for all six papers](ATTRIBUTION.md) separates the history of the derivations from the sources cited in the final manuscripts.
+
 ## August 2026
 
-The original project is referenced at [commit ddefc5c910ac388c143274afb56daa6ce01489e9](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/commit/ddefc5c910ac388c143274afb56daa6ce01489e9). The secondary note bears an internal date of 3 August; the Git commit is dated 13 August. Neither establishes the date of first public disclosure.
+Martin Ollett's heat-flow project records the cubic coefficient $1/12$, the $D^{-4/3}$ correction and the exact degree-three example at [commit ddefc5c910ac388c143274afb56daa6ce01489e9](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/commit/ddefc5c910ac388c143274afb56daa6ce01489e9). The secondary note bears an internal date of 3 August; the Git commit is dated 13 August. Neither establishes the date of first public disclosure.
 
 - [Cubic scaling and first local collision law](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md)
 - [Conditional next correction](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_tertiary_universal_layer_gate.md)
@@ -15,7 +17,7 @@ The historical comparison record is a snapshot, not an instruction to fetch a di
 
 The December review adds a uniform contour estimate for exponential-type input, a proof ordering the real contacts, a sharp first-contact bound, and transfer to the finite polynomial on bounded scaled intervals for sufficiently large degree. Revision 3 changes authorship and method disclosures relative to revision 2, not the mathematical arguments.
 
-The three-variable Hermite family, Douak equation, Hanan identity, Meixner generating function and static zero counts are classical inputs. The [11 August Jensen clock record](https://github.com/teal-sea/zeta-lab/commit/3c97860a5d1bafbccff6c534b17475e0d97e39c5) concerns the leading scale. See sections 8–10 of the paper for the comparisons. No claim of worldwide priority or completed external review is made.
+Revision 3 derives the Appell equation from the generating function and includes its own proof of the known zero-heat count. It identifies the classical three-variable Hermite family and Douak's equation. The matches with Hanan's identity and the Meixner generating function were identified during review of the project's argument. The [11 August Jensen clock record](https://github.com/teal-sea/zeta-lab/commit/3c97860a5d1bafbccff6c534b17475e0d97e39c5) concerns the leading scale. See [attribution for paper 1](ATTRIBUTION.md#1-finite-jensen-limits) and sections 8–10 of the paper for the comparisons. No claim of worldwide priority or completed external review is made.
 
 ## File integrity
 

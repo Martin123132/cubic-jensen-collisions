@@ -2,7 +2,7 @@
 
 **Martin Ollett**
 
-Mathematical and computational contributions by **OpenAI Codex**. [Full contribution statement](CONTRIBUTIONS.md)
+Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution and related results for all six papers](ATTRIBUTION.md)
 
 Six research drafts for independent review, organised into two series:
 
@@ -11,15 +11,17 @@ Six research drafts for independent review, organised into two series:
 
 ## Part I: Polynomial Collisions and Heat Flow
 
-The first five papers study cubic Appell polynomials. They start with the local limit of a finite Jensen transform and follow collisions from real heat flow to complex collision times.
+Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in 2025. His heat-flow project recorded [local Hermite splitting in July 2026](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3) and [the cubic model and $D^{-4/3}$ correction in August](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/7). The December papers develop that calculation into a uniform finite-degree result and study collisions of the model itself.
+
+The **Attribution** links distinguish the project's derivations, sources used in the arguments, and matches identified during review. A match alone does not establish influence in either direction.
 
 | Paper | Read | Check |
 | --- | --- | --- |
-| **1. Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
-| **2. Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
-| **3. No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
-| **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
-| **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
+| **1. Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) · [Attribution](ATTRIBUTION.md#1-finite-jensen-limits) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
+| **2. Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](companion/convexity.pdf) · [TeX](companion/convexity.tex) · [Attribution](ATTRIBUTION.md#2-sharp-curvature) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
+| **3. No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) · [Attribution](ATTRIBUTION.md#3-real-time-collisions) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
+| **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) · [Attribution](ATTRIBUTION.md#4-contact-packing) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
+| **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Attribution](ATTRIBUTION.md#5-quartic-separation) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
 
 ### Quartic separation RC4: complex collision times
 
@@ -112,7 +114,7 @@ To rebuild the PDF, run `tectonic paper/Cubic-Jensen-collisions-v3.tex --outdir 
 
 | Paper | Read | Check |
 | --- | --- | --- |
-| **6. The precision of cubic trace forms in a wild Eisenstein family** · RC1 | [PDF, 7 pages](wild-cubic-traces/Cubic-trace-precision.pdf) · [TeX](wild-cubic-traces/Cubic-trace-precision.tex) | [Lean proof map](wild-cubic-traces/FORMAL-SCOPE.md) · [Replay instructions](wild-cubic-traces/README.md#replay-the-formal-proof) · [Sealed ZIP](archives/wild-cubic-traces-RC1.zip) |
+| **6. The precision of cubic trace forms in a wild Eisenstein family** · RC1 | [PDF, 7 pages](wild-cubic-traces/Cubic-trace-precision.pdf) · [TeX](wild-cubic-traces/Cubic-trace-precision.tex) · [Attribution](ATTRIBUTION.md#6-cubic-trace-precision) | [Lean proof map](wild-cubic-traces/FORMAL-SCOPE.md) · [Replay instructions](wild-cubic-traces/README.md#replay-the-formal-proof) · [Sealed ZIP](archives/wild-cubic-traces-RC1.zip) |
 
 Suppose we know the values of $x\mapsto\operatorname{Tr}(x^3)$ only to finite precision, and the integral basis is unknown. For the fields generated by
 

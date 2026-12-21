@@ -1,12 +1,14 @@
 # Contributions and responsibility
 
+Martin Ollett is the author of all six papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. [Attribution by result](ATTRIBUTION.md) distinguishes sources used in the proofs from equivalent results identified in review.
+
 ## Cubic Jensen limits, Revision 3
 
-**Martin Ollett** is the human author. He initiated and directed the heat-flow investigation and selected the August scaling for further study. He is responsible for verifying the mathematics, references and final manuscript before submission.
+**Martin Ollett** selected the August scaling for further study. He is responsible for verifying the mathematics, references and final manuscript before submission.
 
-**OpenAI Codex (GPT-5 family)** contributed to the mathematics, including the uniform contour estimate (6), the rightmost-pair proof using Hanan's identity, and the sharp bound (10). Codex drafted the manuscript, wrote and ran the verification programs, and prepared this repository.
+**OpenAI Codex** contributed to the mathematics, including the uniform contour estimate (6), the boundary argument ordering the rightmost pair, and the sharp bound (10). Codex drafted the manuscript, wrote and ran the verification programs, and prepared this repository.
 
-**ChatGPT** assisted with mathematical checks. **Dot** investigated prior work and identified the Hanan and Meixner precedents. These AI-assisted checks are not external human peer review. More precise model identifiers were not recorded in the draft.
+**ChatGPT** assisted with mathematical checks. **Dot** subsequently identified the boundary identity in Hanan and the kernel as a Meixner generating function. Revision 3 names both precedents. These AI-assisted checks are not external human peer review. Exact model versions were not recorded for all contributions.
 
 The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1 and the computational methods on page 10. The [historical record](PROVENANCE.md) separates project chronology from claims of priority.
 
