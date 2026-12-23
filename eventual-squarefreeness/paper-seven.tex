@@ -1,0 +1,456 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,lmodern,fancyhdr}
+\definecolor{ink}{RGB}{8,80,76}
+\definecolor{slate}{RGB}{63,79,88}
+\definecolor{rulegreen}{RGB}{118,166,155}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={Eventual squarefreeness of the cubic heat discriminant},
+ pdfsubject={Complex collisions in the cubic Appell family. Research draft RC1.}]{hyperref}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}The cubic heat discriminant}
+\fancyfoot[L]{\small\color{slate}Research draft\quad / \quad RC1\quad / \quad 23 December 2026}
+\fancyfoot[R]{\small\color{slate}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\linespread{1.22}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lbl}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\ruleline}{\par\nobreak\noindent{\color{rulegreen}\rule{\linewidth}{0.65pt}}\par\nobreak}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par\noindent\hangindent=32pt\hypertarget{bib#1}{\makebox[32pt][l]{\color{ink}\textbf{[#1]}}}#2\par}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Eventual squarefreeness}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS\quad / \quad PAPER SEVEN\par}
+\medskip
+{\LARGE\bfseries Eventual squarefreeness of the\\[3pt]cubic heat discriminant\par}
+\medskip
+{\large Martin Ollett\par}
+\bigskip
+
+\renewcommand{\labelitemi}{$\bullet$}
+\lbl{Abstract} Can two distinct pairs of roots of the same cubic Appell polynomial collide at the same complex heat? We prove that this can happen in only finitely many degrees. The key step transfers a putative pair of contacts to the quotient degree $\lfloor n/p\rfloor$ with enough precision to improve a local bound on the distance between them. A product formula bounds the total weight of primes giving that improvement. Fixed prime quotients supply more weight than this bound permits as $n$ grows.
+
+\ruleline
+For an integer $n\ge2$ define
+\[
+ C_n(x,u)=n![z^n]\exp\!\left(xz+\frac{uz^2}{2}+\frac{z^3}{3}\right),
+ \qquad D_n(u)=\disc_x C_n(x,u).
+\]
+
+\lbl{Theorem A (finiteness)} There exists an integer $n_0$ such that for every $n\ge n_0$ and every $u\in\C$, the polynomial $C_n(\,\cdot\,,u)$ has at most one multiple root. Equivalently, for every such $n$, the polynomial $D_n$ has precisely $\binom n2$ distinct complex zeros.
+
+\lbl{Theorem B (first exception)} If any $D_n$ is not squarefree and $n_*$ is the least such degree, then $\log n_*<8000$, with natural logarithms.
+\ruleline
+
+The first theorem concerns the specified polynomial in each degree. There is no genericity assumption and no auxiliary perturbation. The second bound concerns only the \emph{least} exception. Neither theorem asserts that an exceptional degree exists or that there are none.
+
+Sections 3--12 prove Theorem~A. Sections 13--14 give the separate argument for Theorem~B. Appendix A detects coincidences by a matrix computed from the recurrence.
+
+\newpage
+\head{1}{From zero motion to simultaneous collisions}
+
+\lbl{The question} If a zero moves with a parameter, its velocity can be found by implicit differentiation only while the zero is simple. The author's \href{https://github.com/Martin123132/Motion-TimeSpace-/blob/308abd8a20f974c84f510b402efef960773b5499/THE\%20RIEMANN\%20HYPOTHESIS\%20AS\%20A\%20GEOMETRIC\%20INVARIANCE\%20PRINCIPLE\#L110-L122}{November 2025 note} considered this equation. The \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/1be186bff9b481de1278419b838ce18b92664113/part\%201}{January 2026 experiments} tracked zeros under Gaussian smoothing and recorded where matching them failed. These were the starting questions, not proofs about multiple zeros.
+
+\lbl{Finite Jensen degree} For a nondegenerate double zero $\rho<0$ of the limiting coefficient function, the author's \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/a78d6926d894efbc4de403399feb5dde0aca4c58/outputs/jensen_window_pf_scaled_double_zero_boundary_layer_lemma.md\#L42-L66}{11 July 2026 calculation} gave the first time displacement $\rho/(8D)$ at Jensen degree $D$, together with the next correction. The \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/16e17f533b59ada6ec8fd331e37756e8b27fb3ac/outputs/jensen_window_pf_newman_first_jet_winding_gate.md\#L16-L32}{26 July note, committed 1 August} evaluated the local Hermite discriminant of one cluster. The leading clock also appears in \href{https://github.com/teal-sea/zeta-lab/commit/3c97860a5d1bafbccff6c534b17475e0d97e39c5}{teal-sea's numerical study of 11 August}. The July calculation predates that record.
+
+The \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_jensen_boundary_layer_gate.md\#L9-L41}{primary} and \href{https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md\#L7-L46}{secondary} notes dated 3 August and merged on 13 August gave the leading coefficient $4\rho\tau-\rho^2/2$ of the second derivative in the rescaled heat operator, where $\tau/D$ is the change in time. At $\tau=\rho/8$ it vanishes. The next time scale, $D^{-4/3}$, gives
+\[
+ P_n(y,q)=\exp(q\partial_y^2+\partial_y^3/12)y^n,\qquad
+ C_n(x,u)=\gamma^n P_n(x/\gamma,u/(2\gamma^2)),\quad \gamma^3=4.
+\]
+Thus the two heat discriminants differ by a nonzero constant and a change of scale. The family itself is classical; see \src{R} and \src{HA}. The contribution of those notes was its appearance at cancellation. The later quadratic estimate \src{FT}, (28), agrees at zero shift: setting $\rho=-x^2$ and reversing time by $\tau=-\gamma_{\rm FT}$ gives $4\gamma_{\rm FT}x^2-x^4/2$. Its stated error does not resolve the secondary scale.
+
+For example, $P_3=y^3+6qy+1/2$ becomes $C_3=x^3+3ux+2$. Then $D_3=-108(u^3+1)$: three different heats give three contacts. The issue in higher degree is whether different contacts can have equal heat.
+
+\lbl{What changes here} The uniform finite-degree transfer and real ordering are treated in \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/30bb07b7e71f888004a5e471fd118966c6e6dbe1/editions/01-jensen.tex}{paper one}. \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/30bb07b7e71f888004a5e471fd118966c6e6dbe1/editions/03-appell-powers.tex}{Paper three} excludes simultaneous collisions at real heat. \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/30bb07b7e71f888004a5e471fd118966c6e6dbe1/editions/05-quartic-separation.tex}{Paper five} separates complex contacts by a small quartic perturbation at fixed degree. Here the perturbation is zero and the degree varies. The question is whether the heat coordinate alone distinguishes all contacts in large degree.
+
+\newpage
+\head{2}{A common quantity for all primes}
+A \emph{contact} is a pair $(a,v)$ with $C_n(a,v)=C_n'(a,v)=0$. A prime on $C_n$ denotes a spatial derivative. Let $K_v$ count distinct contact locations at $v$. A degree is \emph{exceptional} if some $K_v\ge2$. All contacts are exactly double (Section 3), so the familiar heat multiplicity formula reads $\ord_vD_n=K_v$.
+
+\lbl{The normalization} Suppose that $a\ne b$ are contacts at the same heat $u$. Put $J=C_n''$ and form a single algebraic number
+\[
+             \Xi=\frac{(n!)^3[\,u(a-b)\,]^n}
+                  {(J(a,u)J(b,u))^3}.                         \tag{1}
+\]
+The factorial compensates for the growth of the two derivatives at the complex embeddings. Sections 3--5 show that $\Xi\ne0$, give the size bound and control locations that reduce to zero.
+
+\lbl{The gain} Write $n=kp+h$, $0\le h<p$. Ordinary reduction gives $C_n\equiv x^{kp}C_h$ for $p>3$. Thus it sees the remainder $h$ but can lose all information about two locations reducing to zero. Instead we retain the value and first two derivatives in an expansion by blocks of size $p$. The first three columns control cancellation even when the quotient has many base-$p$ digits.
+
+For the primes specified in Section 8, the normalized low equations involve $C_k$, not $C_h$. If both locations reduce to zero and the heat has positive valuation, agreement to precision $1/3$ in those equations forces
+\[
+                         v_p(a-b)\ge1/p.
+\]
+This improves the elementary bound $2/(3p)$ in that case. Merely knowing that the low locations have the same residue would not suffice.
+
+\lbl{The contradiction} Applied to (1), the product formula bounds the total weight $\sum(\log p)/p$ of these primes by 132. We choose a fixed finite collection of prime quotients before taking $n$ large. Their disjoint intervals eventually give more than 132. This uses no minimality assumption on the exceptional degree.
+
+\newpage
+\head{3}{Contact facts and the factorial normalization}
+Set $C_0=1$ and omit terms with negative index. Coefficient extraction gives
+\[
+\begin{gathered}
+ C_{j+1}=xC_j+ju C_{j-1}+j(j-1)C_{j-2},\qquad C_j'=jC_{j-1},\\
+ 2C_{j,u}=C_j'',\qquad C_j'''+uC_j''+xC_j'-jC_j=0 .
+\end{gathered}
+\]
+Three consecutive values cannot vanish, by descent to $C_0=1$. Contacts are exactly double. The heat discriminant is nonzero: after scaling $x=\sqrt u\, y$ and removing $u^{n/2}$ the limiting spatial polynomial for $u\to+\infty$ is simple by the two-term Hermite recurrence. Thus $\deg D_n=\binom n2$ by scaling the gaps, and contacts are algebraic. At $(a,v)$, put $x=a+sy$, $u=v+s^2$. Divide by $s^2$; the limiting polynomial is $J(a,v)(y^2+1)/2$. Its simple roots lift and their squared gap gives exactly one heat order. The other centres stay separated. Hence $\ord_v D_n=K_v$; see also \src{K}, \src{S} and \src{J} for the general formula.
+
+\lbl{Integral rows} Define
+\[
+ U_0=(1,0),\quad U_1=(0,1),\quad U_{j+2}=uU_{j+1}-xU_j-jU_{j-1}.
+\]
+Expanding $\det(U_{j+1},U_{j+2})$ gives the same recurrence and initial values as $C_{j+1}$, so $\det(U_j,U_{j+1})=C_j$. At any contact $U_n=0$ since $C_n=C_{n-1}=0$, $C_{n-2}\ne0$, and $\det(U_{n-1},U_{n+1})=(n-1)C_{n-2}$. At any place over $p$ use $v_p(p)=1$. If $v_p(u)<0$, the same monic scaling gives $v_p(x)\ge v_p(u)/2$. But the second entry of $U_j$ divided by $u^{j-1}$ is then one in residue for all $j\ge1$, by induction with corrections $-x/u^2,-j/u^3$. This contradicts $U_n=0$. So $u$ and then $x$ are integral. In particular $J=C_n''$ is integral.
+
+\lbl{The weight} With $P_l=C_n^{(l)}(x,u)$ at a contact,
+\[
+ P_0=P_1=0,\quad P_2=J,\quad
+ P_{l+3}=-uP_{l+2}-xP_{l+1}+(n-l)P_l .                 \tag{2}
+\]
+Thus $P_n=n!$ is an integral multiple of $J$ in the ring of algebraic integers; in particular $v_p(J)\le v_p(n!)$. For two locations $a\ne b$ at one heat,
+\[
+                          v_p(a-b)\le1/(p-1).
+\]
+Otherwise in the Taylor expansion of $C_n'(b)/((b-a)J(a,u))$ the first term 1 dominates by $v_p(j!)\le(j-1)/(p-1)$.
+
+\newpage
+\head{4}{The archimedean side}
+\lbl{Nonzero heat} At zero heat write $n=3m+r$, $0\le r<3$. Up to a nonzero constant $C_n(x,0)=x^r Q(x^3/9)$, where
+\[
+ Q(t)=\sum_{j=0}^m\binom mj\frac{t^j}{(\alpha)_j(\beta)_j},
+ \quad \{\alpha,\beta\}=
+ \{(r+1)/3,(r+2)/3,(r+3)/3\}\setminus\{1\}.
+\]
+Parentheses denote rising factorials. For $c>0$ the multiplier $1/(c)_j$ preserves negative real roots: use
+$\lim_{L\to\infty}L^{-j}\prod_{l=0}^{L-1}(1+j/(c+l))$.
+Each factor $f\mapsto f+t f'/(c+l)$ preserves them by Rolle applied to $y^{c+l}f(-y)$ on $y\ge0$. Each old multiplicity falls by one, with one simple new root in each preceding gap including the first gap from zero. To see strictness after the limit reserve $m$ factors, take the limit of the rest first (nonzero leading and constant coefficients), then apply the reserved factors. Starting with $(1+t)^m$ proves simplicity away from $x=0$. Thus a simultaneous heat is nonzero. Compare the zero-heat root count in \src{LV}.
+
+\lbl{Size} At any root maximize $|C_j|/L^j$ over $0\le j<n$ to get $|x|\le L+n|u|/L+n^2/L^2$. At a contact if $R=|u|^3/n\ge(9/2)^3$, use $L=\sqrt{n|u|}$. For the second entries $b_j$ of $U_j$, induction gives $|b_{j+2}|>|u b_{j+1}|/2$ through $b_n$, since $1-2|x|/|u|^2-4n/|u|^3\ge1-4/\sqrt R-6/R>1/2$. Impossible. Now use $L=2n^{2/3}$ to obtain
+\[
+ |u|<(9/2)n^{1/3},\qquad |x|<(9/2)n^{2/3}.
+\]
+In (2), $|P_l|\le |J|(6n^{1/3})^{l-2}$ for $l\ge2$ by induction, since $4.5/6+4.5/36+1/216<1$. Consequently at every embedding
+\[
+ |J|\ge n!/(6n^{1/3})^{n-2},\qquad \log|\Xi| < 18n .     \tag{3}
+\]
+Indeed $|u(a-b)|<41n$ and $\log n!\ge n\log n-n$ leave at most $(3+\log41+6\log6)n$.
+
+\newpage
+\head{5}{A lower bound for a small location}
+Fix $41\le p\le n$ prime, write $\nu=v_p$, $n=kp+h$, $0\le h<p$, and set $s=\nu(x)$, $t=\nu(u)$. A small location has $s>0$. Modulo $p$ the recurrence restarts at $p$ and $C_p\equiv x^p$, so $C_n\equiv x^{kp} C_h$. At a unit location the low contact is exactly double by backwards recurrence ($h<p$), so $J$ is a unit.
+
+For a small location we shall need the lower bound
+\[
+               s>0 \quad\Longrightarrow\quad
+            s\ge\min\{(1+pt)/(2p),\,2/(3p)\}.                   \tag{4}
+\]
+It is automatic for $x=0$. Otherwise suppose it fails. In $x^{-kp}C_n$ group the quadratic and cubic counts as $pi+b,pj+c$, $0\le b,c<p$. Put $M=2i+3j$, $N=n-pM$, $w=2b+3c$, and use falling powers in the numerators:
+\[
+ \begin{aligned}
+ I_{ij}&=\frac{n^{\underline{pM}}u^{pi}x^{-pM}}
+                    {2^{pi}3^{pj}(pi)!(pj)!},\\
+ L_{ij}&=\sum_{w\le N}\frac{N^{\underline w}u^b x^{h-w}}
+                   {2^b3^c(pi+1)_b(pj+1)_c},\qquad
+ x^{-kp}C_n=\sum_{N\ge0}I_{ij}L_{ij}.
+ \end{aligned}
+\]
+The summation in $L_{ij}$ is over $b,c$ as above. The first factorial level contributes $i+2j$ net; each later level is nonnegative by interval length. Hence $\nu(I_{ij})\ge i(1+pt-2ps)+j(2-3ps)>0$ except at $(0,0)$. So $S=\sum I_{ij}$ is a unit with $\nu(S')\ge1-s$.
+
+Through weight $h$ the low coefficients agree with $C_h$ modulo $p$. For $w>h$ the numerator contains at least $\lceil(w-h)/p\rceil$ multiples and both rising factorials are units. Thus $x^{-kp}C_n=SC_h+E$ with $\nu(E)\ge1-ps$, $\nu(E')\ge1-(p+1)s$. At the contact $\nu(C_h),\nu(C_h')\ge\delta=1-(p+1)s>s$. Impossible for $h\le1$. Otherwise compare at $(0,w_0)$ for any unramified lift of the heat residue, where both values have valuation at least one since they vanish in residue. The difference matrix in $(x,u-w_0)$ is invertible modulo the maximal ideal by the low Jacobian $\pm(C_h'')^2/2$. Thus $s\ge\delta$, a contradiction.\done
+
+\newpage
+\head{6}{Three jets in the block recurrence}
+A spatial jet means the column of a value and its first two derivatives. Set
+\[
+ D(z)=\sum_{j\ge0} C_{jp}z^j/j!,\quad
+ B_r(pz)D(z)=\sum_{j\ge0} C_{jp+r}z^j/j!,\quad
+ B_r(y)=\sum_{i\ge0} b_{r,i}y^i\quad(0\le r\le p).
+\]
+Here $D$ has no subscript and is not a discriminant. The coefficients $b_{r,i}$ are integral. In the weighted permutation expansion of $C$ (cycles of lengths $1,2,3$ weighted $x,u,1$), keep the component of the distinguished bag of $r$ labels, connecting $i$ further bags of $p$ labels. The other bags account for $D$. Independent cyclic rotations within the $i$ bags and permutations of those bags act freely on the connected configurations: fixing the distinguished labels propagates along cycles and then across each reached bag. This gives division by $p^i i!$. Also $B_0=1$.
+
+\lbl{Comparison} For $r=p$ the connected weight of $i+1$ equal blocks is exactly $p^i i!\,b_{p,i}$. Kallat \src{Ka}, Lemmas 41--42, gives the equal-block decomposition and the factor $p^i$ by rotations. Fixing a distinguished bag also allows arbitrary $r$ and the factor $i!$ above.
+
+With $y=pz$ we have $D_z/D=B_p(y)$, $D_x/D=yB_{p-1}(y)$ by extraction. Write $A_i=k^{\underline i}p^i C_{(k-i)p}$ through $k$, zero thereafter. Then
+\[
+ \begin{aligned}
+ p(k-i)A_i&=\sum_{j\ge0} b_{p,j} A_{i+1+j}\quad(0\le i<k),\\
+ (C_n,C_n',C_n'')^\top&=\sum_{i=0}^k A_i L_i,\qquad
+ L_i=[y^i]\,(B_h,\mathcal D B_h,\mathcal D^2 B_h)^\top,\\
+ \mathcal D&=\partial_x+y B_{p-1}(y).
+ \end{aligned}                                                   \tag{5}
+\]
+The columns are integral and independent of $k$. The derivative acts on the coefficients in the second application too.
+
+\lbl{First entries} We use
+\[
+ b_{p,0}=x^p+pG_0,\qquad b_{p,1}\equiv-u^p\bmod p,\qquad
+ b_{p,2}\equiv1\bmod(p,x^p).                                    \tag{6}
+\]
+Indeed $\log D=\sum_{j\ge1} b_{p,j-1}p^{j-1} z^j/j$. Both coefficient derivatives of $B_p$ vanish modulo $p$: differentiate $D_x/D$ and $2D_u/D=(D_x/D)_x+(D_x/D)^2$ in $z$. Weight $1,2$ on $x,u$ leaves only weights $\le jp$ congruent to $jp$ modulo 3 in $b_{p,j-1}$.
+
+\newpage
+\head{7}{The normalization cannot be too divisible}
+In (6), $b_{p,1}=(C_{2p}-C_p^2)/p$ loses $x^{2p}$ and has $u^p$ coefficient $(2p)!/(2^p p!p)\equiv-1$. In $b_{p,2}$ only the constant survives modulo $(p,x^p)$, with value $(3p)!/(2p^2 3^p p!)\equiv1$. Remove the multiples of $p$ and use Wilson's theorem.
+
+\lbl{Independence} At $x=0$ the first two columns have rank two in residue for every $\bar u$. Indeed $L_0$ is the jet of $F=C_h$ and $L_1+G_0 L_0$ there is the jet of $G=G_h=(C_{p+h}-x^p C_h)/p$, by (5) at $k=1$. For clarity, as $h$ varies the two value sequences in residue at zero start with
+\[
+ (1,0,u),\qquad (G_0,u C_{p-1}-C_{p-2},uG_0+C_{p-1}).
+\]
+They are independent by backwards recurrence from $C_p=0$, and propagate by the same invertible three-step recurrence up to $h<p$. For $h\ge2$ the derivative jets use the previous values with multipliers $h,h(h-1)$. For $h=0,1$ the jets of $G$ are respectively $(G_0,C_{p-1},-C_{p-2})$ and $(G_1,G_0,C_{p-1})$, giving the same conclusion.
+
+At $x=u=0$ the first \emph{three} columns are independent. Take (5) for quotients $i=0,1,2$. Each direct jet has just one nonzero component, of order $l\equiv h+ip\bmod3$, with value $(h+ip)!/(3^d d!)$, $3d=h+ip-l$. Its valuation is $i$ since $d<p$. These positions are distinct. The triangular coefficient matrix has diagonal $1,p,2p^2$; the valuation three cancels exactly. In fact $C_p=C_{2p}=0$ at the origin, so each $L_i$ occupies just the stated position there.
+
+\lbl{Minimum} At a small location choose $r=2$ if $t<1/(3p)$ and $r=3$ otherwise. Take $\lambda=(1-pt)/2$ in the first case, $1/3$ in the second. By (4),(6),
+\[
+ \nu(b_{p,j})\ge 1-(j+1)\lambda,\quad
+ \text{equality at }j=r-1,\quad\text{strict for }j\ge r.
+\]
+Here and below a zero has infinite valuation. Put $\mu=\min_{i\le k}(\nu(A_i)-i\lambda)$, finite since $A_k=k!p^k$.
+
+\newpage
+\head{8}{The local costs and the safe window}
+The first minimizing index is below $r$. Otherwise call it $i+r$. In (5) the term $j=r-1$ has cost $\mu+1+i\lambda$, and all others strictly more, as does the left side. This is impossible, even when $p\mid k-i$. The columns through $r-1$ are independent in residue, and later terms cost at least $\mu+r\lambda$. At the contact the only nonzero entry of the jet is therefore of valuation
+\[
+ \nu(J)=\min_{i<r}\nu(A_i)\le\mu+(r-1)\lambda
+       \le (1-\lambda)k+\nu(k!)+(r-1)\lambda.                     \tag{7}
+\]
+Here independence makes the valuation of the sum equal to the smallest coefficient valuation: divide by a minimizing coefficient and reduce. We never divide by a possibly vanishing leading block.
+
+\lbl{If both locations are small} The intermediate interval $0<t<1/(3p)$ is impossible. Here $r=2$. Project $L_0,L_1$ to the first two rows and let $W$ be their determinant. By the adjugate in (5), $\nu(W)\ge\lambda$ at each point since the tail costs at least $\mu+2\lambda$ and one scalar costs at most $\mu+\lambda$. The divided difference at $a,b$ and Section 3 give $W=W_x=0$ in residue at $(0,0)$, because $\lambda>1/3>1/(p-1)$.
+
+With $F,G$ as before, $W=FG'-F'G+x^{p-1}F^2$ by taking $k=1$. Its value and first derivative at the origin are the minors of rows $(0,1)$ and $(0,2)$. Thus the two occupied positions of $L_0,L_1$ at the origin must be $\{1,2\}$. But $W_u(0,0)$ is then a unit: $2F_u=F''$, $2G_u=G''$ on the needed jets there (the extra terms have a factor $x^{p-2}$). The linear term in $u$ dominates since $0<t<1/(3p)$ and $s\ge1/(2p)$, a contradiction.
+
+\lbl{Safe primes} Call $p$ safe for $n$ if $41\le p\le n$, $2\le k=\lfloor n/p\rfloor<p$, the reduction of $D_k$ preserves degree and is squarefree, and
+\[
+                 \{h\bmod3,(h+p)\bmod3\}=\{0,1\}.                \tag{8}
+\]
+In particular $W$ is a unit throughout the small, nonunit-heat case. The next step uses $D_k$, not $D_h$.
+
+\newpage
+\head{9}{Why the quotient degree forces extra gap}
+Suppose $p$ is safe, both locations are small and $t>0$. By Section 8, $t\ge1/(3p)$, so $s\ge2/(3p)$ at each location. Fix $\pi^3=p$, and put
+\[
+                   Y=x^p/\pi^2,\qquad V=-u^p/\pi .
+\]
+These are integral at the chosen place. In the logarithm of $D(T/\pi^2)$ the first three coefficients agree with $Y,V/2,1/3$ up to errors of valuation at least $1/3$. Indeed the first is $Y+\pi G_0$, the second $b_{p,1}/(2\pi)$, the third $b_{p,2}/3$. For $4\le l\le k$ the cost is at least $l/3-1\ge1/3$. Coefficient extraction gives
+\[
+ \frac{A_i}{\pi^{2k+i}}=k![T^{k-i}]D(T/\pi^2),\qquad
+ C_k^{(i)}(Y,V)=k![T^{k-i}]\exp(YT+VT^2/2+T^3/3).
+\]
+Since $k<p$, exponentiation through degree $k$ introduces no denominator divisible by $p$. Thus
+\[
+       \nu\left(A_i/\pi^{2k+i}-C_k^{(i)}(Y,V)\right)\ge1/3
+                             \quad(0\le i\le k).                 \tag{9}
+\]
+In particular the tail $i\ge2$ in (5) costs at least $(2k+2)/3$. The unit minor $W$ forces this same lower bound on $A_0,A_1$ individually. After normalizing, the bounds are $2/3,1/3$ respectively. Thus the two low equations $C_k,C_k'$ at $(Y,V)$ vanish to precision at least $1/3$.
+
+\lbl{No second low centre} The two reduced $Y$'s must agree. Otherwise the same heat residue gives two different double roots in degree $k$, forcing multiplicity at least two in the reduced $D_k$ by Sylvester nullity. Indeed the specialized matrix has corank at least two, so both the determinant and its derivative vanish; the leading spatial coefficient is one. This contradicts safety. The low double root is exactly double since $k<p$. The divided difference of $C_k'$ in the two $Y$'s is consequently a unit, including its diagonal extension. Therefore
+\[
+             \nu(Y_a-Y_b)\ge1/3,\qquad \nu(a^p-b^p)\ge1 .
+\]
+By the binomial theorem $(a-b)^p$ also has valuation at least one. We obtain the strict gain over the basic gap floor:
+\[
+       \boxed{\quad \nu(a-b)\ge1/p\quad\text{instead of }2/(3p).\quad} \tag{10}
+\]
+This argument keeps fractional precision, not just agreement of residues.
+
+\newpage
+\head{10}{One number for all primes}
+Fix an exceptional degree. For a pair at one heat let $B$ be the size of any Galois-stable collection of contacts containing both. Add to the safe primes all $41\le p\le n$ with $p>B+1$, counting the union $\mathcal S$ once. The added primes cannot have both locations small: positive valuations are at least $1/B$ by the individual field degrees, contradicting the gap bound. We claim
+\[
+                    \sum_{p\in\mathcal S}\frac{\log p}{p}<132.    \tag{11}
+\]
+Use $\Xi$ from (1), $f=\nu(k!)$ and $M_p=\nu(J(a,u)J(b,u))$. At every embedding at $41\le p\le n$, since $\nu(n!)=k+f$,
+\[
+ \nu(\Xi)=3k+3f+n(t+\nu(a-b))-3M_p
+           \ \ge\ -3f-4+{\bf1}_{p\in\mathcal S}\frac{n}{3p}.    \tag{12}
+\]
+Here are the cases, using (7).
+\begin{itemize}
+\item If either location is a unit then $M_p\le 2k/3+f+2/3$. The resulting lower bound $k-2$ suffices even with the gain.
+\item If both are small and $t=0$, then $M_p\le k+2f+1$ and the gap pays at least $1/(2p)$ by (4). This suffices too.
+\item Otherwise both are small and $t\ge1/(3p)$ by Section 8. Then $M_p\le4k/3+2f+4/3$. The heat and gap pay at least $1/p$ together. For $\mathcal S$ this case requires safety and (10) raises their total to $4/(3p)$. Use $n/p\ge k$.
+\end{itemize}
+At $p<41$ use $\nu(\Xi)\ge-3\nu(n!)$ by (2); at $p>n$ the cost is nonnegative. Take the field norm to $\Q$ and divide its log absolute value by the field degree. Equivalently average at each prime over all embeddings, with multiplicities. By (3), the left side of (11) divided by three is below
+\[
+ 18+3\sum_{p<41}\frac{\log p}{p-1}
+ +3\sum_{p\ge41}\frac{\log p}{p(p-1)}+\frac4n\sum_{p\le n}\log p
+ <18+12+1+12=43.
+\]
+Indeed $f\le n/(p(p-1))$; the first sum before multiplication is below 4 by direct addition, the second at most $2\int_{40}^\infty(\log x)/x^2\,dx$. The last prime sum is below $3n$ by summing $\log\binom{2m}m\le 2m\log2$ for dyadic $m$ up to the next power of two.\done
+
+\newpage
+\head{11}{Enough safe primes in every large degree}
+\lbl{Prime degrees} For any prime $q\ge5$, $D_q$ is squarefree over $\C$. Otherwise both locations are small at $q$ since $C_q\equiv x^q$. Both annihilate $C_{q-1}$ in characteristic zero. Reduce its value and its divided difference to obtain $C_{q-1}(0,\bar u)=C_{q-2}(0,\bar u)=0$ in residue. Along with $C_q(0,\bar u)=0$ this contradicts the backwards recurrence. This argument does not divide by a reduced zero gap.
+
+\lbl{Fixed quotients} Use these residue classes modulo 3:
+\[
+\begin{array}{c|cc|cc}
+ n& k &p &h&h+p\\ \midrule
+ 0&1&2&1&0\\
+ 1&1&1&0&1\\
+ 2&2&1&0&1
+\end{array}
+\]
+For each of the two possible classes for $k$, take a fixed finite set of primes $k\ge41$ in that class with $\sum 1/(k+1)>528$. Such sets exist by the prime number theorem modulo three, or directly by dyadic summation of (13) below. Fix both sets \emph{before} letting $n$ grow. Let $K$ be the largest chosen prime.
+
+\lbl{Explicit sufficient cutoff} Suppose $\log n\ge 10 K^5$. For each chosen $k$ in the relevant set take $p$ in the prescribed class in
+\[
+                      n/(k+1)<p\le n/k .
+\]
+These windows are disjoint. Here $p>k$ and the reduction of $D_k$ preserves degree and is squarefree. Indeed its leading coefficient has absolute value $\prod_{j=1}^k j^j$ by the adjacent Hermite resultant (iterate the monic two-term recurrence). With $d=\binom k2$, the nonzero integer $\disc_u D_k$ satisfies, by Section 4,
+\[
+ \log|\disc_u D_k|\le 2d k^2\log k+d^2\log(9 k^{1/3})
+                   < 2 k^4\log k < \log p.
+\]
+Thus every such $p$ is safe. The same calculation works for any fixed $k\ge41$ with squarefree $D_k$ and $k\le K$. No comparison of different discriminants as a single integer is used.
+
+\newpage
+\head{12}{Conclusion and quantitative scope}
+Let $\vartheta_b(y)=\sum_{p\le y,\,p\equiv b\bmod3}\log p$ for $b=1,2$. Bennett, Martin, O'Bryant and Rechnitzer \src{B}, Corollary 1.8, give for $\log y\ge 100$
+\[
+             |\vartheta_b(y)-y/2|\le y/(160\log y).              \tag{13}
+\]
+The quoted threshold $8\sqrt3\log^3 3$ for $\log y$ is smaller. In the window of Section 11 both logarithms exceed $K$, indeed $10K^5-\log(K+1)$. With $x=n/k$, $y=n/(k+1)$, the combined errors are at most $(x+y)/(160K)\le 3(x-y)/160$. Thus
+\[
+ \sum_{\substack{y<p\le x\\p\equiv b\bmod3}}\frac{\log p}{p}
+ \ \ge\ \frac{\vartheta_b(x)-\vartheta_b(y)}x
+ \ >\ \frac1{4(k+1)}.
+\]
+For existence of the sets, each dyadic interval $(2^j,2^{j+1}]$ for $j\ge150$ contributes $\gg1/j$ to the reciprocal sum in either class, by (13). Summing over the selected windows gives more than $132$, contradicting (11). This proves Theorem~A. For mere finiteness the ordinary asymptotic in the two fixed progressions suffices.\done
+
+\lbl{Which cutoff is uniform?} Once the two finite sets of quotient primes in Section 11 have been fixed, every degree with $\log n\ge10K^5$ is good. Here $K$ is the largest prime in the two sets. The required reciprocal sums make this bound far too large for a practical search. Its point is that \emph{the same sets work for every large degree}. No smaller-degree conjecture was assumed.
+
+\lbl{Orbit consequence} Also $B\gg n$ at any exception, since (11) includes $p>B+1$ and $\sum_{p\le x}\log p/p=\log x+O(1)$ by expanding $\log(\lfloor x\rfloor!)$ and using the dyadic bound in Section 10. This applies to each Galois-stable collection containing a pair, not merely their union.
+
+\newpage
+\head{13}{A sharper cutoff for the first exception only}
+To prove Theorem~B we may now suppose that $n$ is the \emph{least} exceptional degree. This makes every smaller quotient degree good in characteristic zero, not just prime quotients. We first widen the set of primes in (11); this step does not yet use minimality. Allow the additional type $\{1,2\}$ in (8), keeping the other conditions; call the union of the two types usable. Then at any exceptional $n$,
+\[
+                     \sum_{p\ {\rm usable}}\frac{\log p}{p}<172. \tag{14}
+\]
+Indeed only the last case of (12) needs attention. If $t\ge2/(3p)$ then $t+\nu(a-b)\ge4/(3p)$ already. Otherwise $1/(3p)\le t<2/(3p)$. In type $\{1,2\}$, Section 8 gives $\nu(W)=t$ since $s\ge2/(3p)>t$ and $W_u$ is a unit at the origin. In (9) the column estimates lose $t$ by the adjugate, so both low equations still vanish to precision at least $1/3-t>0$. Thus $\nu(Y_a-Y_b)\ge1/3-t$, whence
+\[
+ t+\nu(a-b)\ge t+(1-t)/p \ge 1/p+(1-1/p)/(3p)>5/(4p).
+\]
+This replaces $n/(3p)$ by $n/(4p)$ throughout (12), giving (14).
+
+\lbl{Short upper bound} In a real interval of length $L$, $\log L\ge5000$, lying above $z=L^{0.49}$, at most $1.03L/\log L$ primes belong to a specified nonzero class modulo three. We give the Selberg sieve calculation for clarity (cf. Ford \src{F}, Section 4.1). Use indices $d\le z$ squarefree with $3\nmid d$. Write $G=\sum_d 1/\phi(d)$ and define weights by
+\[
+    y_l=\sum_{l\mid d}\lambda_d/d=\mu(l)/(\phi(l)G)
+\]
+on this finite set, with $\mu$ the M\"obius function. Inversion gives $\lambda_1=1$ and $|\lambda_d|\le d/\phi(d)$ by bounding the coprime subsum by $G$. Summing $(\sum_{d\mid m}\lambda_d)^2$ over the interval in the chosen class counts each prime with weight one. The upper bound is
+\[
+   \frac L3\sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}
+        +\Big(\sum_d|\lambda_d|\Big)^2
+   \le \frac{L}{3G}+z^2(1+\log z)^2 .
+\]
+Here $[d,e]$ is the lcm, $\gcd(d,e)=\sum_{l\mid d,e}\phi(l)$ yields $\sum_l\phi(l)y_l^2=1/G$, and $d/\phi(d)$ is bounded by the divisor count for these indices.
+
+\newpage
+\head{14}{Counting the omitted remainder classes}
+Grouping positive integers by radical gives
+\[
+ G\ge\sum_{\substack{m\le z\\3\nmid m}}1/m\ge(2\log z-1)/3.
+\]
+Indeed the sum over all integers of radical $d$ is $1/\phi(d)$. With $w=\log L\ge5000$, the preceding upper bound divided by $L/w$ is at most
+\[
+              \frac{w}{0.98w-1}+w(1+0.49w)^2e^{-0.02w}<1.03
+\]
+by monotonicity. Use half-open intervals throughout.
+
+\lbl{First exception} Suppose now $x=\log n\ge8000$ and all smaller degrees are good in characteristic zero. Put $K=\lfloor n^{0.14}\rfloor$. Use all primes between $A=n/(K+1)$ (excluded) and $B=n/41$ (included), so $41\le k\le K<p$. Their total weight $\sum (\log p)/p$ exceeds $0.14x-5$. Indeed summing (13) gives $|\vartheta(y)-y|\le y/(80\log y)+\log3$ there. Partial summation gives $\log(B/A)$ with absolute error at most
+\[
+ \frac{2}{80\log A}+\frac1{80}\log\frac{\log B}{\log A}
+              +\frac{3\log 3}{A}<1,\qquad \log A>0.85x.
+\]
+
+\lbl{Bad reductions} All $D_k$ in question are squarefree over $\C$ by minimality, and the leading coefficient is a unit at $p$. The lost weight from reductions failing squarefreeness is at most
+\[
+       A^{-1}\sum_{41\le k\le K}2k^4\log k
+         \le 4K^6(\log K)/n <1
+\]
+by the discriminant bound of Section 11. This charges each prime only at its own quotient.
+
+\lbl{Bad types} For each of $p\equiv1,2\bmod3$ exactly one class of $k\bmod3$ has $\{h,h+p\}=\{0,2\}$ modulo three. The length $L=n/(k(k+1))$ satisfies $\log L\ge0.72x-\log2>5000$ and the interval lies above $L^{0.49}$. For each such $k$ the lost weight in that prime class is at most
+\[
+ \frac{1.03}{k}\frac{\log(n/k)}{\log L}<\frac{1.26}{k}
+\]
+since the ratio is at most $1+(0.14x+\log2)/(0.72x-\log2)$. In one class the sum of $1/k$ is at most $(\log K)/3$, by integration over $[k-3,k]$. The remaining weight exceeds $0.16(0.14x)-6\ge173.2$, contradicting (14). This proves Theorem~B.\done
+
+
+\newpage
+\head{A}{Detecting coincidences in the recurrence}
+This appendix is independent of the prime estimates. Work over $\C$ with the $N=\binom n2$ distinct contacts $(a_i,v_i)$ supplied by Section 3. Put $m=n-2$. On the exterior square of the polynomials of degree at most $n-1$ use the basis
+\[
+ e_{lr}=z^l\wedge z^{r+1},\qquad 0\le l\le r\le m .
+\]
+At contact $i$, let $R_i(z^l)=U_l(a_i,v_i)$ linearly, with the rows of Section 3. Evaluate $f\wedge g$ by $\det(R_i f,R_i g)$. Let $T$ shift both exponents up by one, giving zero if an exponent reaches $n$. This truncation respects evaluation of the shifted pair because $U_n=0$.
+
+\lbl{A monic basis} Put $L_i=\partial_z+z^2-v_i z+a_i$. The recurrence gives $R_iL_i=0$. There is a unique monic polynomial $q_i$ of degree $m$ such that $L_i q_i=z^n$. Indeed, match the coefficients from the top down to degree two. The linear remainder is killed by $R_i$ and hence zero since $U_0,U_1$ are independent.
+
+Set $k_i=q_i\wedge zq_i$. Its $e_{mm}$ coordinate is one. Write $P_l=R_j(z^lq_i)$ and $Q_l=R_j(z^lq_j)$. With $c=a_j-a_i$ and $e=v_j-v_i$ the product rule gives
+\[
+ cP_l-eP_{l+1}=l(Q_{l-1}-P_{l-1}),\qquad
+ Q_l=-U_{n+l+1}(a_j,v_j)/(l+1).
+\]
+Indeed $L_j-L_i=c-ez$ and $R_j L_j=0$. For $i\ne j$ the equation at $l=0$ makes $\det(P_0,P_1)=0$. On the diagonal,
+\[
+ k_i(i)=\tfrac12\det(U_{n+1},U_{n+2})
+       =\tfrac12 C_{n+1}(a_i,v_i)=\tfrac12 J(a_i,v_i)\ne0 .
+\]
+The last equality uses $C_n=C_{n-1}=0$. Thus the $k_i$ form a basis, and evaluation identifies the space with all functions on the contacts. In particular the top coordinate of a vector $f$ is $\sum_i 2f(i)/J(a_i,v_i)$.
+
+\newpage
+\head{A.1}{The projected double commutator}
+Let $H,X$ act by multiplication by heat and location, respectively, on the functions just obtained. Put $\ad_A(B)=AB-BA$ and let $\Pi$ retain matrix entries in equal-heat blocks. This is a polynomial in $\ad_H$: interpolate one at zero and zero at every nonzero heat difference.
+
+\lbl{The matrix test} In the monic basis, $M=\Pi\ad_X^2(T)$ satisfies
+\[
+ M_{ji}=2\,{\bf1}_{i\ne j,\ v_i=v_j},\qquad
+ \Tr(M^2)=4\sum_v K_v(K_v-1).                              \tag{A.1}
+\]
+Indeed, for $i\ne j$ with $e=0$, the preceding equations give
+\[
+ P_0=0,\qquad P_1=Q_0/c,\qquad P_2=2(Q_1-P_1)/c .
+\]
+Hence $(Tk_i)(j)=\det(P_1,P_2)=2k_j(j)/c^2$. Dividing by $k_j(j)$ gives the matrix entry of $T$; the double commutator multiplies it by $c^2$. This proves (A.1). Thus $D_n$ is squarefree if and only if $\ad_X^2(T)=[H,Y]$ for some $Y$, since the image of $\ad_H$ consists of the omitted entries. The trace test itself is not asserted modulo arbitrary primes.
+
+\lbl{Computing without locations} Write $s=z+w,d=zw$. Represent $e_{lr}$ by $(z^lw^{r+1}-w^lz^{r+1})/(w-z)$. For a symmetric representative $f$, apply the linear map $z^aw^b\mapsto\det(U_a,U_b)/2$ to $(w-z)f$. Subtract the two slot recurrences for $x$, represented by $uz-z^2-\partial_z$ and $uw-w^2-\partial_w$. This gives $Hf=sf-\partial_d f$, since $(\partial_z-\partial_w)f/(z-w)=-\partial_d f$; compare \src{K}, \S2.1. Applying the first slot rule to $(w-z)f$ then gives $Xf=df-\partial_s f-s\partial_d f$. Compute on representatives, discarding boundary terms with $U_n$.
+
+\lbl{Comparison} Within a common heat block put $Z_{ji}=-2/(a_j-a_i)$ off diagonal and zero elsewhere. Then $[Z,X]=M$. The rank-one form $[X,-Z/2]+I$ on each block is classical \src{E}. The recurrence realizes the count already measured by the outer discriminant in \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/30bb07b7e71f888004a5e471fd118966c6e6dbe1/editions/05-quartic-separation.tex}{paper five}: its order is $\Tr(M^2)/4$.
+
+\newpage
+\head{B}{Sources and verification}
+{\small
+\lbl{Proof inputs} The explicit progression bound is from \src{B}. The sieve calculation is given in full, with \src{F} as background. The heat multiplicity and connected-block arguments are proved here. References \src{K}, \src{S}, \src{J} and \src{Ka} identify overlapping results; they do not attribute the project's derivation to those sources. The \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/30bb07b7e71f888004a5e471fd118966c6e6dbe1/editions/05-quartic-separation.tex}{quartic separation paper} and the earlier notes linked in Section 1 record the project's development.
+
+\lbl{Contributions} Martin Ollett initiated and directed the investigation. OpenAI Codex developed the argument, computations and manuscript with him. AI-assisted checks are not human peer review. The four exact suites test finite identities and examples. Neither the suites nor the earlier Lean proofs certify Theorems A and B.
+
+\medskip
+{\large\bfseries\color{ink}References\par}
+\setlength{\parskip}{5pt}
+\refrow{B}{M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer, \href{https://arxiv.org/pdf/1802.00085\#page=7}{Explicit bounds for primes in arithmetic progressions}, Corollary 1.8.}
+\refrow{E}{P. Etingof, \href{https://arxiv.org/pdf/math/0606233\#page=15}{Lectures on Calogero--Moser systems}, pp.~15--16.}
+\refrow{F}{K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf\#page=43}{Sieve Methods}, \S4.1, Selberg's upper-bound sieve.}
+\refrow{FT}{\href{https://hexagonmath.org/pdf/2611.00996v3\#page=33}{Finite tests for the simplicity of the Riemann zeros, after Suzuki and Montgomery--Taylor}, version 3, (26)--(28), pp.~32--33.}
+\refrow{HA}{G. Hern\'andez-del-Valle, \href{https://arxiv.org/pdf/2608.19434\#page=9}{Heat--Airy Transport of Differential Operators and Moving Boundaries}, Theorem 3.3, with \textit{t} = \textit{u} and \textit{s} equal to minus one.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1\#page=37}{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}, Appendix A, (69).}
+\refrow{K}{A. Koide, \href{https://doi.org/10.6084/m9.figshare.35231329.v1}{Discriminants, Fisher Information, and Edge Collapse in Polynomial Heat Flow}, version 1, \S\S2.1--2.2; see also the Airy rows in (6.7).}
+\refrow{Ka}{A. Kallat, \href{https://arxiv.org/pdf/2610.15849\#page=15}{Universal Shift Congruences for Weighted Permutation Sequences}, Theorem 1 and Lemmas 41--42.}
+\refrow{LV}{A. F. Loureiro and W. Van Assche, \href{https://arxiv.org/pdf/1901.01121v2\#page=9}{Threefold symmetric Hahn-classical multiple orthogonal polynomials}, Proposition 2.2 and (3.45).}
+\refrow{R}{N. Raza, U. Zainab, S. Araci and A. Esi, \href{https://doi.org/10.1186/s13662-020-03102-0}{Identities involving 3-variable Hermite polynomials arising from umbral method}, equation (12).}
+\refrow{S}{S. Schubr, \href{https://doi.org/10.5281/zenodo.25323219}{Collinear collision times characterize Hermite polynomials}, second edition, Lemma 3.1, (3.1).}
+}
+\label{end}
+\end{document}

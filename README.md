@@ -2,26 +2,35 @@
 
 **Martin Ollett**
 
-Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution and related results for all six papers](ATTRIBUTION.md)
+Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · [Research history and attribution for paper 7](eventual-squarefreeness/PROVENANCE.md)
 
-Six research drafts for independent review, organised into two series:
+Seven research drafts for independent review, organised into two series:
 
-- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5). Which roots collide, in what order, and how do perturbations separate their collision times?
+- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5 and 7). Which roots collide, and can two different pairs collide at the same complex heat? [Read paper 7](eventual-squarefreeness/paper-seven.pdf).
 - [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](editions/06-cubic-traces.pdf).
 
 ## Part I: Polynomial Collisions and Heat Flow
 
 Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in 2025. His heat-flow project recorded [local Hermite splitting in July 2026](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3) and [the cubic model and $D^{-4/3}$ correction in August](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/7). The December papers develop that calculation into a uniform finite-degree result and study collisions of the model itself.
 
-**[Attribution edition 1](editions/)** incorporates the source clarifications into all six papers. Each edition separates the project's derivations, the results it uses and the comparisons made later. The reviewed versions, page numbers and verification packages remain available below.
+**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Paper 7 includes these distinctions in RC1. The reviewed versions, page numbers and verification packages remain available below.
 
-| Paper | Attribution edition 1 | Reviewed version | Check |
+| Paper | Reading version | Reviewed version | Check |
 | --- | --- | --- | --- |
 | **1. Cubic Jensen limits and the order of real collisions** · Revision 3 | [PDF, 10 pages](editions/01-jensen.pdf) · [TeX](editions/01-jensen.tex) · [Attribution](ATTRIBUTION.md#1-finite-jensen-limits) | [PDF](paper/Cubic-Jensen-collisions-v3.pdf) · [TeX](paper/Cubic-Jensen-collisions-v3.tex) | [Referee brief](paper/JENSEN_REFEREE_v3.md) · [Verification](#reproduce-the-revision-3-checks) |
 | **2. Sharp curvature bounds for first collisions in a cubic Appell family** · Companion 1.1 | [PDF, 15 pages](editions/02-curvature.pdf) · [TeX](editions/02-curvature.tex) · [Attribution](ATTRIBUTION.md#2-sharp-curvature) | [PDF](companion/convexity.pdf) · [TeX](companion/convexity.tex) | [Referee brief](companion/REFEREE.md) · [Verification](companion/README.md#reproduce-the-proof-checks) |
 | **3. No nonreal collisions at real times for cubic Appell powers** · RC2 | [PDF, 8 pages](editions/03-appell-powers.pdf) · [TeX](editions/03-appell-powers.tex) · [Attribution](ATTRIBUTION.md#3-real-time-collisions) | [PDF](appell-powers/Cubic-Appell-Powers.pdf) · [TeX](appell-powers/manuscript.tex) · [Supplement](appell-powers/proof-supplement.tex) | [Lean statements](appell-powers/FORMAL-SCOPE.md) · [Verification](appell-powers/README.md#replay-the-formal-statements) |
 | **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](editions/04-packing.pdf) · [TeX](editions/04-packing.tex) · [Attribution](ATTRIBUTION.md#4-contact-packing) | [PDF](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
 | **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](editions/05-quartic-separation.pdf) · [TeX](editions/05-quartic-separation.tex) · [Attribution](ATTRIBUTION.md#5-quartic-separation) | [PDF](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
+| **7. Eventual squarefreeness of the cubic heat discriminant** · RC1 | [PDF, 18 pages](eventual-squarefreeness/paper-seven.pdf) · [TeX](eventual-squarefreeness/paper-seven.tex) · [Provenance](eventual-squarefreeness/PROVENANCE.md) | [Original RC1 ZIP](archives/eventual-squarefreeness-RC1.zip) | [Referee guide](eventual-squarefreeness/README.md#guide-for-the-referee) · [Verification](eventual-squarefreeness/README.md#reproduce-the-checks) |
+
+### Eventual squarefreeness RC1: the unperturbed family
+
+Paper 5 separates collisions by varying the quartic coefficient. [Paper 7](eventual-squarefreeness/paper-seven.pdf) fixes that coefficient at zero. For every sufficiently large degree, at **every complex heat**, the cubic Appell polynomial has at most one multiple root. Equivalently, its heat discriminant has exactly $n(n-1)/2$ distinct complex zeros.
+
+If any degree is exceptional, the **least** such degree satisfies $\log n < 8000$. This is not a bound on the last exception or a claim that exceptions exist.
+
+With Python 3.13 and python-flint 0.9.0, run `python -B eventual-squarefreeness/verify.py` from the repository root. The [four arithmetic checks](eventual-squarefreeness/README.md#reproduce-the-checks) test finite cases of the written argument. The theorems are not Lean-certified.
 
 ### Quartic separation RC4: complex collision times
 
@@ -140,7 +149,7 @@ The [Lean replay](wild-cubic-traces/README.md#replay-the-formal-proof) is separa
 
 ## History and citation
 
-For the corrected texts, cite Martin Ollett, the paper title, the base version listed below, and **Attribution edition 1, 21 December 2026**. The [edition index](editions/) links the self-contained sources to their reviewed counterparts. The original citations and the verification records refer to the base versions.
+For the corrected texts of papers 1–6, cite Martin Ollett, the paper title, the base version listed below, and **Attribution edition 1, 21 December 2026**. The [edition index](editions/) links the self-contained sources to their reviewed counterparts. The original citations and the verification records refer to the base versions.
 
 The [August cubic-layer note](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md) stays in the original repository. Use [CITATION.cff](CITATION.cff) for Revision 3. Cite the other papers separately:
 
@@ -153,6 +162,8 @@ Martin Ollett. [Packing double roots of cubic Appell polynomials](contact-packin
 Martin Ollett. [Quartic separation and triple contacts of cubic Appell polynomials](quartic-separation/Quartic-separation.pdf). Research draft RC4, 20 December 2026.
 
 Martin Ollett. [The precision of cubic trace forms in a wild Eisenstein family](wild-cubic-traces/Cubic-trace-precision.pdf). Research draft RC1, 21 December 2026.
+
+Martin Ollett. [Eventual squarefreeness of the cubic heat discriminant](eventual-squarefreeness/paper-seven.pdf). Research draft RC1, 23 December 2026.
 
 ## Licence
 

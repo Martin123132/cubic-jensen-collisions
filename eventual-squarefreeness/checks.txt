@@ -1,0 +1,27 @@
+integer basis columns, n=2..14: 455
+n p u K dim ordered trace 5 53 34 2 10 2 8
+n p u K dim ordered trace 11 31 0 4 55 12 17
+n p u K dim ordered trace 12 113 0 3 66 6 24
+n p u K dim ordered trace 36 43 0 6 630 30 34
+p, rank-3, rank-2 41 41 1681
+p, rank-3, rank-2 43 43 1849
+p, rank-3, rank-2 47 47 2209
+p, rank-3, rank-2 53 53 2809
+p, rank-3, rank-2 59 59 3481
+p, rank-3, rank-2 61 61 3721
+p, rank-3, rank-2 67 67 4489
+p, rank-3, rank-2 71 71 5041
+fractional-scale comparisons, exactly at allowance, W types 01/02/12 540 0 [315, 310, 295]
+p, r, first minimizers 41 2 [0, 1]
+p, r, first minimizers 41 3 [0, 1, 2]
+p, r, first minimizers 43 2 [0, 1]
+p, r, first minimizers 43 3 [0, 1, 2]
+high full-jet rows, exact upper edge 2352 883
+low discriminants: safe reduction, rejected, rational contacts 102 2 129
+ramified triples of tests, raw column comparisons 25 150
+value passes but derivative rejects below precision: 25
+unsafe reduction control: degree 5 heat 34 at 53 has two contacts
+rational constant bounds passed; supplementary weight 866/5 > 172
+cost-envelope checks, equalities (including formal endpoints) 28750 100
+all window classes passed; Selberg supports at 8,32,80: [4, 15, 37]
+nonzero heat discriminant-of-discriminant checks: degrees 2..18

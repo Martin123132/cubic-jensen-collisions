@@ -1,6 +1,6 @@
 # Contributions and responsibility
 
-Martin Ollett is the author of all six papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. [Attribution by result](ATTRIBUTION.md) distinguishes sources used in the proofs from equivalent results identified in review.
+Martin Ollett is the author of all seven papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. The records for [papers 1–6](ATTRIBUTION.md) and [paper 7](eventual-squarefreeness/PROVENANCE.md) distinguish sources used in the proofs from equivalent results identified in review.
 
 ## Cubic Jensen limits, Revision 3
 
@@ -31,3 +31,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## Cubic trace precision, RC1
 
 **Martin Ollett** initiated and directed the research and is the human author responsible for the claims. **OpenAI Codex** contributed mathematical arguments, Lean proofs, computations and writing. Additional AI-assisted checks covered the power construction in Section 1. These checks are not independent human peer review. See [page 7 of the paper](wild-cubic-traces/Cubic-trace-precision.pdf#page=7) and the [formal proof map](wild-cubic-traces/FORMAL-SCOPE.md).
+
+## Eventual squarefreeness, RC1
+
+**Martin Ollett** initiated and directed the investigation and is the human author responsible for the claims. **OpenAI Codex** developed the argument, computations and manuscript with him. AI-assisted review checked the proof, research chronology and arithmetic tests. This is not external human peer review. The [written proofs](eventual-squarefreeness/paper-seven.pdf) and [finite verification suites](eventual-squarefreeness/README.md) are distinct from the Lean proofs for earlier papers.
