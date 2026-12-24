@@ -1,0 +1,8 @@
+degree 3: 4 heat nodes x 7 coefficient nodes; PASS
+degree 4: 7 heat nodes x 9 coefficient nodes; PASS
+degree 5: 11 heat nodes x 11 coefficient nodes; PASS
+degree 6: 16 heat nodes x 13 coefficient nodes; PASS
+degree 7: 22 heat nodes x 15 coefficient nodes; PASS
+degree 8: 29 heat nodes x 17 coefficient nodes; PASS
+Exact prefix ranks including length zero: 178 PASS
+108 exact columns; (9): 476 entries; (11): 498 entries, 60 nonzero pivots; 24 leading constants; PASS

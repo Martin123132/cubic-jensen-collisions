@@ -1,0 +1,5 @@
+126 supports, 18 sparse, 108 sign switches, 126 shorter controls PASS
+642 exact quadratic comparisons with free tails PASS
+quintic integer repair: c5 72 -> 312 ; split at c6: -1045 1515 PASS
+quintic complex repair: required square -9; rows 1-5 agree and row 6 is nonreal PASS
+sextic two successive repairs and odd sign switch with earlier odd slot fixed PASS

@@ -1,0 +1,32 @@
+Exact multivariate discriminants: python-flint 0.9.0
+a=1, shift=0, n=2..12: 66 first pivots; 45 mixed pivots PASS
+a=-2, shift=1, n=2..10: 45 first pivots; 28 mixed pivots PASS
+a=3, shift=-3, n=2..9: 36 first pivots; 21 mixed pivots PASS
+General signed log diagonals and triangular quadratics: 108 PASS
+n=8 corrected prefix through 12: first difference order 5; at 13: order 1 PASS
+Controls: scale, sign, reflection, last coefficient and paired inputs PASS
+n=8 naive opposite shifts: [z^3] difference at c_12 = 1/6350400
+PASS
+p=998244353, n=4, a=1, shift=0: 8 nodes, 4 pivots, 13 preceding zeros PASS
+p=998244353, n=8, a=1, shift=0: 32 nodes, 12 pivots, 99 preceding zeros PASS
+p=998244353, n=13, a=1, shift=0: 128 nodes, 22 pivots, 319 preceding zeros PASS
+p=998244353, n=17, a=1, shift=0: 256 nodes, 30 pivots, 585 preceding zeros PASS
+p=998244353, n=24, a=1, shift=0: 512 nodes, 44 pivots, 1243 preceding zeros PASS
+p=998244353, n=32, a=1, shift=0: 512 nodes, 60 pivots, 2295 preceding zeros PASS
+p=998244353, n=47, a=1, shift=0: 2048 nodes, 90 pivots, 5130 preceding zeros PASS
+p=998244353, n=64, a=1, shift=0: 2048 nodes, 124 pivots, 9703 preceding zeros PASS
+p=1004535809, n=11, a=-3, shift=7: 64 nodes, 18 pivots, 216 preceding zeros PASS
+p=1004535809, n=18, a=-3, shift=7: 256 nodes, 32 pivots, 664 preceding zeros PASS
+p=1004535809, n=29, a=-3, shift=7: 512 nodes, 54 pivots, 1863 preceding zeros PASS
+p=1004535809, n=43, a=-3, shift=7: 1024 nodes, 82 pivots, 4264 preceding zeros PASS
+Totals (nodes, pivots, zeros): 7400 572 26394
+Small-characteristic control: Cat_9 = 4862 vanishes modulo 17; n=11.
+PASS
+Exact recoveries from sparse moments or coefficients: 100 PASS
+Last-coordinate corruptions rejected at the correct index: 90 PASS
+Includes zero, negative, nonsquare and fractional parameters; n=3..12.
+PASS
+tau = 0, a^2 = 1. Choose the same a throughout.
+x^6: 1
+x^3: (40)*a
+x^0: 40

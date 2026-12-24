@@ -1,0 +1,543 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{7,79,73}
+\definecolor{grey}{RGB}{61,77,87}
+\definecolor{light}{RGB}{123,170,156}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={Two recovery thresholds for cubic Appell polynomials},
+ pdfsubject={Paper nine. Research draft RC2. Mathematical and computational contributions by OpenAI Codex.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\small\color{grey}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}Two recovery thresholds}
+\fancyfoot[L]{\small\color{grey}Research draft\quad / \quad RC2\quad / \quad 24 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.5pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}\raggedbottom\linespread{1.20}
+\newcommand{\hd}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\barline}{\par\noindent{\color{light}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\dd}{\partial}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par{\raggedright\noindent\hangindent=26pt\hypertarget{bib#1}{\makebox[26pt][l]{\color{ink}\textbf{[#1]}}}#2\par}}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Two recovery thresholds for cubic Appell polynomials}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS\quad / \quad PAPER NINE\quad / \quad RC2}\par
+{\LARGE\bfseries\raggedright Two recovery thresholds for\\cubic Appell polynomials\par}
+{\large Martin Ollett}\par
+{\color{ink}Mathematical and computational contributions by OpenAI Codex \src{AI}\par}
+\barline
+How much of the collision record identifies a polynomial? There are two
+answers, depending on whether we need to recognise one specified source
+or distinguish \emph{every} pair in a neighbourhood of it.
+
+Fix $n\ge3$, $M=\binom n2$ and $D=\partial_x$. For every centred monic
+$P=x^n+\sum_{j=2}^n b_jx^{n-j}$ over $\C$, define the monic record
+\[
+ R_P(u)=\frac{\disc_x(e^{uD^2/2}P)}{(-1)^M\prod_{k=1}^n k^k}
+       = u^M+\sum_{r=1}^M c_r(P)u^{M-r}.
+\]
+A prefix of length $L$ consists of $c_1,\ldots,c_L$. Consider the source
+\[
+ P_{\tau,a}(x)=n![z^n]\exp(xz+\tau z^2/2+a z^3/3),\quad \tau,a\in\C.
+\]
+\lab{Theorem A. Fixed source} The shortest prefix identifying $P_{\tau,a}$
+among \emph{all} such $P$ up to reflection $\iota P(x)=(-1)^nP(-x)$ has length $n$.
+The fibre consists exactly of $P_{\tau,a}$ and $P_{\tau,-a}$, which coincide if $a=0$.
+
+\lab{Theorem B. Neighbourhood} If $a\ne0$, the shortest prefix injective
+on some neighbourhood of $P_{\tau,a}$ has length $2n-3$. Every neighbourhood
+contains a distinct, non-reflected pair agreeing through $2n-4$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Task & Shortest prefix & Sufficient list ($n-1$ entries)\\\midrule
+Identify the fixed source & $n$ & $c_1,\; (c_j)_{3\le j\le n}$\\
+Separate nearby sources & $2n-3$ & $c_1,c_3,c_5,\ldots,c_{2n-3}$\\\bottomrule
+\end{tabular}
+\end{center}
+\lab{Theorem C. Classification} The length-$n$ prefix identifies a source
+up to reflection exactly when its log coordinates of indices $3,\ldots,n$
+are all zero or have a single nonzero entry at an odd index.
+
+The three coefficient statements are verified in Lean. Section 10 specifies
+the scope of the verification.
+
+\newpage
+\hd{2}{The record and its coordinates}
+\lab{Time data} List the complex roots of $R_P$ with multiplicity as $u_1,\ldots,u_M$. Put $s_r=\sum_i u_i^r$,
+with no complex conjugation. Newton's identities give
+$r c_r=-\sum_{i=1}^r c_{r-i}s_i$, $c_0=1$. Thus prefixes of the $s_i$ and
+$c_i$ determine each other by polynomial maps. Claims about a sparse list
+of coefficients do not by this fact alone transfer to the same sparse moments.
+
+Paper eight \src{O} gives $M$ distinct times for the source $(0,1)$.
+For $a\ne0$, choosing $\lambda^3=a$ rescales its times by $\lambda^2$, and the initial
+heat translates them by $-\tau$. Thus for $a\ne0$ even the \emph{set} suffices for identification up to reflection: a competing degree-$M$ record with that set has no multiplicity
+to spare. The moment arguments below count multiplicity and do not require
+squarefreeness. Reflection preserves the record since it commutes with heat
+and negates all spatial roots.
+
+\lab{Source coordinates} Write $(n)_i=n!/(n-i)!$ and, modulo $z^{n+1}$, set
+\[
+ B(z)=1+\sum_{i=2}^n \frac{b_i}{(n)_i} z^i,\qquad
+ \log B(z)=\sum_{i=2}^n \kappa_i z^i/i.                         \tag{1}
+\]
+Then $P=B(D)x^n$. This is a triangular change of variables with
+$\partial_{b_i}\kappa_i=i/(n)_i$. Write $P_*=P_{\tau,a}$. It has
+$\kappa_2=\tau,\ \kappa_3=a$ and no higher log coefficients.
+Reflection sends $\kappa_i$ to $(-1)^i\kappa_i$.
+
+\lab{At large heat} Put $H_m=e^{D^2/2}x^m$ and
+\[
+ F(x,h)=h^n(e^{h^{-2}D^2/2}P)(x/h)
+       =e^{D^2/2}B(hD)x^n=H_n+\sum_{j=2}^n b_j h^j H_{n-j}.
+\]
+The identities $H_m'=mH_{m-1}$ and $H_{m+1}=xH_m+mH_{m-1}$ exclude
+multiple roots. Taking products over the roots of $H_{m-1}$ gives
+$\operatorname{Res}(H_m,H_{m-1})=(m-1)^{m-1}\operatorname{Res}(H_{m-1},H_{m-2})$
+for $m\ge2$. This gives the stated normalizing constant. Scaling gaps gives
+\[
+ G(h)=\frac{\disc F}{\disc H_n}=h^{2M}R_P(h^{-2})
+     =1+\sum_{r=1}^M c_r h^{2r}.                              \tag{2}
+\]
+Indeed the scaled discriminant is polynomial at zero with value one
+after normalization, proving the degree assertion as well.
+
+\lab{Prior input} We use Jin's \src{J} triangular quadratic reconstruction framework (Theorems 3.1 and 3.3).
+We give a
+root-based derivation to locate the quadratic centres and compute
+the higher response terms. Theorem 4.2 there gives full local rank
+for squarefree complete records. Schubr \src{S} also treats the first two moments; we identified this overlap in review.
+
+\newpage
+\hd{3}{A degree bound at the moving roots}
+Let $x_\nu(h)$ be the $n$ analytic roots of $F$ near $h=0$. They exist
+because $H_n$ has simple roots. For a monic variation $F+\epsilon T$ of
+fixed degree, differentiating the squared gaps gives
+\[
+ \delta\log\disc F=-\sum_\nu \frac{F''(x_\nu)}{F'(x_\nu)}
+                                   \frac{T(x_\nu)}{F'(x_\nu)} . \tag{3}
+\]
+Indeed $\delta x_\nu=-T(x_\nu)/F'(x_\nu)$ and
+$2\sum_{\mu\ne\nu}(x_\nu-x_\mu)^{-1}=F''(x_\nu)/F'(x_\nu)$.
+For $\partial_{b_j}$ use $T=h^j H_{n-j}$. Lagrange interpolation gives
+\[
+ \mathcal L_F(A):=\sum_\nu A(x_\nu)/F'(x_\nu)=[x^{n-1}]A
+                         \qquad(\deg_x A\le n-1).              \tag{4}
+\]
+Crucially, below degree $n-1$ the sum vanishes for the \emph{moving}
+roots, not only for their values at zero.
+
+\lab{Formal representatives} Replace $\kappa_i h^i$ temporarily by
+independent $v_i$: take $F=\exp(D^2/2+\sum_{i=2}^n v_iD^i/i)x^n$.
+Conjugating $xD$ by the exponential defining $F$ gives
+$nF=xF'+F''+\sum_{i=2}^n v_i F^{(i)}$. Define polynomials coefficientwise
+in $\C[x][[v_2,\ldots,v_n]]$ by
+\[
+ R_0=0,\quad R_1=1,\qquad
+ R_{l+2}=(n-l)R_l-xR_{l+1}-\sum_{i=2}^n v_i R_{l+i}
+                       \quad(l\ge0).                         \tag{5}
+\]
+For each total $v$-degree, proceed by increasing derivative index;
+the sum uses strictly smaller total degree. The simple roots also lift
+in these variables by the implicit function theorem. Differentiating the ODE $l$
+times shows by this same induction that $R_m(x_\nu)=F^{(m)}(x_\nu)/F'(x_\nu)$.
+This argument also works for $m>n$: the representative need not be zero
+as a polynomial, only after evaluation. No reduction in $x$ is imposed.
+
+\lab{Degree and top coefficients} For a multi-index $\beta$ put
+$w=\sum i\beta_i$, $q=\sum\beta_i$ and $d=w-2q$. Induction in (5) gives
+\[
+ \deg_x[v^\beta]R_m\le m-1+d\qquad(m\ge1).                    \tag{6}
+\]
+The $R_l$ term loses two degrees, the other terms preserve the bound.
+For the coefficients at this bound, write $Y$ for the unique formal solution
+\[
+ Y=-x-\sum_{i=2}^n v_i Y^{i-1},\qquad Y|_{v=0}=-x.           \tag{7}
+\]
+The top parts for $R_m$, $m\ge1$, are exactly $Y^{m-1}$: they start at
+$1$ and satisfy (5) without its lower-degree term, by multiplying (7)
+by $Y^l$. Uniqueness is coefficientwise as above.
+
+\newpage
+
+\hd{4}{Which sources does the short record identify?}
+Return to $v_i=\kappa_i h^i$. By (3)--(6), the term indexed by $\beta$
+in $-h^j\mathcal L_F(R_2 H_{n-j})$ cannot contribute unless
+\[
+                  w-2q\ge j-2.                               \tag{8}
+\]
+At equality, (4) reads the leading coefficient with a minus sign.
+The explicit factor $h^{j+w}$ gives the earliest possible order;
+the interpolation functional has no negative powers.
+
+For $j\ge3$ the term $q=0$ is killed. Through order $2j$ we need
+$w\le j$, so (8) permits only $q=1,w=j$. By (7) the corresponding
+coefficient in $R_2$ starts with $-(-x)^{j-1}v_j$. Multiplying the log
+derivative by $G(0)=1$ at its first possible order therefore gives
+\[
+ \partial_{b_j}c_r=0\ (r<j),\qquad
+ \boxed{\ \partial_{b_j}c_j=(-1)^{j-1}\kappa_j\ }\quad(j\ge3). \tag{9}
+\]
+For $j=2$ the constant $R_2|_{v=0}=-x$ gives $\partial_{b_2}c_1=1$.
+Thus $c_1=b_2$: all later derivatives vanish, and the monomial has record $u^M$. Likewise $c_2$ depends only on $b_2$, so it may be omitted. Since $\dd_{b_j}\kappa_j=j/(n)_j$, integrating (9) at fixed lower slots gives
+\[
+ c_j=A_j(\kappa_2,\ldots,\kappa_{j-1})
+      +\frac{(-1)^{j-1}(n)_j}{2j}\kappa_j^2.                 \tag{10}
+\]
+The constant $A_j$ is obtained by setting $\kappa_j$ and all later
+coordinates to zero. In \src{J}, \href{https://hexagonmath.org/pdf/2612.05909v1\#page=14}{\mbox{Remark~3.4}}, Jin completes the squares in
+triangular coordinates. Equation (10) locates each centre explicitly:
+with the lower coordinates fixed, it is $\kappa_j=0$.
+
+\lab{Proof of Theorem C} Call $j\in\{3,\ldots,n\}$ active if $\kappa_j\ne0$.
+When lower slots agree, equality at row $j$ is equivalent by (10) to
+equality of the squares at slot $j$. With no active slot, every square
+is forced to vanish in turn. With a single odd active slot, align its sign
+by reflecting the whole competitor if necessary. Earlier slots are unchanged,
+and all later slots are now forced to zero.
+
+Conversely, if an even slot is active, reverse its sign. If all active
+slots are odd and there are at least two, keep the first fixed and reverse
+the second. In either case fix the preceding slots. This matches the
+record through the switched row, yet excludes both the original input
+and its reflection. For each remaining $j$ in order, evaluate $A_j$ on the
+\emph{new} lower slots and solve (10) over $\C$ for the original $c_j$.
+A zero right-hand side for the square causes no difficulty. Later choices
+cannot change the prefix already fixed, including the witness against
+reflection. Invert (1) to obtain the competing polynomial.\done
+
+\newpage
+\hd{5}{Reconstruction and the sharp fixed-source bound}
+\lab{Proof of Theorem A} The cubic source satisfies Theorem C, including
+at $a=0$. Reflection negates $a$ and preserves $\tau$. Its two signs give
+different polynomials for $a\ne0$, since $b_3=(n)_3 a/3$.
+
+For \emph{any} centred source, change only the constant $b_n$, taking the
+new value to be $1$ if $b_n=0$ and $0$ otherwise. This is neither equality
+nor reflection, but (9) shows that every row before $n$ is unchanged
+along the entire line. A single such competitor defeats all shorter prefixes simultaneously.\done
+
+\lab{Explicit inverse} For $a=0$ the heat operators compose, so
+$R_{P_{\tau,0}}(u)=(u+\tau)^M$. Since $b_2=M\tau$, row 2 for any input
+is $\binom M2(c_1/M)^2$. For the cubic model, (10) at $j=3$ now gives
+\[
+ \boxed{\quad \tau=\frac{c_1}{M},\qquad
+       a^2=\frac{c_3-\binom M3\tau^3}{\binom n3}.\quad}
+\]
+Under the model promise these two readings recover the source up to
+reflection. Without that promise they give only a candidate. Form the
+candidate with either square root and compare $c_1$ and all rows from
+3 through $n$. Agreement is necessary and sufficient for membership,
+by Theorem A. A failed test excludes this model, not polynomial sources
+in general.
+
+\lab{Checking the candidate} Write $d_k=c_{3k}(P_{0,1})$, $d_0=1$.
+Cube-root rotations preserve the canonical source up to monic rescaling,
+so only indices divisible by three occur in its record. Spatial dilation
+and time translation as in Section 2 give
+\[
+ c_j(P_{\tau,a})=\sum_{3k\le j}
+       d_k\binom{M-3k}{j-3k}\tau^{j-3k}(a^2)^k .
+\]
+Indeed, for $\lambda^3=a\ne0$ the record equals
+$\lambda^{2M}R_{P_{0,1}}((u+\tau)/\lambda^2)$. Expanding in powers of
+$u$ gives the formula, which extends to $a=0$ by polynomiality.
+
+\lab{Example} For $n=6$ the list $(c_1,c_3,c_4,c_5,c_6)=(0,20,0,0,40)$
+gives $\tau=0$, $a^2=1$. Direct substitution recovers the given rows for
+$x^6\pm40x^3+40$. No other centred monic sextic has this list.
+
+\newpage
+\hd{6}{Catalan response and the stable inverse}
+Assume $a\ne0$. For $P_*$ set $v_2=\tau h^2$, $v_3=a h^3$ and all higher $v_i$ to zero.
+In (8) the left side is now just the exponent of $v_3$. Thus the
+earliest possible term in $\partial_{b_j}\log G$ has order
+$j+3(j-2)=4j-6$. At that order there is no $v_2$ and there are exactly
+$j-2$ cubic factors. The degree bound is attained, so only (7) matters.
+At $v_2=0$ it reads $Y=-x-v_3Y^2$, whence
+\[
+ Y=-x C(v_3 x),\qquad C(z)=1+zC(z)^2
+       =\sum_{q\ge0}\Cat_q z^q .
+\]
+This last identity is the binomial expansion of
+$(1-\sqrt{1-4z})/(2z)$. The coefficient of $x^{j-1}v_3^{j-2}$
+is $-\Cat_{j-2}$, while $H_{n-j}$ is monic. Equations (3)--(4)
+supply the second minus sign. Since $G(0)=1$, (2) gives
+\[
+ \boxed{\ (\partial_{b_j}c_r)_*=0\ (r<2j-3),\qquad
+ (\partial_{b_j}c_{2j-3})_*=\Cat_{j-2}a^{j-2}.\ }             \tag{11}
+\]
+This holds also for $j=2$. The coefficient uses a unit variation in
+$b_j$, not in $\kappa_j$; the heat operator is $e^{uD^2/2}$.
+
+\lab{Rank at every prefix} Put $T_R=(c_1,\ldots,c_R)$, $0\le R\le M$.
+The odd rows through $R$ give a lower triangular minor, and every
+column whose pivot lies beyond $R$ is zero. Thus
+\[
+ \operatorname{rank}(dT_R)_*
+    =\min\{n-1,\lfloor(R+1)/2\rfloor\}.
+\]
+For $n\ge3$ we have $2n-3\le M$. The odd rows through $2n-3$ give
+\[
+ \det\frac{\partial(c_1,c_3,\ldots,c_{2n-3})}
+            {\partial(b_2,b_3,\ldots,b_n)}\bigg|_*
+   =a^{(n-1)(n-2)/2}\prod_{j=2}^n\Cat_{j-2}\ne0 .
+\]
+The complex inverse function theorem gives an analytic inverse and,
+after shrinking the neighbourhood, two-sided Lipschitz bounds in
+ordinary coefficient norms. No uniform conditioning in $n$ is asserted.
+
+For sparse power sums, $\partial_{b_j}s_{2j-3}$ is $-(2j-3)$ times
+the pivot in (11), because all earlier responses in that column
+vanish. The same odd indices therefore also work for the $s_r$.
+The next two sections prove the stronger obstruction below this
+threshold: failure of injectivity, even without asking for stability.
+
+\lab{Reading a perturbation} If the first changed source coefficient
+in a tangent vector is $b_j$, the first changed record coefficient
+is exactly $c_{2j-3}$. For instance, at $n=8$ the prefix through
+index 8 identifies the fixed source, but its derivative has rank
+only four out of seven. Indices 9, 11 and 13 supply the three missing
+directions. The derivative describes infinitesimal changes only.
+
+\newpage
+\hd{7}{The mixed derivative for opposite shifts}
+Let $P(\kappa)$ denote (1) inverted by exponentiation. For $4\le i\le n$
+we differentiate $\partial_{b_n}c_r$ \emph{as a function of} $\kappa$.
+This is the derivative for varying the centre of two opposite constant
+shifts, not for varying just $b_i$. The identity needed is
+\[
+\begin{split}
+ (\partial_{\kappa_i}\partial_{b_n}c_r)_*&=0\qquad (r<2n-i),\\
+ (\partial_{\kappa_i}\partial_{b_n}c_{2n-i})_*
+   &=(-1)^{i-1}\binom{2n-i-1}{n-i}a^{n-i}.
+ \end{split}\tag{12}
+\]
+
+\lab{Which terms survive} The constant perturbation gives
+$\partial_{b_n}\log G=-h^n\mathcal L_F(R_2)$. First differentiate
+the representative $R_2$ with respect to $\kappa_i$. After specialization,
+only monomials with one $v_i$, say $q$ factors $v_3$ and $l$ factors $v_2$
+can contribute. Their polynomials have degree at most $1+(i-2)+q$ by (6).
+To reach $n-1$ requires $q\ge n-i$. At the first possible order
+\[
+               n+i+3(n-i)=4n-2i
+\]
+one must have $q=n-i$ and $l=0$. Differentiating the functional
+$\mathcal L_F$ instead cannot supply a missing term: (4) is constant
+on every fixed polynomial of degree at most $n-1$. Every surviving
+unmarked term would require at least $n-2$ cubic factors even to reach
+degree $n-1$, and so costs at least $4n-6>4n-2i$. The same strict
+inequality discards $(\partial_{\kappa_i}G)\partial_{b_n}\log G$
+when returning to $G$. These arguments include $i=n$.
+
+\lab{The signed coefficient} At equality in (6) differentiate (7) with
+respect to $v_i$ and then retain only $v_3$. With $z=v_3x$ this gives
+\[
+ -\partial_{v_i}Y=\frac{Y^{i-1}}{1+2v_3Y}
+        =(-x)^{i-1}\frac{C(z)^{i-1}}{\sqrt{1-4z}} .
+\]
+The minus sign is the one in (3). For $b\ge0$,
+$[z^q]C(z)^b/\sqrt{1-4z}=\binom{2q+b}{q}$.
+Indeed in the coefficient residue set $z=t/(1+t)^2$; then
+$C=1+t$, $\sqrt{1-4z}=(1-t)/(1+t)$ and the residue becomes
+$[t^q](1+t)^{2q+b}$. Taking $b=i-1,\ q=n-i$ and restoring
+$a^{n-i}$ proves (12).\done
+
+\lab{Index check} At $n=8$, $a=1$, the columns $i=8,7,6,5,4$
+first appear in rows $8,9,10,11,12$, with entries
+$-1,8,-36,120,-330$. In particular the $i=8$ column is a second
+derivative in the constant direction with one coordinate rescaled.
+Dropping that rescaling would give an incorrect determinant.
+
+\newpage
+\hd{8}{Sharpness by two genuinely different inputs}
+For $n\ge4$ keep $\kappa_2=\tau,\ \kappa_3=a$ and let
+$y=(\kappa_4,\ldots,\kappa_n)$ vary. Form $P_\pm=P(y)\pm\delta$,
+where $\delta$ changes just the ordinary constant coefficient.
+For $n\le r\le2n-4$ define the polynomial
+\[
+ E_r(y,\delta)=\frac{c_r(P_+)-c_r(P_-)}{2\delta},\qquad
+ E_r(y,0)=(\partial_{b_n}c_r)(P(y)).
+\]
+The quotient is even in $\delta$ and is formed before specializing.
+By (11), $E(0,0)=0$. Its Jacobian in $y$, with columns ordered
+$n,n-1,\ldots,4$ and rows increasing from $n$ to $2n-4$, is
+lower triangular with the $n-3$ nonzero entries (12) on the diagonal.
+
+The implicit function theorem now gives an even analytic $y(\delta)$
+near zero, $y(0)=0$, solving \emph{all} these equations exactly.
+Earlier rows are blind to $b_n$ by (9). Hence the two sources agree
+through $2n-4$ for every sufficiently small nonzero $\delta$. They
+differ by $2\delta$, and cannot be reflections since their common
+$\kappa_3=a$ is nonzero. At the next row their difference is
+\[
+ c_{2n-3}(P_+)-c_{2n-3}(P_-)
+ = 2\delta\,\Cat_{n-2}a^{n-2}+O(\delta^3).
+\]
+For $n=3$ use $P_*\pm\delta$ directly. The first two rows agree,
+and the third differs by $2a\delta$ by (10). Reflection would force the
+midpoint constant $2a$ to vanish. For real
+$\tau,a$ the construction is real on real $\delta$ by uniqueness.
+This proves the sharp neighbourhood threshold in Theorem B.\done
+
+\lab{Why not just change the constant?} Take $n=8,\ \tau=0,\ a=1$.
+For $y=0$ direct integer discriminants give
+\[
+ [\delta^3]\big(c_{12}(P_*+\delta)-c_{12}(P_*-\delta)\big)
+       =1/(6\,350\,400) .
+\]
+The term is absent
+from earlier rows by weight: three constants already have weight $24$.
+In row 12 the last pivot (12) is $-330$, giving
+$\kappa_4(\delta)=\delta^2/(4\,191\,264\,000)+O(\delta^4)$, with the
+other moving coordinates $O(\delta^4)$. The checker substitutes this
+correction and finds first difference order five in the prefix, but order
+one at row 13. This finite example tests the construction; existence
+to all orders comes from the invertible Jacobian.
+
+\lab{What the pair establishes} Neither member has to be the specified
+source. For $n>3$ one can identify $P_*$ from its prefix through $n$
+even though \emph{no} neighbourhood of $P_*$ admits injective recovery
+from that same prefix. For $n=3$ the two thresholds agree.
+
+\newpage
+\hd{9}{What the measurements distinguish}
+\lab{A completed sign switch} Consider the two quintics
+\[
+ P=x^5+20x^2+60x+96,\qquad Q=x^5+20x^2-60x+144 .
+\]
+Their log coordinates at indices $3,4,5$ are $(1,2,4)$ and $(1,-2,6)$,
+respectively; both have $\kappa_2=0$. They cannot be reflections:
+reflection negates $\kappa_3$ and fixes $\kappa_4$. On this slice
+direct expansion gives
+\[
+ c_3=10\kappa_3^2,\qquad c_4=-15\kappa_4^2,\qquad
+ c_5=60\kappa_3^2\kappa_4+12\kappa_5^2 .
+\]
+Changing just the fourth sign would give $c_5=72$ instead of $312$.
+The change of the fifth coordinate repairs that row exactly.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Input & $c_1$ & $c_2$ & $c_3$ & $c_4$ & $c_5$ & $c_6$\\\midrule
+$P$ & 0&0&10&$-60$&312&$-1045$\\
+$Q$ & 0&0&10&$-60$&312&1515\\\bottomrule
+\end{tabular}
+\end{center}
+Failure to identify a source at row $n$ need not persist in the full
+record. Nor can completion always be done over $\mathbb R$: replacing
+$(1,-1,1)$ by $(1,1,z)$ at the same degree forces $z^2=-9$.
+
+\lab{Two successive repairs} In degree six keep $\kappa_2=0$ and write
+the remaining slots in order. The switch from $(1,4,4,38)$ to
+$(1,-4,6,46)$ restores row 5 by changing slot 5, then row 6 by changing
+slot 6. In contrast, switching $(1,1,1,1)$ to $(1,1,-1,5)$ leaves
+the earlier odd slot fixed. The included determinant tests check both.
+
+\lab{Index versus number} Both lists on page 1 have $n-1$ complex
+entries. Fewer polynomial scalar observations cannot isolate a point
+even up to finite ambiguity. By the height theorem \src{K}, a fibre cut
+out by $s<n-1$ equations in $\C^{n-1}$ has a component through the
+point of dimension at least $n-1-s>0$. This lower bound concerns
+polynomial measurements, not arbitrary encodings.
+
+\lab{Power sums} Newton's identities transfer both prefix results.
+For the fixed-source list, $s_1$ fixes $s_2$ by the formula for $c_2$.
+For the odd list, use the derivative argument of Section 6 instead.
+For example, the five moments $(s_1,s_3,s_4,s_5,s_6)=(0,-60,0,0,960)$
+give the sextic data in Section 5. These are sums over the entire multiset
+of times, not five selected collision events.
+
+\newpage
+\hd{10}{Formal statements and verification}
+The Lean development uses complex vectors of the ordinary input
+coefficients $b_2,\ldots,b_n$. It applies the finite heat operator, takes
+the polynomial discriminant in the spatial variable, normalizes and
+extracts the indicated rows. The final coefficient theorems require neither simple collision times nor assumed derivative data.
+
+\lab{How to read the formal proof} The analytic moving-root calculation
+in Sections 3--7 has a formal-series counterpart. The roots at $h=0$
+are simple, so they lift by Hensel's lemma. A dual-number variation of
+the discriminant yields (3). Instead of storing the representatives of
+(5), the formal proof evolves their weighted sums over the lifted roots.
+For (12) it differentiates the sums, without assuming that a pointwise
+choice of lifted roots varies differentiably.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Declaration & Statement\\\midrule
+\texttt{InverseI3.equation\_nine} & Ordinary diagonal derivative (9)\\
+\texttt{InverseI3.equation\_eleven} & Catalan response (11)\\
+\texttt{InverseI3.prefix\_rank} & Rank at every prefix\\
+\texttt{InverseI4.equation\_twelve} & Signed mixed derivative (12)\\
+\texttt{InverseI4.nonuniqueness} & Genuine pair; first difference at $2n-3$\\
+\texttt{InverseI4.sharp\_local} & Theorem B, neighbourhood threshold\\
+\texttt{InverseI5.classification} & Theorem C in both directions\\
+\texttt{InverseI5.exact\_fibre} & Theorem A, both signs and no others\\
+\texttt{InverseI5.fixed\_threshold} & Optimal length against all inputs\\
+\texttt{InverseI5.model\_test} & Recognition after extracting parameters\\
+\bottomrule\end{tabular}
+\end{center}
+
+\lab{Verification boundary} The packet contains 28 Lean files and 260
+axiom reports. Only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} occur. There are no native decisions. The replay uses
+pinned, prebuilt Mathlib. Paper eight's squarefreeness result is used for
+the distinct-time observation only; its verification is not imported.
+
+The formal conclusions concern the record coefficients. The statements
+about Newton sums, polynomial observation counts, the analytic inverse
+and its conditioning, and the real slice are written arguments. Numerical
+and symbolic controls test conventions; none supplies a Lean premise.
+
+\newpage
+\hd{11}{Research history and contributions}
+\lab{Origin of the question} This paper reverses the direction of our
+earlier work. We started with a polynomial and asked when its roots
+collide. Here we start with coefficients of the collision record and ask
+which source could have produced them.
+
+Ollett's November 2025 and January 2026 records concern moving zeros
+and smoothing. The July calculations treated Hermite clusters and the
+August notes identified the secondary cubic model. These records document
+the development of the question, not proofs of the inverse theorems.
+Paper eight \src{O} treats the canonical source in the normalization used
+here. The accompanying provenance file identifies the dated versions.
+
+\lab{Use of earlier results} Jin \src{J} was consulted during this work.
+We used the triangular quadratic framework; (9)--(10) locate its centres
+in log coordinates. The sign choices give the classification, while
+(11)--(12) distinguish the two notions of recovery. The overlap with
+Schubr \src{S} on the first two moments was found during review. These
+distinctions describe the derivation, not a claim of exclusive priority.
+
+\lab{Contributions} Martin Ollett directed the research programme,
+pursued the inverse problem and set the verification criteria. OpenAI
+Codex \src{AI} contributed mathematical derivations, proof development,
+Lean formalisation, computational tests and drafting. A separate AI-assisted
+review checked the precursor packets. This is not independent human
+peer review. The formal statements and the written arguments can be
+examined separately.
+
+\medskip
+{\large\bfseries\color{ink}References and software\par}
+{\small
+\refrow{O}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/tree/623741d9f5e85d49e35f8c72f2bc2baecc0a195b/all-degree-squarefreeness}{\emph{Squarefreeness of the cubic heat discriminant in all degrees}},
+paper eight, RC2, theorem and \S1.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1\#page=10}{\emph{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}}, v1, Theorems 1.1, 3.1, 3.3 and 4.2; Remark 3.4.}
+\refrow{S}{Schubr, \href{https://research.luminaryoddities.org/LO-2026-0467/v/3/files/heat_flow_collision_angle_hermite_classification_ed3.pdf\#page=5}{\emph{LO-2026-0467}}, edition 3, Proposition 2.2 and Corollary 2.3.}
+\refrow{K}{The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00KD}{\S10.60, Lemma 10.60.12(1)}, generalized principal ideal theorem.}
+\refrow{AI}{OpenAI, \href{https://openai.com/codex/}{\emph{Codex}}. Mathematical and computational collaborator; exact model versions were not recorded consistently.}
+\refrow{L}{\href{https://github.com/leanprover/lean4/commit/6a10ac8c22beadecabdbb0919c2b50214762f91d}{Lean 4.34.0-rc2} and \href{https://github.com/leanprover-community/mathlib4/commit/85e3a25e006c35636f0e53b0e9296caca2685bc0}{Mathlib}, revisions pinned in the verifier.}
+}
+\label{end}
+\end{document}

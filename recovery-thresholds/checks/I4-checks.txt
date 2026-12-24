@@ -1,0 +1,12 @@
+degree 3: fixed-centre +/-1 first difference 3
+degree 4: fixed-centre +/-1 first difference 5
+degree 5: fixed-centre +/-1 first difference 7
+degree 6: fixed-centre +/-1 first difference 9
+degree 7: fixed-centre +/-1 first difference 11
+degree 8: fixed-centre +/-1 first difference 12
+degree 9: fixed-centre +/-1 first difference 15
+signed mixed: 21 pivots, 210 rational entries PASS
+degree 8: centre moved, p=107, 5 mod pivots, 5 lifts; agreement through row 12 mod p^7; row 13 quotient mod p: 102 PASS
+degree 9: centre stationary, p=107, 6 mod pivots, 5 lifts; agreement through row 14 mod p^7; row 15 quotient mod p: 86 PASS
+degree 10: centre moved, p=107, 7 mod pivots, 5 lifts; agreement through row 16 mod p^7; row 17 quotient mod p: 33 PASS
+degree 11: centre moved, p=107, 8 mod pivots, 5 lifts; agreement through row 18 mod p^7; row 19 quotient mod p: 11 PASS
