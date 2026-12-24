@@ -21,4 +21,6 @@ all-degree-squarefreeness/** -text
 all-degree-squarefreeness/*.pdf binary
 recovery-thresholds/** -text
 recovery-thresholds/*.pdf binary
+sextic-recovery/** -text
+sextic-recovery/*.pdf binary
 archives/*.zip binary

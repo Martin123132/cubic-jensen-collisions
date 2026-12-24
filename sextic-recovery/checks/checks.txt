@@ -1,0 +1,6 @@
+Hankel discriminant, weights, reflection, low rows and a=0: PASS
+first identity: 88 terms; every integer coefficient matches
+middle identity: 26 terms; every integer coefficient matches
+Real pair: two polynomial identities and strict endpoint signs PASS
+Last switch: rows 7-12 and the signed difference PASS
+Both full extremal records verified modulo d^2+21

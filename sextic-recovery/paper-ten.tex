@@ -1,0 +1,458 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{7,79,73}
+\definecolor{grey}{RGB}{61,77,87}
+\definecolor{light}{RGB}{123,170,156}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={Sharp global recovery of sextics from heat collisions},
+ pdfsubject={Paper ten, research draft RC1. Mathematical and computational contributions by OpenAI Codex.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\small\color{grey}M. Ollett\quad / \quad Polynomial heat flow}
+\fancyhead[R]{\small\color{ink}Sextic recovery}
+\fancyfoot[L]{\small\color{grey}Research draft\quad / \quad RC1\quad / \quad 24 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.5pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}\raggedbottom\linespread{1.18}
+\newcommand{\hd}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\barline}{\par\noindent{\color{light}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\dd}{\partial}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par{\raggedright\noindent\hangindent=26pt\hypertarget{bib#1}{\makebox[26pt][l]{\color{ink}\textbf{[#1]}}}#2\par}}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Sharp global recovery of sextics from heat collisions}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS\quad / \quad PAPER TEN\quad / \quad RC1}\par
+{\LARGE\bfseries Sharp global recovery of sextics\\[3pt] from heat collisions\par}
+{\large Martin Ollett\par}
+{\small\color{ink}Mathematical and computational contributions by OpenAI Codex \src{AI}\par}
+\barline
+
+Let $P=x^6+b_2x^4+\cdots+b_6$ be monic and centred. With $D=\partial_x$,
+record the times when two spatial roots meet, including multiplicities,
+by the coefficients of the monic polynomial
+\[
+ R_P(u)=\frac{\disc_x(e^{uD^2/2}P)}{-\prod_{j=1}^6 j^j}
+       = u^{15}+\sum_{j=1}^{15} c_j(P)u^{15-j}.
+\]
+A prefix of length $L$ is $(c_1,\ldots,c_L)$. Reflection $P(x)\mapsto P(-x)$
+preserves the whole record.
+
+\lab{Theorem A} The shortest prefix distinguishing \emph{every pair}
+up to reflection has length
+\[
+ \boxed{12\ \text{over }\C,\qquad 10\ \text{over }\mathbb R.}
+\]
+The real threshold remains ten for sextics with six distinct real roots.
+All measurements concern the complex-time record, even for real inputs.
+
+\lab{Theorem B} Two complex sextics agree through row ten if and
+only if they are equivalent under reflection or reduce to the pair
+\[
+            P_\pm=x^6+40x^3+40\pm120i\sqrt{21}.                 \tag{1}
+\]
+The allowed operations are a common heat translation, a common
+nonzero dilation and reflection of either input. The order is immaterial.
+
+The two members of (1) have squarefree records. They agree through
+eleven and first differ at twelve. Thus imposing simple collision times
+does not lower the complex threshold. Given either input, there is at
+most one inequivalent partner through ten, up to reflection.
+
+\lab{Why the field matters} Once the first two sign changes are excluded,
+the only remaining ambiguity requires a coordinate with square $-21$.
+Over the reals the last possible ambiguity therefore disappears at row
+ten. Section 6 exhibits a pair with six simple real roots on each side
+which still agrees through nine.
+
+The coefficient theorems and both sharpness constructions are verified
+in Lean. Section 8 describes the verification.
+
+\newpage
+\hd{2}{Normalisation and the first choice of sign}
+For $H_s=e^{sD^2/2}$ one has $R_{H_sP}(u)=R_P(u+s)$.
+For $T_\lambda P(x)=\lambda^{-6}P(\lambda x)$,
+$R_{T_\lambda P}(u)=\lambda^{-30}R_P(\lambda^2 u)$.
+The second formula follows by scaling all fifteen squared gaps;
+the first uses $H_uH_s=H_{u+s}$. Both operations
+preserve prefix agreement, the first differing index and the reflection
+relation. Indeed a difference whose leading term is $A u^{15-j}$
+retains that term under translation and acquires just the factor
+$\lambda^{-2j}$ under dilation. For real inputs we will use real transformations.
+
+\lab{The heat slice} The $x^4$ coefficient of $H_sP$ is $b_2+15s$.
+At $b_2=0$ there is a unique representation
+\[
+ F_{a,b,c,d}=x^6+40ax^3+90bx^2+144cx+40a^2+120d.             \tag{2}
+\]
+These are the log coordinates of \src{O}: apply
+$\exp(aD^3/3+bD^4/4+cD^5/5+dD^6/6)$ to $x^6$.
+Reflection negates $a,c$; dilation divides the four coordinates by
+$\lambda^3,\lambda^4,\lambda^5,\lambda^6$ respectively. In the original coordinates
+$P=H_tF_{a,b,c,d}$ with $t=b_2/15$. Explicitly,
+\begin{align*}
+ H_tF_{a,b,c,d}={}&x^6+15tx^4+40ax^3+(45t^2+90b)x^2\\
+        &+(120at+144c)x+15t^3+90bt+40a^2+120d .
+\end{align*}
+
+\lab{Coefficient calculation} Write $r_j=c_j(F_{a,b,c,d})$. Direct
+expansion, with an integer check in Section 7, gives the stated leading
+coefficient before normalisation and
+\begin{align*}
+ r_1=r_2&=0,& r_3&=20a^2,& r_4&=-45b^2,\\
+ r_5&=180a^2b+72c^2.&&&
+\end{align*}
+\vspace{-12pt}
+\begin{align}
+ r_6&=40a^4-720abc-90b^3-60d^2,\notag\\
+ r_7&=720a^3c+1440a^2b^2+720acd+360b^2d.                   \tag{3}
+\end{align}
+Consequently $c_1(P)=b_2$ by heat translation. Matching inputs admit
+the \emph{same} translation $s=-b_2/15$ to (2). In particular $c_2$ before
+translation equals $\binom{15}{2}(c_1/15)^2$.
+
+\lab{The case $a=0$} Both cubic parameters vanish. Row five lets us
+align $c$ by reflection. If $b\ne0$, row seven fixes $d$ and row six fixes
+$b^3$, hence $b$ by row four. If $b=0$, row eight is $720c^2d$.
+This fixes $d$ unless $c=0$; then rows six and nine give $-60d^2$
+and $80d^3$, which determine $d$ even at zero. Thus no inequivalent partner remains in this case.
+
+\newpage
+\hd{3}{Excluding the first two switches}
+Now $a\ne0$. Match the two $a$'s by reflection using row three, then
+normalise both to $1$ by choosing $\lambda^3=a$. Denote their remaining
+coordinates by $(b,c,d)$ and $(B,C,D_0)$. Put $\delta_i=r_i-r_i'$,
+taking the first input minus the second, and $I=(6,8,9,10)$.
+
+\lab{First switch: $B=-b\ne b$} Put $S=c+C$, $z=c-C$. Row five gives
+$b=-Sz/5$, so $S,z$ are nonzero. Define $h=(d-D_0)/z$. Row seven gives
+\[
+ V=d+D_0=-2-(S+b^2)h .
+\]
+In these equations $c,C=(S\pm z)/2$ and $d,D_0=(V\pm zh)/2$,
+with the upper signs in the first input. For $i$ in order $I$, set
+\[
+ F_i=\frac{S^{k_i}\delta_i}{2z\,m_i},\quad
+ (k_i)=(1,2,4,3),\quad(m_i)=(120,180,400,720).
+\]
+Put $X=S^3/20,\ Y=Sz^2/25,\ H=Sh/2$. For example
+$F_6=H^2(Y+1)+H+3X(Y+4)$. The first integer certificate of Section 7 gives
+\[
+             \sum_{i\in I} U_i(X,Y,H)F_i = N_1 X,\qquad N_1>0.        \tag{4}
+\]
+Matching through row ten forces $X=0$, impossible. In particular we
+never divide by the coefficient of $z^2$ in the row-six equation.
+
+\lab{Middle switch: $B=b,\ C=-c\ne c$} Row four leaves only $B=b$
+after the first case. Row five now gives $C=\pm c$. On the negative
+branch with $c\ne0$, put $y=(d-D_0)/c$, $Z=c^2$.
+Row seven gives $V=d+D_0=-2-b^2y/2$. Set
+\[
+ M_i=\delta_i/(c\,n_i),\qquad (n_i)=(30,90,5,90).
+\]
+The second certificate gives the contradiction
+\[
+           \sum_{i\in I} W_i(b,y,Z)M_i=N_2,\qquad N_2>0.           \tag{5}
+\]
+There is no division by $y$. This includes the case $d=D_0$.
+Thus $B=b$ and $C=c$ are necessary.
+
+\lab{Why no branch is lost} The two divisions by differences are
+made only after the corresponding sign has genuinely changed. The
+certificates are polynomial identities, so they hold also when
+intermediate coefficients or the discriminants of later quadratics
+vanish. They do not count only generic solutions.
+
+\newpage
+\hd{4}{The last switch and the unique obstruction}
+With $B=b$ and $C=c$, row six gives $D_0=\pm d$. Equality ends the
+proof for this pair. Otherwise $D_0=-d\ne d$. Divide differences
+by $2d$ and write $G_i=\delta_i/(2d)$. Expansion gives
+\begin{align*}
+ G_7 &=360(b^2+2c),\\
+ G_8 &=-360(7b-2c^2),\\
+ G_{10} &=360(13b^2-18bc^2+20c).
+\end{align*}
+The first two equalities $G_7=G_8=0$ give $c=-b^2/2$ and $c^2=7b/2$.
+Substituting both, $G_{10}/360=-60b^2$. Thus $b=c=0$. On that line
+\[
+ G_9=80(d^2+21),\qquad G_{11}=0,\qquad
+ G_{12}=5920(d^2+21)-118560.                                  \tag{6}
+\]
+Consequently agreement through ten requires $d^2=-21$, always gives
+agreement through eleven and cannot persist through twelve. There is
+no real solution because the earlier normalisation can be real.
+
+\lab{Attainment} For $b=c=0$, $d^2=-21$ and $a=1$, the entire record is
+\begin{align*}
+ R_d(u)={}&u^{15}+20u^{12}+1300u^9+18000u^6\\
+           &+(164880-118560d)u^3-998784-4992d .
+\end{align*}
+The polynomial in (2) and its partner with $-d$ are distinct and
+cannot be reflections since both cubic coefficients are $40$.
+For the ordered difference $R_d-R_{-d}$, the coefficient of $u^3$
+is $-237120d$. This proves the complex threshold and the classification.
+
+\lab{Unique partner} Undo the normalisation. For the first input, its
+heat shift $t$, cubic coordinate $a\ne0$ and last coordinate $D$ are fixed.
+Its two middle coordinates vanish. The only inequivalent match at
+this shift has coordinates $(a,0,0,-D)$ up to reflection, irrespective
+of the cube root chosen for $a$. This proves uniqueness and the converse
+in Theorem B. More explicitly, a nontrivial partner exists exactly when
+$b=c=0$, $a\ne0$ and $D^2=-21a^4$. Indeed, normalising divides
+$D$ by $a^2$. The ordered record difference before normalisation is
+\[
+        -237120\,a^6D\,(u+t)^3-9984\,a^8D.
+\]
+Its degree is three at every allowed shift and scale. Section 7 proves
+squarefreeness for the whole family.
+
+\lab{A shorter list} Even off the heat slice, row eleven is forced by the
+first ten. Hence rows $1,3,4,\ldots,10,12$ suffice over $\C$:
+row two follows from row one. This is sufficiency, not sparse optimality.
+
+\newpage
+\hd{5}{A sharp real example}
+To show that nine rows do not suffice over $\mathbb R$, return to the
+middle switch of Section 3, without imposing row ten. Define
+\begin{align*}
+ J(y)&=49y^9+77904y^6+25608960y^3-1791590400,\\
+ K(y)&=7y^6+5904y^3-414720,\qquad N(y)=72y(y^3-480).
+\end{align*}
+Take a root of $J$ in $(3,4)$: $J(3)=-1042391997$, $J(4)=179322880$.
+On this interval $K(y)\le K(4)<0$ and $N(y)<0$. Set
+\[
+ b=N/K,\qquad Z=\frac{3b^3y^2+96b^2+40by}{8y},\qquad c=\sqrt Z .
+\]
+Both $b,Z$ are positive. In (2) use the two triples
+\[
+       (b,c,(V+cy)/2),\quad (b,-c,(V-cy)/2),\qquad
+       V=-2-b^2y/2,
+\]
+with $a=1$. They are distinct and not reflections. Rows through five
+and row seven agree by construction. To verify rows six, eight and
+nine, the following identities suffice:
+\begin{align*}
+ M_6 &= b^2y^2-48b+4y,& K^2 M_6\big|_{b=N/K}&=4y^4J,\\
+ M_8 &=8yZ-3b^3y^2-96b^2-40by.&&
+\end{align*}
+For the next row the polynomial from Section 3 is
+\begin{align*}
+ M_9={}&3b^4y^3+216b^3y+108b^2y^2+6912b\\
+       &\quad+4y^3 Z+720y-1152 Z .
+\end{align*}
+With $T=2b^2y^4+by^5-48by^2+144y^3-11520$, expansion gives
+\[
+ y^2\big(8yM_9-(4y^3-1152)M_8\big)=16(Kb-N)+12M_6T.
+\]
+Here $Kb=N$, $M_6=M_8=0$ and $y\ne0$, so $M_9=0$ as well. Equation (5) forces $M_{10}\ne0$.
+
+\lab{What is matched} These are actual sextics. The construction
+changes the sign of $c\ne0$ without changing the cubic coefficient,
+and repairs the later equations by adjusting the two constant terms.
+It gives an ambiguity over the reals that the complex example (1)
+cannot supply. To obtain the same lower bound under a real-rootedness
+restriction, we now make a single, explicit choice of heat.
+
+\newpage
+\hd{6}{Six simple real roots at one fixed heat}
+\lab{Uniform bounds} Write $c=\pm\sqrt Z$ for either fifth coordinate.
+We need no decimal approximation to the chosen root of $J$. For $3<y<4$,
+\[
+  K(y)<-8192,\qquad 0<-N(y)<72\cdot4\cdot453=130464,
+\]
+so $0<b<16$. From Section 5,
+\[
+  0< Z <
+  \frac{3\cdot16^3\cdot4^2+96\cdot16^2+40\cdot16\cdot4}{8\cdot3}
+  <100^2.
+\]
+The associated coordinate
+$d=-1-b^2y/4+cy/2$ satisfies
+\[
+ |d|\le 1+b^2y/4+|c|y/2 < 1+256+200 < 460.
+\]
+
+\lab{One shift for both inputs} With $a=1$ and $P=F_{1,b,c,d}$,
+apply $H_{-100}$ and put $x=10z$. Writing
+$h(z)=z^6-15z^4+45z^2-15$, direct expansion gives
+\begin{align*}
+ (H_{-100}P)(10z)-10^6 h(z)
+   &=40000(z^3-3z)+9000b(z^2-1)\\
+   &\quad +1440cz+40+120d.
+\end{align*}
+For $|z|\le4$ the right side has absolute value less than
+\[
+ 40000\cdot76+9000\cdot16\cdot15+1440\cdot100\cdot4
+     +40+120\cdot460 <6\cdot10^6 .
+\]
+Here $|z^2-1|\le15$. Since $|h|$ is at least 11 at the following
+seven points, the error cannot reverse any of the signs.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$x$ & $-40$ & $-20$ & $-10$ & $0$ & $10$ & $20$ & $40$\\
+\midrule
+$h(x/10)$ & 961 & $-11$ & 16 & $-15$ & 16 & $-11$ & 961\\
+$(H_{-100}P)(x)$ & $+$ & $-$ & $+$ & $-$ & $+$ & $-$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each intervening open interval contains a real zero. These six zeros
+exhaust the degree, so all are simple. The common translation preserves
+the first differing row and inequivalence. Hence even on this restricted
+class nine rows fail, whereas Section 4 shows that ten suffice.\done
+
+\newpage
+\hd{7}{Checking the polynomial identities}
+\lab{From heat to the record} Set $P_6=H_uP$, $P_5=\dd_x P_6$,
+and write $L_i=[x^i]P_i$, $B_i=[x^{i-1}]P_i$ for $i\ge1$.
+In the polynomial ring in heat, the supplied tables satisfy, for $i=5,\ldots,1$,
+\[
+ L_i^2 P_{i+1}=L_{i+1}^2P_{i-1}
+ +P_i\big(L_{i+1}L_i x + B_{i+1}L_i-L_{i+1}B_i\big).
+\]
+After removing the heat shift we have (2) at $u=0$. The degrees in $u$
+of $L_5,\ldots,L_1$ are $0,1,3,6,10$ respectively, with nonzero
+leading coefficients independent of the input. No pivot need stay
+nonzero at every individual heat.
+
+At each root of $P_i$ the last term vanishes. Multiplying over
+the $i$ roots with multiplicity, and allowing for the two-degree drop,
+gives
+\[
+ L_i^{2i}\operatorname{Res}(P_{i+1},P_i)
+   =L_{i+1}^{2i} L_i^2\operatorname{Res}(P_i,P_{i-1}).
+\]
+Interchanging consecutive degrees introduces no sign. Starting with
+$\operatorname{Res}(P_1,P_0)=P_0$ and cancelling the nonzero
+$L_i^{2i}$ gives $\operatorname{Res}(P_{i+1},P_i)=L_{i+1}^{2i}P_0$.
+Since $L_6=1$, the discriminant is
+$-P_0$. The table gives $P_0=4031078400000\,R_P$ in the stated
+normalisation. This calculation is formalised in the files from
+\texttt{Sextic.lean} to \texttt{Heat.lean}.
+
+\lab{Elimination} In \texttt{checks/identities.txt} each block begins
+with the positive integer on the right of (4) or (5), preceded by its
+name. A row $(i,j,k,l,m)$ adds $mX^jY^kH^l$ to $U_i$, or $mb^jy^kZ^l$
+to $W_i$. The blocks have 88 and 26 terms. The formal proof checks
+both identities coefficientwise, using $S=10l$, $z=10m$, $h=2w$
+in (4) and $y=4w$, $Z=c^2$ in (5).
+
+As a separate check, \texttt{checks/verify.py} computes the spatial
+power sums $s_k$ by Newton's identities. The determinant of
+$(s_{i+j})_{0\le i,j<6}$ is the discriminant by the Vandermonde
+identity. This checks the same rows without using polynomial division.
+
+\lab{Simple collision times} For the record $R_d$ of Section 4 write
+$G(x)=w^{15} R_d(x/w)$, $w\ne0$. The homogeneous B\'ezout
+certificate in \texttt{Simple.lean} gives, for $d^2=-21$,
+\[
+ A G+B G'=9898207382827491307200000000\,w^{27}.
+\]
+The two multipliers have $x$-degrees at most 12 and 13. The right
+side is nonzero. Translation in $x$ preserves this identity, and
+$w=\lambda^2$ covers the inverse of the dilation in Section 2.
+Thus both records are squarefree throughout the exceptional family.\done
+
+\newpage
+\hd{8}{Scope and formal verification}
+\lab{Which measurements?} For the fifteen complex collision times
+$u_i$, counted with multiplicity, put $s_j=\sum_i u_i^j$. Newton's
+identities $jc_j=-\sum_{i=1}^j c_{j-i}s_i$, $c_0=1$, give the same
+thresholds for consecutive power sums. This statement does not transfer
+a sparse coefficient list to the same sparse moment indices.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Recovery task in degree six & Prefix length\\
+\midrule
+One fixed cubic Appell source over $\C$ \src{O} & 6\\
+All pairs near such a source with $a\ne0$ \src{O} & 9\\
+All real pairs, even with six simple real roots & 10\\
+All complex pairs, even with simple time records & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two statements have different quantifiers from the last two.
+All the lengths concern coefficients, not individual collision events.
+
+\lab{Lean statements} The development starts with arbitrary centred
+monic sextics. It takes ordinary spatial derivatives through order six,
+applies the finite heat exponential and uses Mathlib's polynomial
+discriminant. The declarations below are in the namespace \texttt{Sextic}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Conclusion\\
+\midrule
+\texttt{record\_F}, \texttt{move\_iff} & Row formula and invariance of agreement\\
+\texttt{classification} & Nontrivial matches through ten, both ways\\
+\texttt{eleventh\_iff} & The same alternatives through eleven\\
+\texttt{unique\_partner} & At most one other reflection class\\
+\texttt{exceptional\_consequences} & Exact separation and squarefree records\\
+\texttt{real\_witness} & Shifted pair, including six ordered roots\\
+\texttt{thresholds} & All four sharp prefix assertions\\
+\texttt{sparse} & Sufficiency of the ten selected rows\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lab{Trust boundary} The 22 Lean files \src{L}, including the audit module, have
+116 named axiom reports. Only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} occur. There are no native decisions. The
+power-sum corollary is a written argument. The separate determinant
+and finite-field checks provide no premises to the proof.
+
+\newpage
+\hd{9}{Research history and contributions}
+\lab{Origin of the question} Our earlier work started with moving zeros,
+then studied the collision of a prescribed cluster. The inverse problem
+asks what the collisions tell us about their source. The accompanying
+provenance file traces this development from Ollett's November 2025
+notes and January 2026 smoothing experiments through the July and
+August calculations and the subsequent recovery work. Those dates
+document the programme, not the sextic theorems.
+
+\lab{What was used} We used Jin's triangular quadratic framework
+\src{J}, including the completion of squares in Remark 3.4, and the
+logarithmic coordinates and sign changes developed in paper nine
+\src{O}. These identify the branches to compare. We use explicit
+sextic identities to eliminate all but one possible nontrivial match
+through ten, then determine its first differing coefficient.
+
+Generic separation does not answer the all-pairs question. Nor does a
+high order of agreement along a parametrised curve imply exact equality
+of a given prefix. Jin's Theorem 5.15 treats stability
+along a parameter, not equality of eleven initial coefficients. The simplicity
+theorem of paper eight concerns a different family and is not used here.
+
+\lab{Contributions} Martin Ollett directed the programme, set the
+recovery question and required explicit sharpness witnesses. OpenAI
+Codex \src{AI} contributed mathematical derivations, elimination
+certificates, Lean proofs, tests and drafting. A separate AI-assisted
+review of the written argument supplied the fixed heat and sign grid
+in Section 6. The formalisation was subsequently replayed in a separate
+AI-assisted review. These checks are not human peer review.
+
+\medskip
+{\large\bfseries\color{ink}References and software\par}
+{\small
+\refrow{O}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/tree/22e8368118e92200a54935a70f995b7c4f926475/recovery-thresholds}{\emph{Two recovery thresholds for cubic Appell polynomials}}, paper nine, RC2, 24 December 2026, Sections 1--5 and 8.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1\#page=10}{\emph{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}}, v1, Theorems 1.1, 3.1, 3.3 and 5.15; Remark 3.4.}
+\refrow{AI}{OpenAI, \href{https://openai.com/codex/}{\emph{Codex}}. Mathematical and computational collaborator; exact model versions were not recorded consistently.}
+\refrow{L}{\href{https://github.com/leanprover/lean4/commit/6a10ac8c22beadecabdbb0919c2b50214762f91d}{Lean 4.34.0-rc2} and \href{https://github.com/leanprover-community/mathlib4/commit/85e3a25e006c35636f0e53b0e9296caca2685bc0}{Mathlib}, revisions pinned in the verifier.}
+}
+\label{end}
+\end{document}

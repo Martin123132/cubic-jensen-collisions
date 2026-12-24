@@ -1,0 +1,4 @@
+Exact quadratic determinant samples: 96 PASS
+Characteristic 1069 controls first differing at eleven: 3 PASS
+Shifted signed pairs first differing at ten: 154 PASS
+Altered quartic coefficients detected at one: 157 PASS
