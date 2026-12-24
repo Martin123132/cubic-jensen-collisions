@@ -1,0 +1,125 @@
+IntegralOps  Frobenius PoleData LocalField HeatRows CenterGap Eliminate PoleRows ScaledData JetGap DeepPole TwoCenters Connect Backwards AppellTaylor LiftEstimates ContactLift ThreeRows EquationFive ColumnOrigin ColumnUnits UnitPivot Reorder AppellColumns EquationThree PoleLink IntegralOps
+ValuationOne  Contacts CriticalGap PrimeStep DoubleStep DividedJets BlockTail ScaledRows Extraction Weight LowPart Tiles Table Residual KernelJet EquationFour MidData MidLift HeatTransfer MidAlgebra MidSolve MidFinish MidContact UnitData UnitTransfer UnitAlgebra UnitFinish UnitContact AllSix ScaleBounds HeatDrop ScaleKernel Intermediate LocalGap EquationOne ValuationOne
+Applications  Reduce ChartPair HotScale TwoBands SeedData SeedMotion WedgeTest Actual Applications
+Z29Exclusion  Z01Base Z09Hermite Z10Hensel Z11Reflection Z02Series Z03Columns Z04Values Z05Difference Z06Minors Z07Cubic Z08Center Z12Powers Z13Sites Z14Pivots Z15Orientation Z16Bridge Z17Normal Z18Taylor Z19FirstTest Z20Model Z21Units Z22SlopeF Z23SlopeG Z24ValueF Z25ValueG Z26Joint Z27Transfer Z28Contradiction Z29Exclusion
+Arch13  A01Scale B01Constants C01Telescope C02Odds D01Legendre E01Floors D02Count D03Kernel E02Cheb E03Uniform F01Tail F02Weight F03PrimeBound G01Point G02Fees G03Local H01Sum H02Mark H03Depth H04Cost I01Place A02Peak A03Control A04Roots A05Growth B02Arch I02Assembly J01Appell J02Inputs J03Budget
+G06Bridge  A01Base A02Block A03Shift A04State D01Peak D02Propagate D03Three D04Output D05Tests D06Last B02Strip B03Terms B01Actual B04Split B05Cancel B06Second C01Rotation C02Third E01Weights E02Locate F01Rate F02Norm F03Choose G01LastBound G02Price G03Nine G04Local G06Bridge
+K01Conclusion  A01Emb A02Norm A03Rat A04Product B01Window B02Estimate B03Height C01Jet C02Tail D01Prime D02Shift D03Unit E01Inertia E02Unique E03Fixed E04Mixed F01Pair F02Arch G01Witness G02Place G03Sum H01Cold H02Det H03Opposite H04First H05Payment I01Jets I02Regular I03Global J01Model J02Quotient J03Descent K01Conclusion
+Discriminant  Core Series Jets Bounds Existence Bridge Heat FirstOrder Boundary Strict Ordering Signs Ladder Approx Descent Limit Exclusion Rightmost ContactFactor ClockSimple Discriminant
+Persist  Division Chart Branches Pair Directions SplitHeat Splitting Ray TopPair PowerPoly PowerScale Jumps Switch Family Scale Sturm ColdSigns ColdEnd Endpoints Events Persist
+Q1  Boxes Confine Stable Far Outside DropPair Conservation HeatCensus ClockMap HermTime PowerSeriesID PowerCensus DiscForm HeatOrder QSeries QFactors Q1
+L16Combined  R01Area R02Origin R03Rotate R04Disc R05Normalize R06Contacts T01Cold T02ColdRows T03Separate T04First U01Rows U02Stable U03Count U04Reduce U05Unit V01Gap W01Orbit W02Newton W03Bound W04Step W05Descent X01Disk X02Quotient X03Taylor X04Rescue Y01Prefix Y02Conclusion ZZAudit
+A01Guard  A01Guard
+A02Read  A02Read
+A03Reflect  A03Reflect
+A04Words  A04Words
+B01Model  B01Model
+B02Low  B02Low
+C01Origin  C01Origin
+C02Digit  C02Digit
+D01Low125  D01Low125
+D02Digit125  D02Digit125
+D03Rescue125  D03Rescue125
+D04Reject  D04Reject
+D05Cubed  D05Cubed
+D06Mixed  D06Mixed
+E01Transfer  E01Transfer
+E02Quick  E02Quick
+F01Move  F01Move
+F02Rotate  F02Rotate
+F03Orbit  F03Orbit
+F04Rules  F04Rules
+G00Direct  G00Direct
+G01Direct  G01Direct
+G02Direct  G02Direct
+G03Direct  G03Direct
+G04Direct  G04Direct
+G05Direct  G05Direct
+G06Direct  G06Direct
+G07Direct  G07Direct
+G08Direct  G08Direct
+G09Direct  G09Direct
+H00Rescue  H00Rescue
+H01Rescue  H01Rescue
+H02Rescue  H02Rescue
+H03Rescue  H03Rescue
+H04Rescue  H04Rescue
+H05Rescue  H05Rescue
+H06Rescue  H06Rescue
+H07Rescue  H07Rescue
+H08Rescue  H08Rescue
+H09Rescue  H09Rescue
+H10Rescue  H10Rescue
+I01Trail  I01Trail
+J01Small  J01Small
+J02Special  J02Special
+J03Assembly  J03Assembly
+ZZAudit  ZZAudit
+A00Engine  A00Engine
+A01Trial  A01Trial
+A02Mark  A02Mark
+A03Table  A03Table
+B01Scan  B01Scan
+B02Block  B02Block
+C01Early  C01Early
+C02Trail  C02Trail
+D01Endpoint  D01Endpoint
+D01Windows  D01Windows
+D02Audit  D02Audit
+NJob00  NJob00
+NJob01  NJob01
+NJob02  NJob02
+NJob03  NJob03
+NJob04  NJob04
+NJob05  NJob05
+NJob06  NJob06
+NJob07  NJob07
+NJob08  NJob08
+NJob09  NJob09
+NJob10  NJob10
+NJob11  NJob11
+NJob12  NJob12
+NJob13  NJob13
+NJob14  NJob14
+NJob15  NJob15
+NJob16  NJob16
+NJob17  NJob17
+NJob18  NJob18
+NJob19  NJob19
+NJob20  NJob20
+NJob21  NJob21
+NJob22  NJob22
+NJob23  NJob23
+NJob24  NJob24
+NJob25  NJob25
+NJob26  NJob26
+NJob27  NJob27
+NJob28  NJob28
+NJob29  NJob29
+NJob30  NJob30
+NJob31  NJob31
+NJob32  NJob32
+NJob33  NJob33
+NJob34  NJob34
+NJob35  NJob35
+NJob36  NJob36
+NJob37  NJob37
+NJob38  NJob38
+NJob39  NJob39
+NJob40  NJob40
+NJob41  NJob41
+NJob42  NJob42
+NJob43  NJob43
+NJob44  NJob44
+NJob45  NJob45
+NJob46  NJob46
+NJob47  NJob47
+NJob48  NJob48
+NJob49  NJob49
+NJob50  NJob50
+NJob51  NJob51
+NJob52  NJob52
+NJob53  NJob53
+NJob54  NJob54
+Z01Assembly  Z01Assembly
+Z02Audit  Z02Audit

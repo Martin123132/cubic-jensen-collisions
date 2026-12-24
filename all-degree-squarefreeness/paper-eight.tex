@@ -1,0 +1,1353 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,lmodern,fancyhdr}
+\definecolor{ink}{RGB}{8,80,76}
+\definecolor{slate}{RGB}{63,79,88}
+\definecolor{rulegreen}{RGB}{118,166,155}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={Squarefreeness of the cubic heat discriminant in all degrees},
+ pdfsubject={Paper eight. Public research draft RC2. Mathematical and computational contributions by OpenAI Codex.}]{hyperref}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}M. Ollett\quad / \quad Cubic Appell polynomials}
+\fancyhead[R]{\small\color{ink}Squarefreeness in all degrees}
+\fancyfoot[L]{\small\color{slate}Public research draft\quad / \quad RC2\quad / \quad 24 December 2026}
+\fancyfoot[R]{\small\color{slate}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\linespread{1.37}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lbl}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\ruleline}{\par\nobreak\noindent{\color{rulegreen}\rule{\linewidth}{0.65pt}}\par\nobreak}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par{\raggedright\noindent\hangindent=32pt\hypertarget{bib#1}{\makebox[32pt][l]{\color{ink}\textbf{[#1]}}}#2\par}}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Squarefreeness in all degrees}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS \quad / \quad PAPER EIGHT}\par
+{\LARGE\bfseries\raggedright Squarefreeness of the cubic heat\\discriminant in all degrees\par}
+\medskip
+{\large Martin Ollett}\par
+{\color{ink}\normalsize Mathematical and computational contributions by OpenAI Codex\par}
+\ruleline
+For each integer $n\ge0$ put
+\[
+ C_n(x,u)=n![z^n]\exp(xz+uz^2/2+z^3/3),\qquad
+ D_n(u)=\disc_x C_n(x,u).
+\]
+Call $(x,u)$ a contact if $C_n=C_n'=0$, where primes denote spatial
+derivatives. Different contacts might in principle project to the same
+complex heat $u$. We show that this never happens.
+
+\lbl{Theorem} For every $n\ge0$, $D_n$ is squarefree in $\C[u]$.
+At each $u\in\C$ there is at most one multiple root of $C_n(\cdot,u)$.
+When present it is exactly double, and $u$ is a simple zero of $D_n$.
+The same statements hold for $P_n(x,q)=n![z^n]\exp(xz+qz^2+z^3/12)$.
+
+\lbl{Proof in brief} For a putative pair, a product formula compares
+the sizes of its two second derivatives with the size of the common
+heat. A first variation of Frobenius resolves two singular cases of
+the local estimate. The resulting inequalities contradict each other
+from degree $10\,726\,905\,041$ onwards. Below that threshold a
+descent bounds one set of algebraic points at many primes. It needs
+integer witnesses, not billions of discriminants.
+
+\lbl{Verification boundary} The accompanying Lean theorem has no
+remaining hypotheses. Its finite part uses \textbf{55 compiled Boolean
+decisions} via \texttt{native\_decide}. These depend on compiled
+evaluation, not solely on kernel reduction. The large-degree proof
+and the implication from the Boolean checks do not use these native
+axioms. Section~18 identifies the declarations and replay modes.
+
+\lbl{Scope} This is a computer-assisted proof for the heat variable
+itself. A ramified change of parameter can introduce multiplicity.
+This draft is prepared for independent review. The checks to date
+are AI-assisted, not human peer review.
+\newpage
+\head{1}{The contact problem}
+The recurrence and differential identities are
+\[
+ \begin{aligned}
+ C_{j+1}&=xC_j+juC_{j-1}+j(j-1)C_{j-2},\\
+ C_j'&=jC_{j-1},\qquad 2\partial_u C_j=C_j'',\\
+ C_n'''+u C_n''+x C_n'&=n C_n .
+ \end{aligned}
+\]
+Use $C_0=1$ and omit negative indices. The ODE excludes triple
+roots by uniqueness of the coefficient recursion. For $\gamma^3=4$,
+\[
+ C_n(x,u)=\gamma^n P_n(x/\gamma,u/(2\gamma^2)),\qquad
+ D_n(2\gamma^2 q)=\gamma^{n(n-1)}\disc_x P_n(x,q).
+\]
+These changes preserve multiplicities. For example
+$C_3=x^3+3ux+2$ has $D_3=-108(u^3+1)$: there are three contacts,
+at three different heats.
+
+\lbl{Why count locations?} At a double root $a$ the derivative
+$C_n'$ has a simple zero. It continues locally as a critical point
+$a(u)$. Along it the derivative of the critical value is $C_n''/2\ne0$
+at contact. In the resultant with $C_n'$ each such branch thus
+contributes one order; the remaining factor is a unit even if some
+other critical points coincide away from the zero set. Hence
+\[
+ \ord_{u=v}D_n=\#\{a:C_n(a,v)=C_n'(a,v)=0\}.
+\]
+This is the double-contact case of the heat-order formula; see
+\src{5}, \src{K}, \src{S}, \src{J}. The formal proof imports the
+resultant argument of \src{5}. Degrees zero and one give units.
+
+\lbl{From finite to empty} Our earlier work \src{7} left finitely many
+possible exceptional degrees. We do not take its conclusion or its
+prime estimates as hypotheses. We exclude pairs directly by two
+methods on adjacent degree ranges. Sections 2--9 give
+the local calculation, 10--13 the product inequality, and 14--17
+the finite descent. Appendices A--C supply the local preliminaries.
+\newpage
+\head{1a}{Removing zero coordinates}
+First work with $P_n$. Write $w=q^3$ and $b_i=q^i P_i(0,q)$.
+If $w$ is real, rotate to real heat: $P_n(\zeta x,\zeta^2q)=
+\zeta^nP_n(x,q)$ for $\zeta^3=1$, and some $\zeta^2 q$ is real.
+This includes $q=0$. Real-heat uniqueness \src{3} excludes a pair.
+
+For nonreal $w$ define
+$[a,b]=\operatorname{Im}(w)\operatorname{Im}(\overline a b)$.
+Successive triples start at $(1,0,2w)$ and advance by
+\[
+ (a,b,c)\longmapsto(b,c,w(rb+sa)),\qquad
+ r=2(i+2),\quad s=(i+2)(i+1)/4
+\]
+for a triple starting at $i$. The six brackets
+\[
+ [a,b],\ [a,c],\ [b,c],\ [b,wa],\ [c,wa],\ [c,wb]
+\]
+are nonnegative. This holds initially; for the next triple expand by
+bilinearity, using $[a,wa]=\operatorname{Im}(w)^2|a|^2$ and
+$[wa,wb]=|w|^2[a,b]$. If $rb+sa=0$, pairing with $wa$ forces
+$a=0$ and hence $b=0$. At an origin contact $b_{n-1}=b_n=0$;
+taking $i=n-3$ forces three consecutive zeros, impossible by
+backward recurrence. Degree two is immediate. Thus a distinct pair in
+the normalized family has $abu(a-b)\ne0$ and $u^3\notin\mathbb R$,
+since $(2\gamma^2)^3=128$.
+
+\lbl{The field of calculation} Adjoin $a,b,u$ and $1/(abu(a-b))$
+to $\Q$ as a finitely generated algebra. Reduction modulo a maximal
+ideal preserves both contact equations and the unit equation. The
+residue field is a finite extension of $\Q$. A counterexample would
+therefore yield one over a number field. After embedding that field
+into $\C$, the preceding argument applies again. No algebraicity
+assumption on the original complex inputs is necessary.
+
+At each prime use one embedding for the pair and write $v(p)=1$,
+$n=kp+h$, $0\le h<p$, $t=v(u)$. Call a location small if its
+valuation is positive. The initial bounds used next are proved in
+Appendices A and B; no separation in quotient degree is assumed.
+\newpage
+\head{2}{The local assertion}
+Let $p\ge41$, $2\le k<p$, and assume both locations are small.
+Put $r_i=(h+ip)\bmod3$ for $i=0,1,2$. We will prove
+\[
+     p\nmid 2n+1\quad\Longrightarrow\quad
+     t\ge \frac{1-2/(p-1)}{p}.                                  \tag{1}
+\]
+The condition on the prime will only be needed for midpoint
+resonance. In the application $p>\sqrt n$.
+
+Use a common $\pi^3=p$ and throughout Sections 2--9 write
+$|z|_* =3p\,v(z)$, an additive order, not an absolute value;
+$O_j$ denotes order at least $j$, allowing fractional orders.
+Thus $|\pi|_*=p$, $|p|_*=3p$. The working inequalities are
+\[
+ |a|_*,|b|_*\ge2,\quad |u|_*\ge1,\qquad
+          g=|a-b|_*\le 3p/(p-1)<4 .
+\]
+At either location $x$ write $Y=x^p/\pi^2,\ V=-u^p/\pi$.
+Here $a,b$ are distinct contacts at $u$. With $\mathbf c_i=(C_i,C_i',C_i'')^\top$ at $(x,u)$, form
+\[
+ \begin{aligned}
+ M_0&=\mathbf c_h,\qquad M_1=(\mathbf c_{h+p}-x^p\mathbf c_h)/p,\\
+ M_2&=\big(\mathbf c_{h+2p}-2x^p\mathbf c_{h+p}
+             +(x^{2p}+pu^p)\mathbf c_h\big)/(2p^2).
+ \end{aligned}
+\]
+These are integral polynomial columns over $\Z_p$. The quotient
+expansion of Appendix C gives, for $C=C_k(Y,V)$,
+\[
+ \pi^{-2k}\mathbf c_n=C M_0+\pi C'M_1+\pi^2 C''M_2+O_{3p}.       \tag{2}
+\]
+That extraction uses only $k<p$ and the displayed orders of $x,u$,
+not the order of the residues $r_i$. In particular the column
+matrix need not have an invertible leading two by two minor.
+The digit argument works before any contact is imposed. The multipliers in the $M_i$ are applied
+to already formed jets, not differentiated.
+\newpage
+\head{3}{One kernel for the six permutations}
+The entry of $M_i$ at the origin in row $r_i$ is
+\[
+ l_i=(h+ip)!/(p^i i!\,3^{d_i} d_i!),\qquad d_i=\lfloor(h+ip)/3\rfloor ,
+\]
+a unit; the other entries there are zero. Number rows from zero.
+Let $f_j$ be the first two entries of $M_i/l_i$ for $r_i=j$.
+There are unique integral power series $P,Q$ near the origin with
+\[
+                 P f_0+Q f_1+f_2=0 .
+\]
+Indeed the first two columns in this reordered basis form a unit
+matrix at zero. Define $D_0=P,D_1=Q,D_2=1$ and
+\[
+ I=D_{r_0},\qquad B=D_{r_1},\qquad W=D_{r_2}.
+\]
+The exact kernel of the first two rows in the original order is
+generated by $(I/l_0,B/l_1,W/l_2)$. Applying the same unit pivot to
+(2) yields a scalar $\lambda$ with
+\[
+     (C,\pi C',\pi^2 C'')=\lambda(I/l_0,B/l_1,W/l_2)+O_{3p}.     \tag{3}
+\]
+At least one of $C,C',C''$ is a unit by $k<p$ and the backwards
+recurrence, so $|\lambda|_*\le2p$. This statement precedes any
+division by $W$.
+
+\begin{center}
+\begin{tabular}{ccccl}
+\toprule
+$(r_0,r_1,r_2)$ & $I$ & $B$ & $W$ & argument\\\midrule
+$(0,1,2)$ & $P$ & $Q$ &1& midpoint\\
+$(1,0,2)$ & $Q$ & $P$ &1& unit slope\\
+$(1,2,0)$ & $Q$ &1& $P$& midpoint\\
+$(2,1,0)$ &1&$Q$&$P$& midpoint\\
+$(0,2,1)$ & $P$ &1& $Q$& sum of reciprocals\\
+$(2,0,1)$ &1&$P$&$Q$& first variation\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows with $W=1$ need no division by a variable.
+For $W=Q$ we first prove a bound on both denominators.
+\newpage
+\head{4}{Coefficients and divided differences}
+Give $x,u$ costs $2,1$. Put $c=(h+2)/8$, $d=(h-1)/8$.
+For some $e\in\Z_p$ the needed expansions are
+\[
+ \begin{aligned}
+ P&=-u/2+x^2/2+d x u^2+e u^4+O_7,\\
+ Q&=-x+c u^2+O_5 .
+ \end{aligned}                                                  \tag{4}
+\]
+Here remainders consist of terms of at least the displayed cost,
+or terms divisible by $p$. In particular in the divided difference
+$DF=(F(a,u)-F(b,u))/(a-b)$ they lose at most two cost units:
+\[
+           DP=m+d u^2+O_5,\qquad DQ=-1+O_3,\quad m=(a+b)/2.
+\]
+This follows term by term from the divided difference of $x^j$,
+not by treating an arbitrary error as differentiable.
+
+\lbl{Derivation} Use the factorial formula for the coefficients of
+$C_s$: $[x^i u^j]C_s=s!/(i!2^jj!3^r r!)$ when $i+2j+3r=s$.
+In small costs the explicit $x^p,u^p$ terms do not contribute.
+If $F_j$ denotes the top entry of $f_j$, the second is its derivative
+through the needed costs. Modulo $p$ the entries start as
+\[
+ \begin{array}{ll}
+ F_0=1+O_3,& F_0'=hu/2+O_4,\\
+ F_1=x+d u^2+O_5,& F_1'=1+O_3,\\
+ F_2=u/2+O_4,& F_2'=x+(h-2)u^2/8+O_5 .
+ \end{array}
+\]
+Each $s=h+ip$ reduces to $h$ in these coefficients. The slope
+identity gives $Q$ in (4). Differentiating the value identity gives
+$P_x=-Q_xF_1/F_0$ through cost two. The value identity supplies
+$-u/2$. Remaining costs advance by three: the entries of $f_j$
+have costs $2j$ and $2j-2$ modulo three, so the unit determinant
+has cost zero modulo three. This proves (4) in every order.
+\newpage
+\head{5}{A controlled denominator}
+Suppose $w=|W|_*<5$ at one location. Write
+\[
+ \alpha=l_2/l_0,\quad\beta=l_2/l_1,\quad
+ T=\alpha I/W,\quad R=\beta B/W,\quad\Psi=2T-R^2 .
+\]
+By (3),
+\[
+ C=\pi^2TC''+O_{3p-w},\qquad C'=\pi RC''+O_{2p-w}.
+\]
+Both vanish in residue. Thus $C''$ is a unit. The contact
+Jacobian in $(V,Y)$ is a unit since $2\partial_V C=C''$. Let
+$(Y_0,V_0)$ be the unramified lift of this ordered quotient contact.
+In fact integral representatives in the field of Appendix A suffice:
+their value and slope are $O_{3p}$.
+With $\rho=p-w$, invertible linearization first gives changes
+$O_\rho$ in both variables, then $O_{2\rho}$ in the heat by the
+value equation. Expanding once more gives
+\[
+       Y=Y_0+\pi R+O_{2\rho},\qquad
+       V=V_0+\pi^2\Psi+O_{3\rho}.                               \tag{5}
+\]
+Indeed $2C/C''=(V-V_0)+(Y-Y_0)^2+O_{3\rho}$ after the heat
+improvement. For two such points, $V_{0,a},V_{0,b}$ are unramified
+and reduce to the same heat, hence agree to $O_{3p}$. They need
+not be equal when the ordered contacts reduce to different points.
+
+\lbl{All intermediate scales}
+Assume $1<|u|_*<4$; a larger order already suffices.
+For $W=1$ take $w=0$; for $P$, (4) gives $w=|u|_*$; for $Q$,
+$DQ$ is a unit, so at least one location has $w\le g$.
+Use (5) at one such controlled location. The quotient heat
+reduces to zero. Hence (5) gives
+\[
+              3p(pt-1/3)\ge 2p-2w .
+\]
+If $w\le3p/(p-1)$ this gives (1). For $W=P$ one also has
+$w=3pt$, so $pt\ge1-2t$, giving $t\ge1/(p+2)$, stronger than
+(1). Thus only $|u|_*=1$ remains. In particular for $W=1$ and
+$(I,B)=(Q,P)$, equality of $V$ in (5) gives
+$D\Psi=O_{p-g}$. But $D\Psi=2\alpha DQ-\beta^2(P_a+P_b)DP$
+is a unit. This eliminates one row.
+\newpage
+\head{6}{Three midpoint equations}
+Assume $|u|_*=1$ and $W=P$ or $1$. Both orders $w$ are at most 1.
+By (5) and equality of the original heat,
+$|\Psi_a-\Psi_b|_*\ge p-3$, since the unramified heats agree
+to $O_{3p}$. Subscripts mean evaluation at $x=a,b$.
+Consequently $D\Psi=O_{p-3-g}$.
+
+\lbl{First row, $(I,B,W)=(Q,1,P)$} Clearing gives
+\[
+ \begin{aligned}
+ P_a^2P_b^2 D\Psi
+ &=2\alpha(DQ\,P_b-Q_bDP)P_aP_b+\beta^2 DP(P_a+P_b)\\
+ &=\alpha u^3/4-\beta^2 u(m+d u^2)+O_6 .
+ \end{aligned}
+\]
+Thus $m=(\alpha/(4\beta^2)-d)u^2+O_5$.
+
+\lbl{Second row, $(I,B,W)=(1,Q,P)$} Here
+\[
+ \begin{aligned}
+ P_aP_b D\Psi={}&-2\alpha DP-\beta^2\big\{
+             DQ(Q_a+Q_b)-DP(Q_a^2/P_a+Q_b^2/P_b)\big\}.
+ \end{aligned}
+\]
+Since $DP=O_2$ and $Q_i=O_2$, this implies
+\[
+           (\alpha+\beta^2)m+(\alpha d-\beta^2c)u^2=O_5 .         \tag{6}
+\]
+\lbl{Third row, $(I,B,W)=(P,Q,1)$} Now
+$D\Psi=2\alpha DP-\beta^2 DQ(Q_a+Q_b)$, giving
+\[
+           (\alpha-\beta^2)m+(\alpha d+\beta^2c)u^2=O_5 .
+\]
+In either of the last two rows, if the coefficient of $m$ vanishes
+in residue, its order is at least $3p$ by rationality. Then
+$\alpha(d+c)=0$ in residue, forcing $p\mid2h+1$, excluded.
+Otherwise $m$ is a rational $p$-integer times $u^2$ up to $O_5$.
+
+\lbl{Common consequence} In all three rows $a+b=C_*u^2+O_5$.
+The mixed terms of the $p$th power have order at least
+$3p+2p=5p$ and the pure error has order at least $5p$. Thus
+$Y_a+Y_b=C_*^p V^2+O_{3p}$.
+\newpage
+\head{7}{Finishing the first chart; a possible pole}
+Replace $V$ in that last equation by the unramified $V_0$ for
+location $a$, and $Y_a,Y_b$ by their own unramified centres.
+The discrepancy has positive order and is unramified, so its order
+is at least $3p$. Using (5) again therefore gives
+\[
+                           R_a+R_b=O_{p-2}.
+\]
+In the first row this is impossible: $\beta(1/P_a+1/P_b)$
+has order $-1$. In the second,
+\[
+ R_a+R_b=(-2\beta/u)(-2m+2c u^2)+O_4,
+\]
+so $m=c u^2+O_5$. In the third, $R_i=\beta Q_i$ yields the same
+midpoint. Substitution in the respective equations gives
+$\alpha(c+d)=0$ in residue, again impossible.
+
+\lbl{Second chart, $W=Q$} We still have $|u|_*=1$.
+Since $DQ$ is a unit, at least one of $Q_a,Q_b$ has order at most
+$g<4$. Call this location $a$. We claim $|Q_b|_*<5$.
+Otherwise $b=c u^2+O_5$, giving
+\[
+                 Y_b=c^p V^2+O_{3p}.
+\]
+By (5) at $a$, $V$ is within $O_{2p-8}$ of an unramified unit.
+Consequently at $b$ each of $C,C'$ is either a unit or has
+order at least $2p-8$, by comparison with evaluation at the
+unramified pair. This comparison does not require a quotient
+contact at $b$.
+
+In (3) at $b$ the orders of $I,B$ are 0 and 1 in some order,
+because they are $1,P$ in some order. Hence $|\lambda|_*\ge p-1$
+from the slope row. If $C'$ is a unit then $|\lambda|_*\le p$
+and $C$ has order between $p-1$ and $p+1$, impossible.
+Otherwise $|\lambda|_*\ge3p-9>2p$, contradicting (3).
+This proves the claim even if $Q_b$ was initially allowed to be
+exactly zero. Both points now admit (5).
+\newpage
+\head{8}{Frobenius and its first variation}
+For $W=Q$ put $z_i=Q_i/u^2$, $H_i=P_i/u$ at $i=a,b$. Then
+\[
+ \begin{gathered}
+ 0\le |z_i|_*<3,\quad |z_a-z_b|_*=g-2<2,\quad H_i=-1/2+O_3,\\
+ D_zH=\frac{H_a-H_b}{z_a-z_b}=u DP/DQ=O_3 .
+ \end{gathered}
+\]
+Here $D_z$ uses denominator $z_a-z_b$. By (5),
+$\Psi_a-\Psi_b=O_{p-15}$. We will need somewhat more than an
+equality of residues. From $z_i=c-x_i/u^2+O_3$ and (5),
+\[
+ z_i^p=c^p-Y_i/V^2+O_{3p}
+       =\xi_i-\pi R_i/V_*^2+O_{2p-10},
+ \quad
+ \xi_i=c^p-Y_{0,i}/V_*^2,                                      \tag{7}
+\]
+where $V_*=V_{0,a}$ is an unramified unit, and both $\xi_i$ are
+unramified. We used $|V-V_*|_*\ge2p-10$, $|R_i|_*\ge-5$.
+
+\lbl{Lifting a relation} For $L\in\Z_p$ suppose
+\[
+                  z_a+z_b-Lz_a z_b=O_3 .
+\]
+Raising to the $p$th power gives
+$z_a^p+z_b^p-L^p z_a^p z_b^p=O_{3p}$. Its constant part
+$\xi_a+\xi_b-L^p\xi_a\xi_b$ in (7) is unramified and has positive
+order, hence is $O_{3p}$. Subtracting this part and dividing by
+$\pi$ gives
+\[
+ E_aR_a+E_bR_b=O_{p-10},\qquad
+ E_a=1-L^p\xi_b,\quad E_b=1-L^p\xi_a .                          \tag{8}
+\]
+The product of the two first corrections costs at least $2p-10$
+before division. No inverse of $z_i$ was needed to raise the
+relation. The next step uses their actual, possibly positive orders.
+\newpage
+\head{9}{The two pole rows}
+\lbl{First row, $(I,B)=(P,1)$} Multiplying the divided difference
+by the denominators gives
+\[
+ u^4z_a^2z_b^2 D_z\Psi
+ =2\alpha u^3(D_zH\,z_b-H_b)z_a z_b+\beta^2(z_a+z_b).
+\]
+The left side has order greater than $p-13$. Hence $z_a+z_b=O_3$,
+but $1/z_a+1/z_b$ has order exactly 3: divide by $z_a z_b$
+and note $D_zH\,z_b-H_b$ is a unit. Now (8) at $L=0$ says
+$R_a+R_b=O_{p-10}$, whereas
+$R_a+R_b=(\beta/u^2)(1/z_a+1/z_b)$ has order 1.
+
+\lbl{Second row, $(I,B)=(1,P)$} Here
+\[
+ u^2 z_a^2z_b^2 D_z\Psi
+  =-2\alpha z_a z_b+\beta^2 H_b^2(z_a+z_b)
+                        -\beta^2 z_b^2 D_z(H^2).
+\]
+The left side has order greater than $p-15$. Rename the two
+points, if needed, so $|z_b|_*\ge |z_a|_*$. Both orders are below
+three. On dividing by $z_a z_b$, $z_b/z_a$ is integral and
+$D_z(H^2)=O_3$. Consequently
+\[
+        1/z_a+1/z_b=L+O_3,\qquad L=8\alpha/\beta^2\ \text{a unit}.
+\]
+The two orders must agree. Multiplication by $z_a z_b$ allows (8).
+As $R_i=\beta H_i/(u z_i)$, it follows that
+$E_a/z_a+E_b/z_b$ has positive order: each $O_3/z_i$ does.
+
+If both orders are positive then $\xi_i$ reduce to zero,
+so $E_i=1+O_{3p}$, contradicting the unit sum.
+If both are zero the weighted sum is $O_3$. The constant relation
+gives $E_a=-\xi_b/\xi_a$ in residue and similarly for $E_b$, both
+units. Equal residues would contradict the unit sum again.
+Otherwise the two linear equations give the unramified approximations
+\[
+ \frac1{z_a}=\frac{LE_b}{E_b-E_a}+O_3,\qquad
+ \frac1{z_b}=\frac{LE_a}{E_a-E_b}+O_3 .
+\]
+Inversion preserves this precision on units. Thus each
+$z_i^p$ agrees with an unramified element to $O_{3p}$. In (7) its
+difference from $\xi_i$ has order exactly $p-1$, impossible.
+This completes (1).\done
+\newpage
+\head{10}{A bound for the second derivative}
+Write $H_i=C_i/i!$, with negative indices zero. Hence
+$iH_i=xH_{i-1}+uH_{i-2}+H_{i-3}$. At a contact set
+$J(x)=C_n''(x,u)=n!H_{n-2}$. At a small location and $p\ge5$ put
+\[
+ f=v(k!),\qquad
+ \lambda=\max\{1-pv(x),(1-pt)/2,1/3\}.
+\]
+We need an estimate with \emph{no restriction} on $k$:
+\[
+                  v(J(x))\le(1-\lambda)k+f+2/3.                \tag{9}
+\]
+In this section $|\cdot|$ is the ordinary $p$-adic norm. Set
+$\rho=|p|$, $R=\rho^\lambda$, $X=|x|^p$, $U=|u|^p$. Then
+$\rho\le R<1$, $R^3\le\rho$, $RX,R^2U\le\rho$.
+Let $Y_j=(H_{jp},H_{jp-1},H_{jp-2})$, first entry $z_j$.
+To advance through a block replace $(a,b,c)$ by
+$((xa+ub+c)/(jp+i),a,b)$ for $1\le i<p$. At step $p$ omit
+the division. This defines a contraction in the weak sense
+$\|T_j\|\le1$ for the maximum norm, with
+\[
+ T_jY_j=(p(j+1)z_{j+1},H_{jp+p-1},H_{jp+p-2}),\qquad
+ \|T_j-T_0\|\le\rho .
+\]
+Indeed all internal denominators are units congruent to $i$.
+Let $T=T_0$, $e=(1,0,0)$, and let $P$ kill the first coordinate.
+Put $v_1=PTe$, $v_2=PTv_1$. Write $A,B,C$ for the first entries
+of $Te,Tv_1,Tv_2$. The factorial extraction gives
+\[
+ |A-x^p/(p-1)!|\le\rho,\quad
+ |B-2pu^p/(2^p p!)|\le\max(\rho,X),\quad
+ |C|=1\ \text{if }|u|<1 .
+\]
+Indeed $A=pH_p$. For $B$ compare $2pH_{2p}$ with $AH_p+B$:
+the error is at most $\rho\|Y_1\|\le\max(\rho,X)$. The pure
+$x$ term cancels to this precision since
+$\prod_{i=1}^{p-1}(p+i)\equiv(p-1)!\pmod p$. Other mixed terms
+either supply $x^p$ or cost $\rho$. For $C$, at small heat the
+unit entry rotates every step in reduction; neither projection at
+$p$ or $2p$ removes it, and it returns at $3p$.
+\newpage
+\head{10a}{Why the last maximum matters}
+Choose the \emph{last} index $i$ attaining
+$M=\max_{0\le j\le k}R^j|z_j|\ge1$. Then $R^j\|Y_j\|\le M$:
+the two trailing entries come from the preceding transfer, without
+the exceptional division. Iterating that observation gives three
+successive approximations
+\[
+ z_j e,\qquad z_j e+z_{j-1}v_1,\qquad
+ z_j e+z_{j-1}v_1+z_{j-2}v_2
+\]
+with errors after weighting by $R^j$ at most $RM,R^2M,\rho M$,
+respectively. Missing indices are zero. In each step replace $T_{j-1}$
+by $T$ at cost at most $R\rho M$; the last step uses
+$R\max(R^2,\rho)\le\rho$. Thus for $0\le j<k$,
+\[
+ p(j+1)z_{j+1}=A z_j+B z_{j-1}+C z_{j-2}+E_j,\qquad
+ R^{j+1}|E_j|\le R\rho M<\rho M.                              \tag{10}
+\]
+For $j\ge i$ the weighted left side is also strictly below $\rho M$.
+No division by $j+1$ is required, even if $p\mid j+1$.
+
+The weights $R|A|,R^2|B|,R^3|C|$ are at most $\rho$.
+Take the largest lag $\ell\in\{1,2,3\}$ giving equality.
+Such a lag exists: if $R^3=\rho$, heat is small and $C$ is a unit;
+otherwise if $R^2 U=\rho$ then $U>\max(\rho,X)$; in the remaining
+case $RX=\rho$ with $X>\rho$. The coefficient bounds of Section~10
+are strict enough in each case.
+
+At $j=i+\ell-1$ the term using $z_i$ would be the unique term of
+weighted norm $\rho M$. Smaller lags use indices past the last maximum;
+larger ones have smaller weights. Thus $j\ge k$. For lag two,
+$\lambda\le1/2$, and for lag three, $\lambda=1/3$. Hence
+$(k-i)\lambda\le2/3$.
+
+The backwards integral recurrence bounds $|z_i|$ by $|H_{n-2}|$
+since $H_n=H_{n-1}=0$. Now $1\le R^i|z_i|$ and $v(n!)=k+f$
+give (9). At a unit location the stronger $v(J)=0$ holds by
+Appendix A. At $2,3$ use $v(J)\le v(n!)$.\done
+\newpage
+\head{11}{A common number at every place}
+From now on $n\ge N=10\,726\,905\,041$. For a hypothetical pair
+$a,b$ in a number field use the two nonzero elements
+\[
+        X=ab,\qquad
+        \Omega=\frac{(n!)^8u^{12n}}{(J(a)J(b))^9}.               \tag{11}
+\]
+Brackets $\langle\cdot\rangle_p$ denote means over all embeddings
+of this field into $\overline{\Q}_p$, and similarly at infinity into
+$\C$. Count embeddings, not distinct images. At a finite place put
+\[
+ \omega_p=v(\Omega)/9
+ =\tfrac89 v(n!)+\tfrac43 nt-v(J(a))-v(J(b)).
+\]
+For $p>n$ both derivatives are units. Taking the norm to $\Q$ and
+factoring numerator and denominator gives
+\[
+ \frac1n\sum_{p\le n}\langle\omega_p\rangle_p\log p
+ \ \le\ \frac{\langle\log|\Omega|\rangle_\infty}{9n}.             \tag{12}
+\]
+We will contradict (12). For $X$ we use the same formula, without
+the factor nine. We never pair individual embeddings across primes.
+
+\lbl{Complex sizes} Write $r^3=n$, $r>0$. At a contact $x$ maximize
+$|H_i|S^i$ for $0\le i\le n$ and any $S>0$. The last two entries
+vanish. At the maximizing index $j$ the equations at $j+1,j+2$ give
+\[
+ |x|S\le n+|u|S^2+S^3,\qquad |u|S^2\le n+|x|S+S^3 .
+\]
+Take $S=r/2$. Then $|x|\le 9r^2/4+|u|r/2$. If $|u|\ge9r/2$,
+then $|x|\le |u|r$; taking $S=|u|/2$ in the second bound gives
+$|u|^2(|u|-4r)\le8r^3$, impossible. Thus $|u|<9r/2$ and
+$|a|,|b|<9r^2/2$. In particular
+\[
+ \sum_{p\le n}\langle v(a)+v(b)\rangle_p\log p
+ \le 2\log(9/2)+\tfrac43\log n.
+\]
+\newpage
+\head{11a}{Two directions at a maximum}
+At each complex embedding let $P_i$ now denote the $i$th spatial
+derivative of $C_n$ at one of the contacts $x$. The initial and
+terminal data are
+\[
+ P_0=P_1=P_{n+1}=0,\qquad P_2=J(x),\qquad P_n=n!.
+\]
+Factoring the two leading terms in the differentiated ODE will
+keep growth in either direction under control. Let
+$\alpha+\beta=-u$, $\alpha\beta=x$, with
+$A=|\alpha|/r\ge B=|\beta|/r$. Then $AB<9/2$.
+Choose $L=13r/4$ for $A\le3$, and $L=5r/2$ otherwise. In both cases
+\[
+ L\ge5,\quad |\beta|<L,\quad L\le13\big|L-|\alpha|\big|,
+ \qquad L(L-|\beta|)\big|L-|\alpha|\big|>n .
+\]
+For the product, if $A\le 9/4$ use $B\le A$; if $9/4<A\le3$
+use $B<2$; if $A>3$ use $B<3/2$.
+
+Set $Q_i=P_{i+1}-\alpha P_i$, and let $M,N_1$ be the maxima of
+$|P_i|/L^i,|Q_i|/L^i$ over $0\le i\le n$. At a $P$ maximum both
+$Q_{i-1}$ and $Q_i$ are available, even at $i=n$. They give
+\[
+                  \big|L-|\alpha|\big|M\le N_1 .
+\]
+If a $Q$ maximum occurred at $i+2\ge2$ then
+$Q_{i+2}=\beta Q_{i+1}+(n-i)P_i$ would imply
+$L(L-|\beta|)N_1\le nM$, a contradiction. Thus $LN_1=|J(x)|$,
+$M\le13|J(x)|/L^2\le|J(x)|$, and
+$n!\le|J(x)|(13r/4)^n$.
+
+Apply this twice in (11) and use $\log(n!)\ge n\log n-n$.
+The $\log n$ terms cancel, leaving
+\[
+ \frac{\log|\Omega|}{9n}
+ \le \frac{10}{9}+\frac43\log(9/2)+2\log(13/4)<5.49 .          \tag{13}
+\]
+The terminal zero is essential for the estimate when $|\alpha|>L$.
+\newpage
+\head{12}{Adding the finite charges}
+Put $q_0=\lfloor\sqrt n\rfloor$. Start with $\tfrac89\log(n!)$
+and subtract upper bounds on the loss
+$\ell_p=v(J(a))+v(J(b))-\tfrac43nt$, weighted by $\log p$.
+Reserve $4/3$ once per prime up to $n/2$. Appendix D bounds the
+total reserve by $0.75n$.
+
+\lbl{Small primes} For $5\le p\le q_0$, (9) gives
+$v(J)\le (1+pt)k/2+f+2/3$, valid also at a unit site.
+Thus $\ell_p\le v(n!)+f+4/3$, since $pk\le n$. This includes
+$p^2=n$. At $2,3$ use twice the factorial valuation. After the
+reserve, the debit divided by $n$ is at most
+\[
+ H(q_0)+\log2+\tfrac12\log3
+       +\sum_{5\le p\le q_0}\frac{\log p}{p(p-1)}
+ < \tfrac12\log n+0.18+1.243+0.3861 .                          \tag{14}
+\]
+Here $H(Y)=\sum_{p\le Y}\log p/(p-1)$; see Appendix D.
+
+\lbl{Larger primes} Now $q_0<p\le n$, so $k<p$ and $f=0$.
+Two units cost nothing. With just one unit, the heat is fixed by
+inertia: a conjugate in the same residue bidisk equals the unit
+contact by its unit Jacobian. If the heat is small then $t\ge1$
+and its contribution covers $v(n!)=k$. If the heat is a unit,
+the other location is the unique small one at that heat by
+Appendix B. Inertia fixes it as well. Its valuation is therefore
+at least one and $\ell_p\le(n/q_0)v(X)$.
+Here one may take the residue-covering field of Appendix A as
+fixed field: automorphisms over it preserve residues, and every
+fixed element lies in that field.
+
+For two small locations with $k=1$, Appendix B gives
+$t\ge2/(p+1)$. Hence $\tfrac43nt\ge2$ covers both losses.
+This last case uses no assumption that the configuration is
+impossible. In particular the reserve is not needed above $n/2$.
+\newpage
+\head{13}{The bounds cross}
+With two small locations and $k\ge2$, (9) gives
+$v(J)\le2k/3+2/3$. For $p\nmid2n+1$, insert (1) to get
+\[
+             \ell_p\le\tfrac43+\frac{8n}{3p(p-1)} .             \tag{15}
+\]
+For the marked primes $p\mid2n+1$ use just $t\ge1/(3p)$,
+giving $\ell_p\le4/3+n/q_0$. Thus even the resonant primes are
+included with a fixed allowance.
+
+After averaging, each of the following costs divided by $n$ is
+less than $0.001$:
+\[
+ \frac{2\log(9/2)+(4/3)\log n}{q_0},\qquad
+ \frac{\log(2n+1)}{q_0},\qquad
+ \frac83\sum_{p>q_0}\frac{\log p}{p(p-1)} .
+\]
+Here the displayed quantities are already divided by $n$.
+The first uses
+$X$ in (12), and the second uses the product of the distinct
+marked primes. For the last sum replace primes by integers and
+use $\int_{q_0}^\infty (\log x)/x^2\,dx$ times
+$(q_0+1)/q_0$. The first two estimates follow already from
+$n<(q_0+1)^2$ and $q_0\ge10^5$.
+
+Since $\log n>23.08$, the left side of (12) is bounded below by
+\[
+ \begin{aligned}
+ &\tfrac7{18}\cdot23.08-\tfrac89-0.18-1.243-0.3861-0.75-0.003\\
+ &\hspace{25mm}=\frac{165737}{30000}>5.52 .
+ \end{aligned}
+\]
+This contradicts (13). There is no minimality hypothesis on $n$.
+The conclusion for $n\ge N$ uses no computed prime witnesses.\done
+
+\lbl{Formal interface} The declaration \texttt{upperHeat} in
+\texttt{L16Combined} is the upper theorem. The formal argument
+uses lower witnesses for the shares $\omega_p$; decreasing a
+share preserves (12). In the top window, for instance, it can set
+the net loss to zero after proving the actual loss nonpositive.
+\newpage
+\head{14}{One finite set for all the primes}
+Work over $\overline{\Q}$ and write $\mathcal B$ for the set of
+points $(a,u)$ having some partner $(b,u)$, $a\ne b$.
+All three coordinates are nonzero by Section~1a. Count each point
+once, not once per partner. Put $B=\#\mathcal B$.
+
+\lbl{Capacity} In degree $m\ge2$ over a field where $1,\ldots,m$
+are units, there are at most $\binom m2$ contact points. On any
+finite set of them the functions $C_{m-1},C_m$ vanish. The span of
+the products $C_iC_j$, $0\le i\le j\le m-2$, contains 1 and is
+stable under multiplication by $x$ and $u$. Indeed,
+\[
+ xC_i C_j=C_{i+1}C_j-iuC_{i-1}C_j-i(i-1)C_{i-2}C_j .
+\]
+Induct on $i$, allowing $j=m-1$ as a zero row. At fixed $i$ the
+display gives the $x$ claim by the preceding $u$ claim. Apply it
+with $j+1$ and expand $xC_{j+1}$ to isolate
+$(j+1)uC_iC_j$ for $j\le m-2$. This proves stability.
+Interpolation separates the points, so their number cannot exceed
+the dimension bound. In particular $\mathcal B$ is finite.
+
+\lbl{A lower bound} If $\mathcal B$ is nonempty then $B>6$.
+The three simultaneous cube-root rotations of
+one pair give six points above one cubed heat. Since $u^3$ is nonreal,
+complex conjugation supplies a point outside this fibre.
+This is the reason a descent ending at remainder three suffices.
+
+\lbl{Reduction} For $p\ge41$ place all points in a common
+$p$-adic algebraic closure. A unit location reduces to a contact
+of $C_h$ since $C_n\equiv x^{kp}C_h$ in residue. Distinct unit
+points remain distinct by the unit Jacobian. Hence there are at
+most $\binom h2$ unit points, interpreted as zero for $h<2$.
+At $h=2$ the derivative forces the reduced location to be zero,
+so the unit count is again zero.
+\newpage
+\head{15}{A descent in the remainder}
+There cannot be two small locations at one heat if either
+\[
+ (k=1\ \text{and}\ p\nmid12h+1)\qquad\text{or}\qquad p>B+2 .
+\]
+The first assertion is the last part of Appendix B. For the second,
+the degree $d$ of a bad location over $\Q$ is at most $B$:
+all its conjugates are among the locations in the same set.
+If the location is small, at least two terms of its minimal
+polynomial have equal minimum valuation. Rational coefficients
+give $v(a)\ge1/d$. Thus two small locations would satisfy
+$v(a-b)>1/(p-2)$, contradicting the unrestricted translation
+estimate of Appendix A. This use of the same $B$ is independent
+of which prime is chosen.
+
+In either case each small point has a unit partner, and distinct
+small points cannot use the same unit partner. Thus $B\le h(h-1)$,
+and $B=0$ if $h\le2$. A first prime giving the first condition
+and $h\le d$ therefore starts a descent. A new prime
+\[
+                    p>\max\{40,d(d-1)+2\}
+\]
+permits us to replace $d$ by any upper bound on $n\bmod p$.
+At $d\le3$ we are done by Section~14. No induction on
+squarefreeness of a smaller polynomial has occurred.
+
+\lbl{Two fixed chains} The initial column is the maximum distance
+to a prime $p$ with $n/2<p\le n$. Each following entry $(c,d)$
+requires a prime $p>c$ with $n\bmod p\le d$.
+\begin{center}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Degree range & Initial & Subsequent requirements\\\midrule
+$720\,752$ to $10^9$ &281 & $(100000,42),(4096,15),(512,6),(40,2)$\\
+$10^9+1$ to $N-1$ &381 & $(145000,22),(4096,9),(74,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows the first prime exceeds $12h+1$. The subsequent
+cutoffs cover every required $d(d-1)+2$; for example
+$381\cdot380+2=144782$ and $9\cdot8+2=74$.
+The primes in different columns need not be the same.
+\newpage
+\head{16}{The short interval and its exceptions}
+From $82$ through $720\,751$ the executable check either finds
+a trail to $d\le3$ verifying each inequality or requires membership
+in a specified list of 77 degrees. The list is a permission to
+use a separate proof, not a permission to omit a degree.
+The following table gives the actual proof routes for this list
+and the small degrees. Degrees zero and one are direct.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Degrees & Spatial identity & Mixed test & Trail to 3\\\midrule
+$2$--$40$ &39&0&0\\
+$41$--$81$ &0&8&33\\
+77 listed degrees &0&29&48\\\midrule
+Total &39&37&81\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lbl{Spatial certificate} At $h<p$ we exhibit a polynomial identity
+\[
+         x+uR(u)+A(x,u)C_h(x,u)+B(x,u)C_{h-1}(x,u)=0
+                  \quad\bmod p .
+\]
+At a contact $C_{h-1}=0$. Thus the location is determined by
+the heat and is zero at heat zero. This holds over any extension.
+In direct tests $h=n<p$; the contact Jacobian is a unit by backwards
+recurrence, so equality in residue forces equality upstairs.
+
+\lbl{Mixed certificate} For the other 37 tests $k=1$, $p\nmid n$
+and $p\nmid12h+1$. Two small points are excluded by Appendix B,
+two units by the low spatial identity and lifting. If only one
+location is a unit, the low identity forces unit heat. The small
+location $b$ has $v(b)\ge1$ by Section~12. In $\Z[u]$ write
+\[
+       (C_n,C_{n-1},C_{n-2})(0,u)=p(G,H,J_0).
+\]
+Taylor expansion from zero in the slope equation gives
+$v(C_{n-1}(0,u))\ge2$, using the third quotient and $p\nmid n$.
+The value equation then gives $v(C_n(0,u))\ge2$.
+But the supplied identity $GU+HV=u^s\bmod p$ makes simultaneous
+vanishing of $\bar G,\bar H$ at a unit impossible. These are
+identities in polynomial rings, not tests at prime-field samples.
+\newpage
+\head{16a}{A test that distinguishes the primes}
+At $n=125$ take $p=109$, $h=16$. The starting obstruction
+$12h+1=193$ is nonzero modulo 109. Here the mixed certificate
+has right side $u$, not 1. That is exactly enough because the
+unit contact already forces nonzero residue heat. The identity
+and the dispatch to degree 125 are in \texttt{D01Low125},
+\texttt{D02Digit125} and \texttt{D03Rescue125}.
+
+Two negative controls help specify the claim:
+\begin{itemize}
+\item At $113$ the lower degree is 12. Both $C_{12}$ and $C_{11}$
+vanish at $(79,0)$ in residue. This violates the required
+zero-heat condition.
+\item At $67$ take a unit $z$ with $z^3=34$. The integers
+$z^i C_i(0,z)$ for $i=124,125$ vanish modulo $67^2$.
+Thus the divided rows have a common nonzero residue root.
+It is important to allow an algebraic extension.
+\end{itemize}
+Neither failure is a counterexample to the theorem. They reject
+particular sufficient certificates. See \texttt{D04Reject} and
+\texttt{D06Mixed}.
+
+\lbl{Checking large identities} Use nonnegative representatives
+and evaluate a two-variable polynomial $F$ at $(T^r,T)$,
+$T=2^s$. The inequalities $F(1,1)<T$ and $F(1,T)<T^r$
+guard against carries and overlap of spatial rows. Multiplying
+the putative quotient by $p$ must give the packed integer exactly,
+and every quotient digit is at most $c$ with $pc<T$.
+Therefore each original coefficient is divisible by $p$.
+A bit mask can suggest the quotient but cannot establish the
+identity on its own. The three-row transfers in the mixed test
+are evaluated by balanced products; equality with the original
+recurrence is proved before use.
+
+All these polynomial proofs use ordinary kernel arithmetic.
+The compiled decisions concern only integer witnesses for the
+remaining intervals.
+\newpage
+\head{17}{Certifying the integer witnesses}
+The engine in \texttt{A00Engine} uses natural numbers and imports
+only \texttt{Init}. It has no external prime table. For each
+integer $x$ in a block retain a divisor $v>1$, initially $x$.
+For each selected $p$ visit its multiples and, while $p\mid v$
+and $p<v$, replace $v$ by $v/p$. A visit leaves a divisor
+satisfying $p\mid v\Rightarrow v\le p$. This property survives
+any later replacement by a divisor.
+
+Every prime through $103600$ is selected: a prime never fails the
+short trial filter. The first index visited from block origin $b$
+is $(p-(b\bmod p))\bmod p$, including zero. If the final divisor
+were composite, its least prime factor would be strictly smaller
+and have square at most $v\le N-1<103601^2$. It was processed,
+a contradiction. Thus each entry is a prime divisor. Nothing
+requires it to be the largest one.
+
+\lbl{Deadlines} An entry equal to $x$ witnesses primality.
+An entry $p>c$ witnesses a divisor above the cutoff. In either case
+record the deadline $x+d$. The scan accepts a positive target $n$
+only if a witness satisfies $x\le n\le x+d$; the initial deadline
+zero cannot qualify. In the second case $n\bmod p=(n-x)\bmod p\le d$.
+In the first, the interval sizes ensure $n<2p$.
+
+\lbl{Partition} The first job checks exactly the 720,670 short-interval
+targets. Five jobs and then 49 jobs check the two fixed chains.
+The latter jobs contain at most $200\,000\,000$ targets each, split
+into blocks of $200\,000$ plus the exact remainder, with 400
+predecessors. Padding can supply witnesses but creates no new targets.
+The two final job lengths in the respective ranges are
+$199\,279\,249$ and $126\,905\,040$.
+
+At $N-1$ the preceding prime is $10\,726\,904\,659$.
+The separate kernel check \texttt{exact381} shows that a distance
+of 381 is necessary and sufficient for this particular prime
+window. This check is not a hypothesis of the proof.
+\newpage
+\head{18}{Assembly and verification}
+The following Lean declarations have no number-field, contact,
+prime-search or polynomial premises. They are in the namespace
+\texttt{CubicHeat.Sieve}; \texttt{UniqueAt} means at most one.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Conclusion for each natural $n$\\\midrule
+\texttt{heat\_squarefree} & $\disc_x P_n(x,q)$ squarefree in $q$\\
+\texttt{normalized\_squarefree} & $D_n$ squarefree in $u$\\
+\texttt{unique\_at} & uniqueness at each $q\in\C$ for $P_n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lbl{Logical implication} \texttt{L16Combined} proves the upper
+range and the finite descent rules. \texttt{J03Assembly} reduces
+the remaining obligations to integer witnesses.
+\texttt{D01Windows} derives them from the engine returning true.
+The proof-only replay ends at \texttt{D02Audit}, before evaluating
+the large Boolean propositions. It permits only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} in the axiom reports.
+
+\lbl{Evaluation} Each of \texttt{NJob00} through \texttt{NJob54}
+supplies one Boolean equality by compiled Lean evaluation.
+\texttt{Z01Assembly} joins these facts at the two internal boundaries
+and at $N$. \texttt{Z02Audit} requires exactly the five middle,
+49 last and 54 combined native dependencies for the corresponding
+intermediate results, and all 55 for the witness package and each
+final theorem. Thus the finite computation trusts the Lean compiler,
+runtime and native toolchain. It is not a kernel-only proof.
+
+\lbl{Conclusion} Sections 14--17 give $B=0$ for $2\le n<N$.
+Section 13 excludes a pair for $n\ge N$. By Section 1a this suffices
+over $\C$, and Section 1 transfers the result to both discriminants.
+This proves the theorem.\done
+
+The appendices give the local estimates used above. The full proof
+terms, including the detailed remainder calculations, are supplied
+as Lean source. The accompanying README distinguishes source checks,
+the proof-only build, the full build and independent controls.
+\newpage
+\head{A}{Local preliminaries}
+In these appendices the norm is nonarchimedean, $|p|=p^{-1}$.
+We work in one algebraic closure of $\Q_p$. For lifting, take a
+subfield $E$ containing $\Q_p$, covering all residues, in which
+$|z|<1$ implies $|z|\le |p|$. For instance the union of the finite
+unramified extensions suffices. Only the residue representatives and
+this gap are needed, not completeness. In \texttt{IntegralOps} the
+field is constructed by enlarging a maximal subfield with the gap:
+for a missing residue adjoin a representative of least polynomial
+degree. A polynomial of lower degree has no root in the residue
+ball; factoring and comparing norms shows evaluation has the
+coefficient maximum norm. Reduction to lower-degree representatives
+then preserves the gap, a contradiction.
+
+\lbl{Integrality} Put $H_i=C_i/i!$. If $|x|>1$ and $|x|\ge|u|$,
+the recurrence gives $|C_i|=|x|^i$ by strict dominance.
+If $|u|>\max(1,|x|)$, maximize $|H_i|$ through $n$. At a maximizing
+index $j\le n-2$, the term $uH_j$ in the equation for $H_{j+2}$
+strictly dominates all the others, impossible. Thus both coordinates
+are integral. Backwards recurrence now bounds all $|H_i|$ through
+$n$ by $|H_{n-2}|$. In particular $|n!|\le |J(x)|\le1$.
+
+\lbl{Translation} Set $d=b-a$. In the translation of $H_{n-1}$
+the linear term is $dH_{n-2}$. If $v(d)>1/(p-1)$ it strictly
+dominates every term $d^jH_{n-1-j}/j!$ with $j\ge2$, since
+$(p-1)v(j!)\le j-1$ by Legendre. Thus $v(d)\le1/(p-1)$.
+The finite descent only uses the weaker bound $1/(p-2)$.
+
+\lbl{Unit sites} For $p\ge5$, factorial extraction gives
+$C_p\equiv x^p$ and the recurrence gives
+$C_{p+i}\equiv x^p C_i$ modulo $p$. Differentiate the polynomial
+identity before evaluation in residue. At a unit location the first
+two low rows vanish and the third cannot vanish by the backwards
+recurrence for $h<p$. Thus $J$ is a unit. The contact Jacobian
+has determinant $\pm J^2/2$, giving unique lifting in a residue bidisk.
+\newpage
+\head{A1}{Reaching the three-column scale}
+Suppose $p\ge41$, $1\le k<p$, and both locations are small.
+Put $\eta=|p|^{1/(3p)}$, $\pi^3=p$, $Y=x^p/\pi^2$, $V=-u^p/\pi$.
+We explain the reduction implemented in \texttt{Applications}.
+The details of the polynomial estimates, including ties in norm,
+are part of the accompanying formal proof.
+
+\lbl{Rescaling} Multiply the digit extraction of Appendix C by
+$r^k$ with $r,rY,r^2V$ integral. The high polynomial then has
+arguments $rY,r^2V$ and cubic coefficient $r^3/3$; the next band
+carries $r\pi$. If $|Y|>\max(1,|V|^{1/2})$, use $r=1/Y$.
+The high leading row reduces to 1. The low value and slope then
+both have norm at most $|\pi|$. A residue contact of degree $h<p$
+has invertible Jacobian. Its location in residue is zero; choose
+representatives $0,w$ in $E$. Their residuals cost at most $|p|$
+in norm. Taylor comparison bounds $|x|$ by
+$\max(|p|,|\pi|)$, contradicting $|x|>\eta^2$. Consequently
+\[
+             |x|\le\eta^2\quad\text{or}\quad |x|^2\le\eta^3|u|.
+\]
+
+\lbl{Intermediate heat} If $\eta<|u|<1$, take $r^2V=1$.
+The high value and slope cannot both reduce to zero: the reduction
+is the quadratic exponential family, with simple roots for $k<p$
+by its two-term recursion. Elimination in the first two bands
+bounds their low value--slope determinant by $|r\pi|<\eta^p$.
+Indeed $|p|\le |r\pi|^2$, so the discarded rows cost at most
+$|r\pi|^2$ even before dividing by the larger multiplier.
+The spatial estimate gives $|a|,|b|\le|u|^2$.
+Sort the indices $h,h+p$ modulo 3. From the low factorial terms
+the minor for residues $(0,1)$ is a unit; for $(1,2)$ it has
+norm $|u|$; for $(0,2)$ its spatial divided difference is a unit.
+In the last case $|a-b|\le\eta^p$ contradicts Appendix A.
+Thus after the unit case of Appendix B we have
+$|u|\le\eta$, $|a|,|b|\le\eta^2$, precisely the initial bounds
+of Section~2.
+\newpage
+\head{B}{Excluding unit heat}
+We detail the local reduction for two small sites, $p\ge41$ and
+$1\le k<p$. The supporting polynomial identities and all truncation
+estimates in this appendix are proved in \texttt{Z29Exclusion},
+\texttt{K01Conclusion} and \texttt{L16Combined}. For $|u|=1$ write
+$u=w+T^2$ with $w$ a unit of $E$ having the same residue. Put
+$s=\max(|a|,|b|,|T|)$ and $D^2=p$.
+Here $O(j)$ means norm at most $s^j$, without an implicit constant.
+The translation bound gives $|D|\le|a-b|^{20}$, so $p=O(40)$.
+
+\lbl{Columns} Let $F,G$ have jets at $(0,w)$ given by the coefficients
+of indices $h-i,h+p-i$ respectively in $\exp(wz^2/2+z^3/3)$,
+where $i$ is the jet index. Use zero for negative indices.
+The $d$th row at $(x,w+T^2)$ is evaluated by
+\[
+       \sum_{i,j<p} J_{d+i+2j}\frac{x^i T^{2j}}{i!\,2^j j!}.
+\]
+This is the low digit expansion with the common factor $h!$
+removed. Each column satisfies
+$J_{i+3}=(h-i)J_i-wJ_{i+2}+O(40)$.
+The first three jets are independent as a pair of columns in
+residue: a vanishing combination propagates forward, the row at
+$h+p$ isolates the second column, and the row at $h$ the first.
+
+Write $X=x^p/D$, $U=-u^p$ and let $A_j$ be the degree $j$ Appell
+polynomial at $(X,U)$ with cubic coefficient $D/3$.
+The first two bands of Appendix C give, at both sites, in rows 0,1,
+\[
+     |P F + D Q G|\le |D|^2,\qquad P=A_k,\quad Q=-kA_{k-1}.
+\]
+Indeed use $r=\pi^2/D$ in the rescaling of Appendix A1.
+The reduction is quadratic and $P,Q$ cannot both be small.
+Thus the determinant $FG'-GF'$ has norm at most $|D|$.
+\newpage
+\head{B1}{Reflection before division}
+The determinant and its divided difference are small, since
+$|D|\le |a-b|^{20}$. At the origin in residue the minors of rows
+$(0,1)$ and $(0,2)$ therefore vanish. Independence forces both
+constant jets to vanish in residue and the $(1,2)$ minor to be a
+unit. The constant jets are then $O(40)$ by the gap in $E$.
+Expansion of the determinant, divided by its leading unit, gives
+\[
+             (x^2-T^2)/2-wx^3/3=O(4).
+\]
+The divided difference first gives $a+b=O(2)$. Hence
+$|T|=|a|=|b|=|a-b|=s$; choose the sign so $a=T+O(2)$,
+$b=-T+O(2)$. Dividing again with the known gap gives
+$a+b=-(2w/3)ab+O(3)$.
+
+The first column slope has norm at least $s$ by the unit minor and
+the gap for its jets. The slope equation forces $P=O(9)$ and
+$Q$ a unit. Call an element near if it differs from an integral
+member of $E$ by $O(9)$. Simplicity of the quadratic row at $D=0$
+makes both $X_a,X_b$ near: their residuals at the corresponding
+fixed representatives are small and the slope is a unit.
+Here $U$ is near $-w^p$ by the binomial expansion.
+Moreover $s^p\le |D|$ and
+\[
+               (X_a+X_b)/D=(-2w/3)^p X_aX_b+O(9).
+\]
+The mixed terms have norm at most $|p|s^p$ before division by
+$D^2=p$; the pure error costs at most $s^{3p}$.
+
+Compare $(X_a,U,D)$ with $(-X_b,U,-D)$ before dividing.
+Their differences divided by $D$ are near, so the same holds for
+the differences of each $A_j$ divided by $D$, by recurrence.
+Since $P/(DQ)$ is unchanged by simultaneous reflection, the sum
+of the original two ratios is near. Subtract a common half-centre
+in $E$ and change the basis of columns accordingly. If the first
+slope is small, both shifted ratios have norm greater than one;
+invert both and exchange the columns. Their sum still lies in $O(9)$.
+\newpage
+\head{B2}{The even coefficients}
+Normalize the oriented columns by units so $J_1(F)=J_2(G)=1$,
+$J_1(G)=O(40)$. In this basis $G+RF$ and $G+SF$ vanish
+with their slopes to $O(9)$ at the two sites, with $R+S=O(9)$.
+The second-order coefficient of the ratio is $J_2(F)+2w/3$;
+the sum makes it small and hence $O(40)$. Put
+\[
+           A=108h-8w^3+9,\qquad B=-4A-117.
+\]
+For the two signs of $T$, the trial location and ratio are
+\[
+ \begin{aligned}
+ x_0(T)&=T+wT^2/3+w^2T^3/36,\\
+ R_0(T)&=-T+w^2T^3/12+AT^4/540\\
+ &\quad +w(168-25w^3)T^5/4320+w^2BT^6/11340 .
+ \end{aligned}
+\]
+Substitution in the jet recursion gives value error $O(8)$ and
+slope error $O(4)$. For clarity, the trial location is only needed
+to order four. If its error is $O(i)$, the value equation uses
+stationarity and $|F|=s$ to give ratio error $O(2i-1)$ for
+$i=2,3,4$. The slope equation, with unit curvature, then improves
+the location first to $O(3)$ and then $O(4)$. Thus the two ratios
+agree with the trials to $O(7)$. Adding them yields
+\[
+                  T^4(21A+T^2w^2 B)=O(7).
+\]
+As $|T|=s$, $A=O(2)$ and in fact $A=O(40)$ since $A\in E$.
+It follows that $117w^2=O(1)$, impossible for $p\ge41$ at unit
+heat. This proves the unit exclusion.
+
+The finite substitutions, including the signs before the two
+ratios are added, can be inspected under \texttt{trial} and
+\texttt{predict} in \texttt{Z29Exclusion}. In particular the
+coefficient left at order six is $-13w^2/1260$ in one ratio;
+the fourth-order cancellation alone is insufficient.
+\newpage
+\head{B3}{The first block at small heat}
+Now $k=1$ and $|u|<1$. Take $w=0$, $T^2=u$, and the same
+definition of $s$. By Appendix A1 the two spatial norms are at
+most $\eta^2$ and $|u|\le\eta$. Work with $\pi^3=p$.
+This time there are exactly two bands. For $d=0,1$ the rows satisfy
+\[
+       |(x^p/\pi^2) F_d-\pi G_d|\le|\pi|^2 .
+\]
+Their determinant has norm at most $|\pi|$ since the entries are
+integral and the second multiplier is $\pi$. The gap gives
+$|\pi|\le|a-b|^{13}$. The determinant and divided difference
+argument of B1 applies with $w=0$, so the sites lie on opposite
+branches and $|a|=|b|=|T|=|a-b|=s$. The slope bound is at
+least $s$ for the first column. Hence
+\[
+        s^{p+1}\le |p|,\qquad t\ge2/(p+1).
+\]
+This proves the estimate used in Section~12 without any condition
+on $h$.
+
+\lbl{Stronger assertion for the descent} To obtain the exclusion
+used in Section~15 retain the ratios $-x^p/p$ in the two equations.
+Since $a+b=O(2)$, the binomial estimate and $s^{p+1}\le |p|$ give
+\[
+                 -(a^p+b^p)/p=O(9).
+\]
+Indeed the pure term is bounded by $s^{2p}/|p|\le s^{p-1}$,
+and the mixed terms by $s^p$. After division by $\pi$ the two
+column equations have error at most $|\pi|\le s^9$.
+Thus the same orientation and trial calculation of B2 applies.
+With $w=0$ the fourth-order term of the sum is
+$(12h+1)T^4/30$. It cannot be $O(7)$ if $p\nmid12h+1$.
+This proves the first-block exclusion under precisely the additional
+hypothesis used in the descent.\done
+\newpage
+\head{C}{Deriving the divided columns}
+We supply the finite digit proof used in \texttt{IntegralOps} and
+\texttt{ValuationOne}. For a triple $a=(i,j,l)$ put
+\[
+ w(a)=i+2j+3l,\quad F(a)=i!\,2^j j!\,3^l l!,\quad m(a)=x^iu^j.
+\]
+The ordinary derivative of order $d$ at degree $n$ is the sum of
+$n!m(a)/F(a)$ over $w(a)+d=n$. Split each index uniquely into
+$a+pz$, with the three digits of $a$ less than $p$ and $z=(A,B,C)$.
+Then $w(a)+d=h+tp$, $w(z)=k-t$. The letter $t$ here denotes
+a band, not the heat valuation. Since $k<p$, stripping the complete
+factorial blocks and using Wilson and Fermat gives
+\[
+ \frac{(kp+h)!}{F(a+pz)}=(-p)^{t+B+2C}g,\qquad
+        g\equiv\frac{k!h!}{F(a)F(z)}\pmod p ,
+\]
+with $g$ a unit. Thus after scaling by $\pi^{-2k}$ the exact term
+is $(-\pi)^t m(a)Y^A V^B g$. For integral $Y,V$, bands $t\ge3$
+cost $O_{3p}$; replacing $g$ by its displayed representative costs
+the same. Summing the high digits gives the $t$th derivative of
+$C_k$ multiplied by the low sum $h!\sum m(a)/F(a)$ and
+$(-\pi)^t$. Empty bands contribute zero. With the multiplier $r^k$
+of Appendix A1 the high coordinates become $rY,r^2V$, the cubic
+term acquires $r^3$, and the low power becomes $(-r\pi)^t$.
+All estimates follow termwise in the ultrametric norm.
+
+The three low sums with their powers of $-\pi$ are independent of
+$k$. Calibrate at $k=0,1,2$ using the rows
+\[
+            (1,0,0),\quad(Y,1,0),\quad(Y^2+V,2Y,2).
+\]
+This triangular matrix has unit determinant. Solving recovers
+$M_0,\pi M_1,\pi^2 M_2$ to $O_{3p}$, proving (2) for each
+of the three jets separately. No differentiation of a remainder
+or choice of a nonzero contact minor is involved.
+\newpage
+\head{C1}{Integrality before specialization}
+Calibration at a small point does not by itself prove integrality
+of the polynomial columns. Fix the low digits and a derivative index.
+At $k=1$ the band-zero pure spatial coefficient agrees modulo $p$
+with the coefficient in the degree-$h$ row, and the other band
+is divisible by $p$. This proves the first divided column claim.
+
+For $k=2$ the possible high weights are $2,1,0$ in bands $0,1,2$.
+Band two is divisible by $p^2$. In band one the single high
+spatial digit has coefficient congruent to twice the corresponding
+$k=1$ coefficient modulo $p^2$, by the stripped formula of
+Appendix C. It cancels against $-2x^p\mathbf c_{h+p}$.
+The pure heat high digit of band zero has coefficient congruent
+to $-p$ times the low coefficient modulo $p^2$; this explains
+the plus sign of $pu^p$ in $M_2$.
+
+The remaining pure spatial term needs one more digit. Write
+\[
+ D_j(H)=\frac{(jp+H)!}{F(a+p(j,0,0))},\qquad
+ S(H)=D_2(H)-2D_1(H)+D_0(H).
+\]
+For a band-zero term $i\le h$. At $H=i$ the three fractions
+coincide. The step to $H+1$ multiplies each by $H+1+jp$, giving
+\[
+ S(H+1)=(H+1+2p)S(H)+2p\{D_1(H)-D_0(H)\}.
+\]
+Since $D_1-D_0$ stays divisible by $p$, $p^2$ divides $S(h)$.
+This proves integrality coefficient by coefficient, for value,
+slope and curvature.
+
+\lbl{Relation to the columns of Appendix B} With $d$ fixed, the
+first and second low sums, divided by $h!$, are precisely the low
+rows of indices $h,h+p$ restricted to digits below $p$. Expanding
+the heat about $w$ gives the rectangular sum there. Terms of heat
+degree at least $p$ are excluded before translation; the row index
+is below $2p$. This keeps all denominators in the expansion units.
+\newpage
+\head{D}{Elementary prime bounds}
+Put $\psi(Y)=\sum_{p^j\le Y,\ j\ge1}\log p$ and
+$H(Y)=\sum_{p\le Y}\log p/(p-1)$. For real $Y\ge100000$ we use
+\[
+              \psi(Y)<1.12Y,\qquad H(Y)\le\log Y+0.18.           \tag{16}
+\]
+Here are proofs to avoid reliance on any tabulated prime interval.
+Write $\mathcal L(z)=\log(\lfloor z\rfloor!)$. Consider
+\[
+ \mathcal L(Y)-\mathcal L(Y/2)-\mathcal L(Y/3)-\mathcal L(Y/5)
+                        +\mathcal L(Y/30).
+\]
+By Legendre this weights each prime power by $\log p$ times
+$g(Y/p^j)$ with
+$g(z)=\lfloor z\rfloor-\lfloor z/2\rfloor-\lfloor z/3\rfloor
+-\lfloor z/5\rfloor+\lfloor z/30\rfloor$. The function has period
+30 and its successive unit intervals starting at zero give
+\texttt{011111011101011001010001000001}.
+Thus the combination dominates $\psi(Y)-\psi(Y/6)$.
+
+For $0<z\le Y$, $Y\ge1$, the integral comparison for $\log$
+gives $|\mathcal L(z)-(z\log z-z)|\le1+\log Y$, also for $z<1$.
+Iterate down to arguments below one. With
+$c=(\log2)/2+(\log3)/3+(\log5)/5-(\log30)/30$ this yields
+\[
+ \psi(Y)\le\tfrac65cY+5(1+\log Y)(1+\log Y/\log6).
+\]
+Here $6c/5<1.106$ and the error divided by $Y$ is decreasing
+from below $0.006$ at $10^5$. Also $\psi(z)\le3z$ for all $z\ge1$:
+round up to a power of two and telescope, using
+$\psi(2m)-\psi(m)\le\log\binom{2m}{m}\le 2m\log 2$.
+
+By Legendre, $\sum_{p^j\le Y}\log p/p^j\le(\mathcal L(Y)+\psi(Y))/Y$.
+To pass to $H(Y)$ the missing powers for $p\le\sqrt Y$ cost
+at most $2\psi(\sqrt Y)/Y\le6/316$. Those for $p>\sqrt Y$
+cost at most $(317/316)(1+\log316)/316$ by integral comparison. Together these cost less than $0.042$. Adding
+$0.12+(1+\log Y)/Y$ proves (16).
+
+For (14) put $f(x)=(\log x+7/5)/(2x)$. For $x\ge7$,
+$\log x/(x(x-1))\le f(x-2)-f(x)$ by
+$\log(x/(x-2))\le2/(x-2)$ and $x/(x-2)\le7/5$.
+Summing over odd integers gives the bound
+$\log(5)/20+f(5)<0.3861$. Finally the reserve costs at most
+$\tfrac43\psi(n/2)\le0.75n$.
+\newpage
+\head{E}{Research history and attribution}
+\lbl{How the question arose} My November 2025 notes asked how
+zeros move under deformation. The January 2026 work compared
+smoothing operations numerically. Those records motivate the
+question; they do not prove a statement about these polynomials.
+The July calculations treated splitting at a cluster and the
+discriminant of a single cluster. The notes dated 3 August,
+committed 13 August, identified the cubic model at cancellation
+of the leading quadratic coefficient. The polynomial family
+itself appears in \src{R} and \src{HA}.
+
+The present question is different from counting contacts in one
+cluster. Can two different spatial clusters collide at exactly the
+same complex heat? Real-heat uniqueness \src{3} does not decide
+this. Separation after a small quartic perturbation \src{5} does
+not give separation at perturbation zero. Eventual squarefreeness
+\src{7} does not exclude a finite exceptional set. Here the
+six-case local bound, the two-direction derivative estimate and
+a certified descent together remove the degree restriction.
+
+\lbl{Use of earlier work} We use the real-heat exclusion and the
+complex multiplicity proof from our earlier papers. The general
+heat-multiplicity formula also occurs in \src{K}, \src{S} and
+\src{J}. Koide and Schubr were compared in paper five; Jin
+was identified in a later comparison. The equal-block congruences
+of \src{Ka} are relevant to the earlier method in \src{7}. The
+finite digit and block proofs here do not invoke them. These
+comparisons do not assert influence or priority in either direction.
+The companion provenance record gives the dated evidence.
+
+\lbl{Contributions} Martin Ollett initiated the research programme,
+set the questions and directed the investigation. OpenAI Codex
+\src{AI} contributed to the derivation of the local estimates,
+the product-formula argument and the finite descent. Codex also
+developed Lean proofs, implemented the arithmetic checks and helped
+draft the manuscript.
+
+Separate AI-assisted reviews by ChatGPT and Dot tested the arguments,
+formal statements and computations. These were not human peer review
+or an independent second execution of all 55 compiled jobs.
+\newpage
+\linespread{1.23}\selectfont\setlength{\parskip}{6pt}
+\head{F}{References and proof index}
+\refrow{AI}{OpenAI, \href{https://openai.com/codex/}{\emph{Codex}}. AI system used in the mathematical and computational work for this paper, December 2026. See Appendix E for contributions.}
+\refrow{3}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/bcad5c0b82e905d6720524f285744d4e4150c7cb/editions/03-appell-powers.tex}{Paper three: real heat and Appell powers}, in \emph{Cubic Jensen Collisions}.}
+\refrow{5}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/bcad5c0b82e905d6720524f285744d4e4150c7cb/editions/05-quartic-separation.tex}{Paper five: quartic separation}, including the Q1 multiplicity proof.}
+\refrow{7}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/bcad5c0b82e905d6720524f285744d4e4150c7cb/eventual-squarefreeness/paper-seven.tex}{Eventual squarefreeness of the cubic heat discriminant}, paper seven, with research chronology.}
+\refrow{HA}{G. Hern\'andez-del-Valle, \href{https://arxiv.org/pdf/2608.19434\#page=9}{Heat--Airy Transport of Differential Operators and Moving Boundaries}, Theorem 3.3, with \textit{t} = \textit{u} and \textit{s} equal to minus one.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1\#page=37}{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}, Appendix A, (69).}
+\refrow{K}{A. Koide, \href{https://doi.org/10.6084/m9.figshare.35231329.v1}{Discriminants, Fisher Information, and Edge Collapse in Polynomial Heat Flow}, version 1, \S\S2.1--2.2; see also the Airy rows in (6.7).}
+\refrow{Ka}{A. Kallat, \href{https://arxiv.org/pdf/2610.15849\#page=15}{Universal Shift Congruences for Weighted Permutation Sequences}, Theorem 1 and Lemmas 41--42.}
+\refrow{R}{N. Raza, U. Zainab, S. Araci and A. Esi, \href{https://doi.org/10.1186/s13662-020-03102-0}{Identities involving 3-variable Hermite polynomials arising from umbral method}, equation (12).}
+\refrow{S}{S. Schubr, \href{https://doi.org/10.5281/zenodo.25323219}{Collinear collision times characterize Hermite polynomials}, second edition, Lemma 3.1, (3.1).}
+\ruleline
+\lbl{Proof index} The following are compilation units, not separate
+mathematical assumptions. Search the source files by declaration;
+\texttt{units.txt} also gives the correspondence to the original modules.
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean source units\\\midrule
+Multiplicity & \texttt{Discriminant}, \texttt{Persist}, \texttt{Q1}\\
+Local estimates & \texttt{IntegralOps}, \texttt{ValuationOne},\\
+ & \texttt{Applications}, \texttt{Z29Exclusion}\\
+Derivative and product bounds & \texttt{Arch13}, \texttt{G06Bridge}, \texttt{K01Conclusion}\\
+Axes and finite descent & \texttt{L16Combined}\\
+Polynomial certificates & \texttt{A01Guard} through \texttt{ZZAudit}\\
+Sieve soundness & \texttt{A00Engine} through \texttt{D02Audit}\\
+Decisions and assembly & \texttt{NJob00}--\texttt{54}, \texttt{Z01Assembly}, \texttt{Z02Audit}\\
+\bottomrule
+\end{tabular}
+\label{end}
+\end{document}

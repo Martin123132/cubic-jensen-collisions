@@ -17,4 +17,6 @@ wild-cubic-traces/** -text
 wild-cubic-traces/*.pdf binary
 eventual-squarefreeness/** -text
 eventual-squarefreeness/*.pdf binary
+all-degree-squarefreeness/** -text
+all-degree-squarefreeness/*.pdf binary
 archives/*.zip binary

@@ -2,18 +2,18 @@
 
 **Martin Ollett**
 
-Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · [Research history and attribution for paper 7](eventual-squarefreeness/PROVENANCE.md)
+Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · Research history and attribution: [paper 7](eventual-squarefreeness/PROVENANCE.md) · [paper 8](all-degree-squarefreeness/PROVENANCE.md)
 
-Seven research drafts for independent review, organised into two series:
+Eight research drafts for independent review, organised into two series:
 
-- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5 and 7). Which roots collide, and can two different pairs collide at the same complex heat? [Read paper 7](eventual-squarefreeness/paper-seven.pdf).
+- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5, 7 and 8). Which roots collide, and can two different pairs collide at the same complex heat? [Read paper 8](all-degree-squarefreeness/paper-eight.pdf).
 - [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](editions/06-cubic-traces.pdf).
 
 ## Part I: Polynomial Collisions and Heat Flow
 
 Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in 2025. His heat-flow project recorded [local Hermite splitting in July 2026](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3) and [the cubic model and $D^{-4/3}$ correction in August](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/7). The December papers develop that calculation into a uniform finite-degree result and study collisions of the model itself.
 
-**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Paper 7 includes these distinctions in RC1. The reviewed versions, page numbers and verification packages remain available below.
+**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Papers 7 and 8 include these distinctions in their own provenance records. The reviewed versions, page numbers and verification packages remain available below.
 
 | Paper | Reading version | Reviewed version | Check |
 | --- | --- | --- | --- |
@@ -23,6 +23,22 @@ Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in
 | **4. Packing double roots of cubic Appell polynomials** · RC1 | [PDF, 6 pages](editions/04-packing.pdf) · [TeX](editions/04-packing.tex) · [Attribution](ATTRIBUTION.md#4-contact-packing) | [PDF](contact-packing/Packing-double-roots.pdf) · [TeX](contact-packing/Packing-double-roots.tex) | [Lean theorem](contact-packing/formal/TheoremA.lean) · [Proof map](contact-packing/formal/PROOF.md) · [Verification](contact-packing/README.md#replay-the-formal-proof) |
 | **5. Quartic separation and triple contacts of cubic Appell polynomials** · RC4 | [PDF, 8 pages](editions/05-quartic-separation.pdf) · [TeX](editions/05-quartic-separation.tex) · [Attribution](ATTRIBUTION.md#5-quartic-separation) | [PDF](quartic-separation/Quartic-separation.pdf) · [TeX](quartic-separation/Quartic-separation.tex) · [Provenance](quartic-separation/PROVENANCE.md) | [Lean statements](quartic-separation/FORMAL-SCOPE.md) · [Verification](quartic-separation/README.md#rebuild-the-lean-proof) · [Exact checks](quartic-separation/README.md#check-the-payload) |
 | **7. Eventual squarefreeness of the cubic heat discriminant** · RC1 | [PDF, 18 pages](eventual-squarefreeness/paper-seven.pdf) · [TeX](eventual-squarefreeness/paper-seven.tex) · [Provenance](eventual-squarefreeness/PROVENANCE.md) | [Original RC1 ZIP](archives/eventual-squarefreeness-RC1.zip) | [Referee guide](eventual-squarefreeness/README.md#guide-for-the-referee) · [Verification](eventual-squarefreeness/README.md#reproduce-the-checks) |
+| **8. Squarefreeness of the cubic heat discriminant in all degrees** · RC2 | [PDF, 34 pages](all-degree-squarefreeness/paper-eight.pdf) · [TeX](all-degree-squarefreeness/paper-eight.tex) · [Provenance](all-degree-squarefreeness/PROVENANCE.md) | [Original RC2 ZIP](archives/all-degree-squarefreeness-RC2.zip) | [Lean theorems](all-degree-squarefreeness/formal/Z01Assembly.lean) · [Axiom audit](all-degree-squarefreeness/formal/Z02Audit.lean) · [Replay instructions](all-degree-squarefreeness/README.md#replay-from-an-unpacked-copy) |
+
+### Squarefreeness in all degrees RC2
+
+[Paper 8](all-degree-squarefreeness/paper-eight.pdf) removes the degree restriction in paper 7. For **every natural degree and every complex heat**, the cubic Appell polynomial has at most one multiple root. When present, it is exactly double. Equivalently, the discriminant in the heat variable is squarefree. This does not assert squarefreeness after an arbitrary change of time.
+
+The [Lean proof](all-degree-squarefreeness/formal/) has no outstanding mathematical hypotheses. From degree 10,726,905,041 onwards it needs no compiled decisions. The finite range uses **55 compiled Boolean decisions** via `native_decide`, so the full verification trusts compiled evaluation and is not kernel-only. The [replay guide](all-degree-squarefreeness/README.md) separates these checks from the ordinary proof and the independent arithmetic controls.
+
+Quick checks from the repository root, using Python 3.13 and the standard library:
+
+```sh
+python -B all-degree-squarefreeness/formal/replay.py --check-only
+python -B all-degree-squarefreeness/formal/check_paper.py
+```
+
+These commands check the package and selected arithmetic, not the full Lean build. The [sealed review ZIP](archives/all-degree-squarefreeness-RC2.zip) preserves the original labels and has SHA-256 `a6400915d174faa8d4aba9f7d6ecb7948583eac7318b8b8b722c37a5a55b48b5`.
 
 ### Eventual squarefreeness RC1: the unperturbed family
 
@@ -164,6 +180,8 @@ Martin Ollett. [Quartic separation and triple contacts of cubic Appell polynomia
 Martin Ollett. [The precision of cubic trace forms in a wild Eisenstein family](wild-cubic-traces/Cubic-trace-precision.pdf). Research draft RC1, 21 December 2026.
 
 Martin Ollett. [Eventual squarefreeness of the cubic heat discriminant](eventual-squarefreeness/paper-seven.pdf). Research draft RC1, 23 December 2026.
+
+Martin Ollett. [Squarefreeness of the cubic heat discriminant in all degrees](all-degree-squarefreeness/paper-eight.pdf). Research draft RC2, 24 December 2026.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # Contributions and responsibility
 
-Martin Ollett is the author of all seven papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. The records for [papers 1–6](ATTRIBUTION.md) and [paper 7](eventual-squarefreeness/PROVENANCE.md) distinguish sources used in the proofs from equivalent results identified in review.
+Martin Ollett is the author of all eight papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. The records for [papers 1–6](ATTRIBUTION.md), [paper 7](eventual-squarefreeness/PROVENANCE.md) and [paper 8](all-degree-squarefreeness/PROVENANCE.md) distinguish sources used in the proofs from equivalent results identified in review.
 
 ## Cubic Jensen limits, Revision 3
 
@@ -35,3 +35,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## Eventual squarefreeness, RC1
 
 **Martin Ollett** initiated and directed the investigation and is the human author responsible for the claims. **OpenAI Codex** developed the argument, computations and manuscript with him. AI-assisted review checked the proof, research chronology and arithmetic tests. This is not external human peer review. The [written proofs](eventual-squarefreeness/paper-seven.pdf) and [finite verification suites](eventual-squarefreeness/README.md) are distinct from the Lean proofs for earlier papers.
+
+## Squarefreeness in all degrees, RC2
+
+**Martin Ollett** initiated and directed the programme, set the questions and is the human author responsible for the claims. **OpenAI Codex** contributed to the local estimates, product-formula argument and finite descent, developed Lean proofs, implemented the arithmetic checks and helped draft the manuscript. **ChatGPT** and **Dot** assisted with review of the arguments, formal statements and computations. These checks are not human peer review or an independent second run of all 55 compiled decisions. See [Appendix E and reference AI](all-degree-squarefreeness/paper-eight.pdf#page=33), [provenance](all-degree-squarefreeness/PROVENANCE.md) and the [verification boundary](all-degree-squarefreeness/README.md#what-is-checked-where).
