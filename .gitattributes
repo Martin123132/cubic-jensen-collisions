@@ -23,4 +23,6 @@ recovery-thresholds/** -text
 recovery-thresholds/*.pdf binary
 sextic-recovery/** -text
 sextic-recovery/*.pdf binary
+sextic-stability/** -text
+sextic-stability/*.pdf binary
 archives/*.zip binary

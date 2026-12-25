@@ -1,0 +1,575 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\DeclareMathSizes{10.95}{12}{8}{6}
+\definecolor{ink}{RGB}{7,79,73}
+\definecolor{grey}{RGB}{61,77,87}
+\definecolor{light}{RGB}{123,170,156}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={The sharp stability jump for sextic heat records},
+ pdfsubject={Paper eleven, private release candidate RC1. Mathematical and computational contributions by OpenAI Codex.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\small\color{grey}M. Ollett\quad / \quad Polynomial heat flow}
+\fancyhead[R]{\small\color{ink}Sextic stability}
+\fancyfoot[L]{\small\color{grey}Private research draft\quad / \quad RC1\quad / \quad 25 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}\raggedbottom\linespread{1.11}
+\newcommand{\hd}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\barline}{\par\noindent{\color{light}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\dd}{\partial}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallskip}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par{\raggedright\noindent\hangindent=26pt\hypertarget{bib#1}{\makebox[26pt][l]{\color{ink}\textbf{[#1]}}}#2\par}}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{The sharp stability jump for sextic heat records}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS\quad / \quad PAPER ELEVEN\quad / \quad RC1}\par
+{\LARGE\bfseries The sharp stability jump for\\[3pt] sextic heat records\par}
+{\large Martin Ollett\par}
+{\small\color{ink}Mathematical and computational contributions by OpenAI Codex \src{AI}\par}
+\barline
+
+Ten coefficients of the heat discriminant determine a real centred monic
+sextic up to reflection \src{10}. What does the eleventh buy?
+We prove that it raises the optimal uniform inverse H\"older exponent
+from $\mathbf{1/9}$ to $\mathbf{1/5}$. Even the full record buys no further
+improvement. Both obstructions persist among sextics with six distinct
+real roots.
+
+\lab{The observation} For $P=x^6+b_2x^4+\cdots+b_6$ over $\R$ or $\C$,
+write $H_u=\exp(u\partial_x^2/2)$ and
+\[
+ R_P(u)=\frac{\disc_x(H_uP)}{-4031078400000}
+       =u^{15}+\sum_{i=1}^{15}c_i(P)u^{15-i}.
+\]
+Use the coefficient sup norm and a single choice of reflection:
+\[
+ D(P,Q)=\min_{\sigma=\pm1}\|P(x)-Q(\sigma x)\|_\infty,\qquad
+ \eta_L(P,Q)=\max_{1\le i\le L}|c_i(P)-c_i(Q)|.
+\]
+A measurement is one coefficient, not an individually tracked collision
+time. Set $\eta_0=0$.
+
+\lab{Theorem A} For $0\le L\le15$ and $\alpha>0$, consider the assertion
+that for every finite $M$ there is a constant $K_M>0$ such that
+\[
+ \boxed{\ D(P,Q)\le K_M\,\eta_L(P,Q)^\alpha\ }
+ \quad\text{whenever}\quad \|P\|_\infty,\|Q\|_\infty\le M.
+\]
+The table gives the largest admissible exponent. Each endpoint is
+attained; all smaller positive exponents work. A dash means none works.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Input class & $L\le9$ & $L=10$ & $L=11$ & $12\le L\le15$\\
+\midrule
+Real sextics & -- & $1/9$ & $1/5$ & $1/5$\\
+Six distinct real roots & -- & $1/9$ & $1/5$ & $1/5$\\
+Complex sextics & -- & -- & -- & $1/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The real conclusion holds for every intermediate class containing all
+sextics with six distinct real roots. Both inputs may vary. The estimates
+are uniform, but do not specify numerical values of $K_M$.
+
+\clearpage
+\hd{2}{Exact recovery and stability}
+\lab{Two different thresholds} Reflection preserves the discriminant
+because it changes every root difference by a sign. Paper ten \src{10},
+Theorems A and B, gives the shortest identifying prefixes and describes
+the nontrivial complex matches through ten. Its real counterexample
+through nine has six simple real roots. Its exceptional complex pair
+agrees through eleven. These pairs prove the negative entries of
+Theorem A: zero output error cannot control a positive input distance.
+
+If two fits are each within $\varepsilon$ of the same measured prefix,
+their distance is at most $K_M(2\varepsilon)^\alpha$. At the real threshold,
+reducing this bound by a factor of ten costs nine more decimal digits
+of precision in ten measurements, but only five in eleven.
+
+Identification alone gives no sharp power of the error.
+In particular, a bound relative to a \emph{fixed} source would miss the
+difficulty here. Two sources may move towards the same limiting point,
+with some of their differences cancelling to much higher order than
+either source's displacement.
+
+\lab{An earlier ceiling} Jin \src{J}, Theorem 5.15 and Section 5.6,
+constructs a sextic pair with source distance of order eight and full
+coefficient discrepancy of order thirty-six in a common parameter.
+Consequently a full-record estimate requires $\alpha\le 8/36=2/9$.
+This is an obstruction, not an endpoint estimate. We obtain the stricter
+ceiling $1/5$ and prove that it is attained. The still smaller exponent
+$1/9$ concerns the ten-coefficient projection, not the full record.
+
+\lab{Where the jump occurs} We argue by contradiction at the proposed
+endpoints. After taking out heat translation and a common spatial scale,
+the two limiting sources either give paper ten's exceptional configuration
+or have identical reflection invariants. The exceptional configuration
+is excluded over $\C$ using row twelve. In the second case the first
+ten rows have just one possible direction of first-order failure.
+It occurs at a source of the form $x^6+144cx$, $c\ne0$, on the
+normalised slice.
+
+At that point one must compare the two endpoints about their
+\emph{moving midpoint}. The eleventh divided difference has a nonzero
+quadratic term in the half-gap. This forces extra smallness of the common
+spatial scale. Row nine can then detect a mismatch that the first ten
+measurements alone detect only at a finer precision. Sections 3--7 prove
+the bounds. Section 8 gives two polynomial paths attaining the obstructions.
+Section 9 collects the row identities used throughout.
+
+\lab{Formal scope} The Lean theorems in Section 10 cover both directions
+of the table, including the real-rooted restriction. The comparison with
+prior work and the research history in Section 11 are not formal claims.
+
+\clearpage
+\hd{3}{Removing translation and scale}
+On the slice $b_2=0$ use the coordinates of \src{10}
+\[
+ F_{a,b,c,d}=x^6+40ax^3+90bx^2+144cx+40a^2+120d.
+\]
+Every input is uniquely $H_t F$, $t=b_2/15$. Put $r_i=c_i(F)$; then
+\[
+ r_1=r_2=0,\quad r_3=20a^2,\quad r_4=-45b^2,\quad
+ r_5=180a^2b+72c^2.
+\]
+The remaining rows used below are given in Section 9. Reflection changes
+$(a,c)$ to $(-a,-c)$. The chart and its inverse are polynomial, hence
+Lipschitz on bounded sets. Also $R_{H_tF}(u)=R_F(u+t)$, so $c_1(P)=15t$.
+Shifting the two records back by their respective $t$'s costs at most
+a bounded factor in any prefix norm: the translation is triangular and
+$15|\Delta t|\le\eta_L$. Here $\Delta$ always means first minus second.
+It therefore suffices to bound the slice coordinate distance modulo reflection;
+the additional $O(\eta_L)$ in the original chart is harmless on bounded sets.
+
+\lab{Normalisation} It suffices to consider $(L,p)=(10,9),(11,5)$ over
+$\R$ and $(12,5)$ over $\C$, aiming for exponent $1/p$.
+If the bound fails there are bounded slice pairs of positive coordinate
+distance $\delta$ with prefix discrepancy $o(\delta^p)$.
+Take $\rho>0$ to be the maximum over both inputs of
+$|a|^{1/3},|b|^{1/4},|c|^{1/5},|d|^{1/6}$.
+In what follows $a,b,c,d$ denote the \emph{normalised} coordinates after
+dividing by $\rho^3,\rho^4,\rho^5,\rho^6$ respectively. Primes denote
+the second input. Thus all coordinates are bounded by one and at least
+one attains one in modulus.
+
+Set $s=\delta/\rho^4$. Dilation $P\mapsto\rho^6P(x/\rho)$ multiplies
+row $i$ by $\rho^{2i}$, by scaling the fifteen squared root differences
+and replacing $u$ by $u/\rho^2$. Consequently
+\begin{align}
+s&=\min_{\sigma=\pm1}\max\big\{\rho^{-1}|a-\sigma a'|,|\Delta b|,
+       \rho|c-\sigma c'|,\rho^2|\Delta d|\big\}, \tag{1}\\
+|\Delta r_i|&=o\big(\rho^{4p-2i}s^p\big)\qquad (1\le i\le L). \tag{2}
+\end{align}
+Aligning $a$ by sign costs at most $\rho^{-1}|\Delta(a^2)|^{1/2}
+=o(\delta^{p/2}/\rho^4)=o(s)$ by row three. Hence $s=O(1)$.
+Take convergent subsequences of both normalised inputs and $\rho$.
+Here and below $\rho$ is bounded above but need not be bounded away from zero.
+For $i\le10$ the limiting rows agree by (2): even at $p=5$ none of the powers of $\rho$ is negative.
+
+\clearpage
+\hd{4}{The two types of limiting pair}
+Write
+\[
+ A=a^2,\qquad C=c^2,\qquad E=ac,\qquad E^2=AC,\qquad I=(A,b,C,E,d).
+\]
+Paper ten \src{10}, Theorem B, gives two possibilities for a limit agreeing through
+ten. Either the two invariant vectors coincide, or the limits are exceptional.
+In the latter case the limits have common $A\ne0$, $b=b'=c=c'=0$,
+$d'=-d$, $d^2=-21A^2$. We use the same letters for limits where clear.
+
+\lab{Exceptional limits} Only the complex case applies. Row twelve has
+limiting jump $-237120A^3d\ne0$, so (2) yields $\rho^4=o(s^5)$ and
+$\rho=o(s)$. Aligning $a$ as in Section 3 now shows $|\Delta b|\asymp s$;
+thus $s\to0$. Row four gives $b+b'=o(s^4)$ by division by $\Delta b$, so $b,b'=O(s)$.
+
+Rows seven and ten have linear coefficients in $E$
+\[
+ 720(A+d),\qquad K(A,d)=-4320A^2+7200Ad+2880d^2
+\]
+at $b=c=0$. The matrix with columns $(720(A\pm d),K(A,\pm d))^t$ has
+determinant $-720\cdot144000A^2d\ne0$. Indeed the other terms in the
+two rows are $O(s^2)+o(|E|+|E'|)$, since $C=E^2/A$ and similarly for
+the second input. Subtracting the rows therefore forces both $E,E'=O(s^2)$.
+But now $|\Delta(Ab)|\asymp s$ and $\Delta C=O(s^4)$ contradict row five.
+
+\lab{Coincident invariant limits} Put $T=\|\Delta I\|_\infty\to0$;
+$T>0$ since invariants separate reflection classes. We claim
+\[
+                        s^2=O(T).                                  \tag{3}
+\]
+For the odd coordinates write $a_\pm=a\pm a'$, $c_\pm=c\pm c'$.
+The two cross-products $a_-c_+,a_+c_-$ have sum $2\Delta E$ and
+product $\Delta A\Delta C$; each is $O(T)$ by the quadratic formula.
+Thus the product of $\max(\rho^{-1}|a_\pm|,\rho|c_\pm|)$ for the two
+signs is at most $O(T)+\rho^{-2}|\Delta A|$, using bounded $\rho$.
+The last term is $o(s^2)$ by row three. The smaller squared norm is at
+most this product; the even terms of (1) cost $O(T^2)$ after squaring.
+Absorption proves (3). The underlying odd-coordinate estimate also follows from Jin's Lemma 5.13 \src{J}; the cross-product argument here gives it directly.
+
+Consequently $\Delta r_i=o(T)$ for $i\le10$. A subsequential limit
+of $\Delta I/T$ has norm one and annihilates the differentials of these
+rows and of $E^2-AC$. This follows by polynomial subtraction, including
+at singular points of the relation.
+
+\clearpage
+\hd{5}{The only loss of rank}
+All variables in this section are limits. By rows three to five and the relation,
+the possible direction and its constraints are
+\[
+ (\dot A,\dot b,\dot C,\dot E,\dot d)=(0,u,-5Au/2,v,w),
+ \qquad bu=0,\qquad 2Ev+5A^2u/2=0.                            \tag{4}
+\]
+We work over $\C$ even for real limits. Nonzero dilations act by invertible
+diagonal scalings of both coordinates and rows, preserving the kernel test.
+
+\lab{Case $b\ne0$} Scale $b=1$; then $u=0$. Row six gives $6v+dw=0$,
+so $w=0$ would give the zero direction. Rescale to $w=1$.
+If $E\ne0$ then $v=d=0$ and row seven gives $E=-1/2$.
+Rows eight and ten give $-2520A+720C=1080A-6480C=0$,
+contradicting $AC=1/4$.
+
+If $E=0$, use $v=-d/6$. Rows seven and eight give
+$d(A+d)=3$ and $-7A+2C+5d=0$. Row nine requires
+\[
+ 14A^2-31Ad+4Cd+9d^2-12=0 .
+\]
+Since $AC=0$, either $A=0,C=-5d/2,d^2=3$ or $C=0,A=5d/7,
+d^2=7/4$. The left side is respectively $-15$ or $-45/2$.
+
+\lab{Case $b=0,\ A\ne0$} Normalise $a=1$, so $C=c^2,E=c$.
+If $c=0$, (4) gives $u=0$; rows six and seven give $dw=(1+d)v=0$.
+At $d=0$ row nine forces $1680w=0$, and at $d=-1$ row ten forces
+$-8640v=0$. Thus no direction survives.
+
+If $c\ne0$, (4) and row seven give $u=-4cv/5$, $cw=-(1+d)v$.
+Thus $v\ne0$; scale $v=1$. Rows six, eight and nine force
+\begin{align*}
+ 24c^3+5d(d+1)&=0,\qquad (d-5)(3d-4)=0,\\
+ (84d-384)c^3-5d^3+30d^2-35&=0.
+\end{align*}
+Substitution from the first equation makes the last left side $-135$
+at $d=5$ and $1645/9$ at $d=4/3$. Neither value vanishes.
+
+\lab{Case $b=A=0$} Then $E=0$. Rows six and seven give $dw=dv=0$.
+Row eight gives $540d^2u+720Cw=0$. If $d\ne0$ there is no direction.
+Otherwise $C\ne0$ by normalisation, $w=0$, and row nine gives $-2880Cv=0$.
+Exactly the $b$ direction remains. Hence $T\asymp|\Delta b|$ and the other
+four invariant differences are $o(|\Delta b|)$.
+
+\clearpage
+\hd{6}{The moving midpoint}
+From now through Section 7 use $A,b,C,E,d$ for the arithmetic means
+of the invariants of the two endpoints. In particular $C$ is the mean
+of the squares, not the square of the mean. It tends to a nonzero limit;
+we keep this scale in the calculation.
+
+Put $h=\Delta b/2$ and $B=|h|$. By Section 5 the endpoints can be
+written
+\[
+         (A,b,C,E,d)\ \pm\ h(Z,1,q,v,w).
+\]
+We have $B\to0$, $B>0$ eventually, $s^2=O(B)$ and $Z,q,v,w\to0$.
+Set $J_i=\Delta r_i/(2h)$. Odd subtraction makes these polynomials
+in the midpoints, slopes and $h^2$. Taking the mean and the divided
+difference of $E^2=AC$ gives (5). Rows three through five give (6):
+\begin{align}
+ AC&=E^2+h^2(v^2-Zq),& 2Ev&=Aq+CZ, \tag{5}\\
+ J_3&=20Z,& J_4&=-90b,\qquad J_5=180(A+bZ)+72q. \tag{6}
+\end{align}
+
+\lab{A first bound} Put $Y=(A,q,E,w,v,d)$, which tends to zero.
+At $b=Z=h=0$ the linear part in $Y$ of
+\[
+  (AC-E^2-h^2(v^2-Zq),J_5,J_6,J_8,J_9,J_{10})
+\]
+is
+\[
+  (CA,180A+72q,-720E,720Cw,-2880Cv,C(12960A+864q-6480d)).
+\]
+Its inverse is uniformly bounded because $|C|$ stays bounded above and
+away from zero. The remainder is $O(\|Y\|^2+|b|+|Z|+B^2)$.
+Using (2) and (6), and absorbing the quadratic term, gives
+\[
+                 \|Y\|\le O(B^2)+o(s^p/B).                       \tag{7}
+\]
+Thus $\|Y\|=O(B^{3/2})$ since $s^2=O(B)$ and $p\ge5$.
+
+\lab{One reflection for both coordinates} Choose the sign of the second
+pair so that the sum of the two $c$ coordinates stays away from zero.
+Their difference is $O(B^{5/2})$ by the bound on $q$. The same holds
+for the two $a$ coordinates, since $a=E/c$ at each endpoint.
+This gives $s\lesssim B+B^{5/2}/\rho$. Aligning the $a$ coordinates
+instead, as in Section 3, gives $s\lesssim B+\rho+o(s)$.
+Take the better of these two whole-pair estimates:
+$\min(B^{5/2}/\rho,\rho)\le B^{5/4}$.
+Since $s\ge2B$, we obtain $s\asymp B$. Now (7) yields $\|Y\|=O(B^2)$,
+and (2), (6) give $|b|+|Z|=o(B^4)$.
+
+\clearpage
+\hd{7}{What the eleventh coefficient forces}
+\lab{The extra constraint} If $p=5$, row eleven is available.
+The bounds of Section 6 give
+\[
+             J_{11}=12960C h^2+o(B^2),
+\]
+from $12960b^3 C$ in the endpoint row. By (2), $\rho^2 J_{11}=o(B^4)$.
+Since $C$ stays away from zero, $\rho=o(B)$. Substituting into
+$J_i=o(\rho^{4p-2i} B^{p-1})$ now gives the same precision as in the
+$p=9$ case, where bounded $\rho$ alone suffices:
+\[
+ J_i=o(B^8)\ (3\le i\le8),\qquad J_9=o(B^6),\qquad J_{10}=o(B^4). \tag{8}
+\]
+In particular $b,Z=o(B^8)$. Row eleven matters even though it is
+not needed for real injectivity.
+
+\lab{Forced coefficients} Equations (5) and (6) give $A,q=O(B^4)$.
+Substitution into rows six and ten gives
+\begin{align*}
+ J_6&=-720E-90h^2+o(B^2),\\
+ J_{10}&=12960CA+8640Eh^2+2916h^4-6480Cd+864Cq+o(B^4).
+\end{align*}
+In the order $E,A,q,d,v$, equations (5)--(8) force
+\begin{align*}
+ E/h^2&\to e=-1/8,& CA/h^4&\to e^2,& Cq/h^4&\to q_0=-5/128,\\
+ Cd/h^4&\to m=99/320,& C^2 v/h^6&\to v_0=e q_0/2=5/2048.
+\end{align*}
+Indeed $6480m=12960e^2+8640e+2916+864q_0$; the last limit uses
+$2Ev=Aq+CZ$ only after $E/h^2$ has a nonzero limit.
+
+Now the ninth divided difference is
+\begin{align*}
+ J_9={}&12240AE+9000Ah^2-5040Ed-2880(Eq+Cv)\\
+       &{}-1440dh^2-2160qh^2+o(B^6).
+\end{align*}
+Consequently
+\[
+ \frac{C J_9}{h^6}\longrightarrow
+ 12240e^3+9000e^2-5040em-2880(eq_0+v_0)-1440m-2160q_0
+ =-\frac{2259}{32}.
+\]
+This contradicts (8) and proves the uniform endpoint estimates.\done
+
+{\small\lab{Checking the remainders} For $(h,A,b,E,d,q,v,w,Z)$ use
+weights $(1,2,4,2,2,2,2,2,4)$ for row eleven, then
+$(1,4,8,2,2,4,2,2,8)$ for rows six and ten. For row nine raise the
+weights of $d,v$ to $4,6$. Give $C$ weight zero throughout.
+Each omitted monomial has strictly larger weight than the retained order.}
+
+\clearpage
+\hd{8}{Two sharpness witnesses}
+In both constructions take the top signs for the first input and
+the bottom signs for the second. Let $h>0$ tend to zero. The coefficient
+of $x^2$ differs by $180h$ for \emph{either} reflection, and all direct
+coefficient differences are $O(h)$. Thus $D\asymp h$.
+
+\lab{Ten measurements} In Section 7 the limiting expression for row
+nine vanishes if $v_0$ is replaced by
+\[
+          v_1=v_0-\frac{2259}{32\cdot2880}=-\frac{113}{5120}.
+\]
+To allow this change, let the third row differ at order exactly nine.
+With $e,q_0,m$ from Section 7 use
+\[
+ a_\pm=eh^2\pm(v_1-eq_0/2)h^7,\quad b_\pm=\pm h,\quad
+ c_\pm=1\pm(q_0/2)h^5,\quad d_\pm=mh^4.                    \tag{9}
+\]
+Then $\Delta E/(2h)=v_1h^6$ and
+$\Delta r_3=80e(v_1-eq_0/2)h^9=(251/1024)h^9$.
+Substituting into Section 9 gives the following orders before translation;
+$\infty$ denotes equality as polynomials in $h$.
+\[
+\begin{array}{c|rrrrrrrrr}
+i&3&4&5&6&7&8&9&10&11\\ \hline
+\ord_h\Delta r_i&9&\infty&15&13&11&9&17&15&3
+\end{array}
+\]
+Thus $\eta_{10}\asymp h^9$. Row eleven breaks this example:
+$\Delta r_{11}=25920h^3+o(h^3)$.
+
+\lab{The full record} Here we use a modification of Jin's pair
+\src{J}, Section 5.6, obtained by changing the parameter weights
+and centring a correction. In the chart of Section 3 the path is
+\[
+                 a=h,\quad b_\pm=\pm h,\quad
+                 c_\pm=-h/8\pm10h^2,\quad d=0.                  \tag{10}
+\]
+Since $\Delta C=-5h^3$ and the mean of $E$ is $-h^2/8$, rows five
+and six cancel. Rows one through four agree, and $\Delta r_7=14400h^5$.
+In rows eight through ten all terms of order below five cancel by direct
+substitution. For $i\ge11$, every surviving monomial has at least five
+factors: four factors of weights $3,4,5$ have weight at most $20<2i$.
+Hence $\eta_{15}\asymp h^5$.
+
+\lab{Real roots} Apply $H_{-100}$ to both inputs in each pair.
+This fixed translation preserves all prefix orders and commutes with
+reflection. The sign test on the next page gives six distinct real roots.
+A bound $h\lesssim h^{p\alpha}$ forces $p\alpha\le1$.
+Together with the endpoint estimates and boundedness of each prefix,
+this proves Theorem A.\done
+
+\clearpage
+\hd{9}{Row identities and the real-root test}
+Here $A=a^2$, $C=c^2$, $E=ac$ are endpoint invariants. From
+\[
+ H_u F=x^6+15ux^4+40ax^3+(45u^2+90b)x^2+
+ (120au+144c)x+15u^3+90bu+40A+120d
+\]
+one obtains the following rows, for example by taking the determinant
+of the matrix of root power sums $(s_{i+j})_{0\le i,j\le5}$ and dividing by $-4031078400000$.
+The determinant is the squared Vandermonde determinant, also at multiple roots.
+{\small
+\begin{align*}
+ r_6={}&40A^2-720bE-90b^3-60d^2,\\
+ r_7={}&720(A+d)E+1440Ab^2+360b^2d,\\
+ r_8={}&-900A^2b-2520Abd-1440AC-4320b^2E+135b^4+540bd^2+720Cd,\\
+ r_9={}&360A^3+1680A^2d+12240AbE+9000Ab^3-840Ad^2\\
+       &{}-5040bEd-2880EC-1440b^3d-2160b^2C+80d^3,\\
+ r_{10}={}&-4320A^2E-18900A^2b^2+7200AEd+4680Ab^2d+12960AbC\\
+       &{}+8640b^3E+2880Ed^2+2916b^5-1260b^2d^2-6480bCd+432C^2,\\
+ r_{11}={}&12960A^3b-10080A^2bd-10800A^2C-15120Ab^2E-2700Ab^4\\
+       &{}-3600Abd^2-10080ACd+19440b^2Ed-2160b^4d\\
+       &{}+12960b^3C-2160bd^3+720Cd^2,\\
+ r_{12}|_{b=C=E=0}={}&-2700A^4+5760A^3d+840A^2d^2+5920Ad^3+420d^4.
+\end{align*}}
+
+\lab{Common heat shift} Put $G(y)=y^6-15y^4+45y^2-15$.
+For the two paths (9) and (10), respectively, the limiting shifted
+polynomials evaluated at $x=10y$ and divided by $10^6$ are
+\[
+               G(y)+\frac{1440}{10^6}y,\qquad G(y).
+\]
+The values of $G$ give a common sign test:
+\begin{center}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$y$ & $-4$&$-2$&$-1$&$0$&$1$&$2$&$4$\\
+$G(y)$ & $961$&$-11$&$16$&$-15$&$16$&$-11$&$961$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The linear correction is smaller than $0.006$ at all seven points.
+The alternating signs therefore persist for all four polynomials for
+sufficiently small $h>0$. Each of the six open intervals between
+successive points contains a real root. Degree six forces simplicity.
+
+The translation on input coefficients is invertible with inverse $H_{100}$.
+On the monic record it is $u\mapsto u-100$, triangular and invertible
+on every prefix. These operations preserve the orders of both distances,
+although individual row orders may change.
+
+\clearpage
+\hd{10}{Lean verification}
+\lab{Statements} In the namespace \texttt{S4}, \texttt{Stable} quantifies
+over every coefficient bound, then one constant, then both inputs.
+The error \texttt{noise} includes the difference of the two leading
+coefficients, identically zero. The metric \texttt{dst} takes the smaller
+of two full coefficient distances. No separation of the roots or
+nonvanishing of an intermediate pivot is assumed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Content\\
+\midrule
+\texttt{actual} & S2's discriminant and the translated rows\\
+\texttt{stripHeat} & Removing different heat translations\\
+\texttt{rankSix} & All possible reduced kernel directions\\
+\texttt{forceNine} & The signed ninth-row contradiction\\
+\texttt{singularSix} & The scale gain from row eleven\\
+\texttt{uniformPower} & The uniform bound $D^p\le C\eta_L$\\
+\texttt{obstruction} & The converse for moving polynomial paths\\
+\texttt{realSpectrum} & All real classes in Theorem A\\
+\texttt{complexSpectrum} & All complex sextics, every prefix\\
+\texttt{sharpJump} & The two adjacent real endpoints\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lab{Limits} The formal argument replaces repeated subsequences by
+germs along a free ultrafilter on the natural numbers. Bounded real or
+complex sequences have limits along it. In the ring of finite germs,
+$x\mid y$ means $y=xv$ for a bounded germ $v$; \texttt{Tiny} requires
+such a $v$ with zero limit. Comparing absolute values proves total
+divisibility, and a nonzero limit gives a unit. These properties are
+proved in \texttt{FinitePart.lean}. They are not assumptions of Theorem A.
+
+\lab{Sharpness} With formal path parameter $x$, the code takes $h=20x$
+in (9) and $h=8x$ in (10) to clear denominators. It proves divisibility
+of the shifted differences and bounds the quotients on a compact ball.
+The fixed sign test holds for the entire sufficiently small positive
+tail, not just sampled values.
+
+\lab{Trust boundary} The packet includes 20 Lean dependencies from
+paper ten and 31 files for this paper, including the audit.
+The 236 reports on named declarations of this paper use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+There are no native decisions. The standalone arithmetic check uses
+24,208 Sylvester determinants, including two deliberately altered paths.
+It supplies no premise to Lean \src{L}.
+
+\clearpage
+\hd{11}{Research history and attribution}
+\lab{The question} Ollett's work began with moving zeros in November
+2025 and smoothing experiments in January 2026. The July and August
+calculations studied local splitting and the cubic Jensen model.
+Paper nine \src{9} asked how many initial coefficients identify a source
+or separate nearby sources. Paper ten \src{10} answered the all-pairs
+identification question for sextics. Here we ask how a small error in
+those coefficients affects the recovered input. The accompanying
+provenance record gives dated sources for that development.
+
+\lab{Mathematical inputs} We use paper ten's chart, exact classification
+and counterexamples for short prefixes. We consulted Jin's triangular
+reconstruction framework \src{J}. His Theorem 5.15 motivated the search
+for a sharp obstruction and the common heat transfer. The estimate
+behind (3) also follows from his Lemma 5.13; Section 4 gives our direct
+two-coordinate argument.
+
+The overlap includes four of the balances in Section 7. In our notation
+Jin's pair has the same limits of $E/h^2,CA/h^4,Cq/h^4,C^2v/h^6$,
+but $Cd/h^4$ diverges instead of tending to $99/320$. We found
+this agreement by comparing the paths after deriving the bounds.
+
+Our initial fifth-order obstruction used the first sign switch of
+paper ten and exact agreement through nine. During the later comparison
+with Jin we obtained the shorter path (10) by adapting his example.
+That path agrees exactly through six. It is the one formalised here.
+The positive estimates and the ninth-order construction address
+different questions from that example. We make no claim of exclusive
+priority.
+
+\lab{Contributions} Martin Ollett directed the programme and set the
+sharp stability question. OpenAI Codex \src{AI} contributed derivations,
+exact computations, Lean formalisation and drafting. Separate AI-assisted
+reviews of the underlying written and formal proofs were reported
+before this manuscript was assembled. They are not human peer review.
+
+\medskip
+{\large\bfseries\color{ink}References and software\par}
+{\small
+\refrow{9}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/tree/22e8368118e92200a54935a70f995b7c4f926475/recovery-thresholds}{\emph{Two recovery thresholds for cubic Appell polynomials}}, paper nine, RC2, 24 December 2026.}
+\refrow{10}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/39a702f6c0c5e7da109fce0fddef1d01d954c93b/sextic-recovery/paper-ten.pdf}{\emph{Sharp global recovery of sextics from heat collisions}}, paper ten, RC1, 24 December 2026, Theorems A and B.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1}{\emph{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}}, v1, Section 3, \href{https://hexagonmath.org/pdf/2612.05909v1\#page=25}{Lemma 5.13} and \href{https://hexagonmath.org/pdf/2612.05909v1\#page=30}{Section 5.6, Theorem 5.15}.}
+\refrow{AI}{OpenAI, \href{https://openai.com/codex/}{\emph{Codex}}. Mathematical and computational collaborator; exact model versions were not recorded consistently.}
+\refrow{L}{\href{https://github.com/leanprover/lean4/commit/6a10ac8c22beadecabdbb0919c2b50214762f91d}{Lean 4.34.0-rc2} and \href{https://github.com/leanprover-community/mathlib4/commit/85e3a25e006c35636f0e53b0e9296caca2685bc0}{Mathlib}, revisions pinned in the verifier.}
+}
+\label{end}
+\end{document}

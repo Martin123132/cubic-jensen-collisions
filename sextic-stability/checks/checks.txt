@@ -1,0 +1,10 @@
+Exact evaluations at seven root barriers: 168
+All record orders below are after the common heat shift -100; - means identically zero.
+m=5, row 7 leading coefficient 471859200, orders 1..15:
+- - - - - - 5 5 5 5 5 5 5 5 5
+negative control m=5: order 3 < 5 PASS
+m=9, row 3 leading coefficient 125500000000, orders 1..15:
+- - 9 9 9 9 9 9 9 9 3 1 1 1 1
+negative control m=9: order 7 < 9 PASS
+Exact Sylvester determinants: 24208
+PASS

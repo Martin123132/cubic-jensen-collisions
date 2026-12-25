@@ -2,18 +2,18 @@
 
 **Martin Ollett**
 
-Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · Research history and attribution: [paper 7](eventual-squarefreeness/PROVENANCE.md) · [paper 8](all-degree-squarefreeness/PROVENANCE.md) · [paper 9](recovery-thresholds/PROVENANCE.md) · [paper 10](sextic-recovery/PROVENANCE.md)
+Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · Research history and attribution: [paper 7](eventual-squarefreeness/PROVENANCE.md) · [paper 8](all-degree-squarefreeness/PROVENANCE.md) · [paper 9](recovery-thresholds/PROVENANCE.md) · [paper 10](sextic-recovery/PROVENANCE.md) · [paper 11](sextic-stability/PROVENANCE.md)
 
-Ten research drafts for independent review, organised into two series:
+Eleven research drafts for independent review, organised into two series:
 
-- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5 and 7–10). Which roots collide, and how much of the collision record identifies the original polynomial? [Read paper 10](sextic-recovery/paper-ten.pdf).
+- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5 and 7–11). Which roots collide, and how accurately can the collision record recover the original polynomial? [Read paper 11](sextic-stability/paper-eleven.pdf).
 - [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](editions/06-cubic-traces.pdf).
 
 ## Part I: Polynomial Collisions and Heat Flow
 
 Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in 2025. His heat-flow project recorded [local Hermite splitting in July 2026](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3) and [the cubic model and $D^{-4/3}$ correction in August](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/7). The December papers develop that calculation into a uniform finite-degree result and study collisions of the model itself.
 
-**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Papers 7–10 include these distinctions in their own provenance records. The reviewed versions, page numbers and verification packages remain available below.
+**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Papers 7–11 include these distinctions in their own provenance records. The reviewed versions, page numbers and verification packages remain available below.
 
 | Paper | Reading version | Reviewed version | Check |
 | --- | --- | --- | --- |
@@ -26,6 +26,21 @@ Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in
 | **8. Squarefreeness of the cubic heat discriminant in all degrees** · RC2 | [PDF, 34 pages](all-degree-squarefreeness/paper-eight.pdf) · [TeX](all-degree-squarefreeness/paper-eight.tex) · [Provenance](all-degree-squarefreeness/PROVENANCE.md) | [Original RC2 ZIP](archives/all-degree-squarefreeness-RC2.zip) | [Lean theorems](all-degree-squarefreeness/formal/Z01Assembly.lean) · [Axiom audit](all-degree-squarefreeness/formal/Z02Audit.lean) · [Replay instructions](all-degree-squarefreeness/README.md#replay-from-an-unpacked-copy) |
 | **9. Two recovery thresholds for cubic Appell polynomials** · RC2 | [PDF, 11 pages](recovery-thresholds/paper-nine.pdf) · [TeX](recovery-thresholds/paper-nine.tex) · [Provenance](recovery-thresholds/PROVENANCE.md) | [RC2 ZIP](archives/recovery-thresholds-RC2.zip) | [Lean proof map](recovery-thresholds/README.md#where-to-check-the-proofs) · [Reconstruction example](recovery-thresholds/README.md#try-the-sextic) · [Replay instructions](recovery-thresholds/README.md#replay-from-the-repository) |
 | **10. Sharp global recovery of sextics from heat collisions** · RC1 | [PDF, 9 pages](sextic-recovery/paper-ten.pdf) · [TeX](sextic-recovery/paper-ten.tex) · [Provenance](sextic-recovery/PROVENANCE.md) | [Original RC1 ZIP](archives/sextic-recovery-RC1.zip) | [Lean theorems](sextic-recovery/formal/Recovery.lean) · [Proof map](sextic-recovery/formal/README.md#proof-map) · [Replay instructions](sextic-recovery/README.md#review-and-replay) |
+| **11. The sharp stability jump for sextic heat records** · RC1 | [PDF, 11 pages](sextic-stability/paper-eleven.pdf) · [TeX](sextic-stability/paper-eleven.tex) · [Provenance](sextic-stability/PROVENANCE.md) | [Original RC1 ZIP](archives/sextic-stability-RC1.zip) | [Lean theorems](sextic-stability/formal/Spectrum.lean) · [Proof map](sextic-stability/README.md#reading-the-proof) · [Replay instructions](sextic-stability/README.md#offline-replay) |
+
+### The sharp stability jump for sextic heat records RC1
+
+[Paper 10](sextic-recovery/paper-ten.pdf) shows that ten measurements identify a real centred monic sextic up to reflection. [Paper 11](sextic-stability/paper-eleven.pdf) asks what the eleventh measurement buys when the data are noisy. It raises the sharp uniform inverse Hölder exponent from **1/9 to 1/5**, even for sextics with six distinct real roots. No later coefficient improves the exponent. Over the complexes, the sharp exponent is **1/5** from twelve measurements onwards.
+
+The estimate compares two inputs on bounded coefficient sets, using one reflection for all odd coefficients. The measurements are successive coefficients of the monic heat discriminant, starting just below its leading term. They are not individual collision times. The [Lean theorems](sextic-stability/formal/Spectrum.lean) cover the bounds and their sharpness. The [verification guide](sextic-stability/README.md#offline-replay) covers all 51 modules and [236 axiom reports](sextic-stability/formal/axioms.txt), with no native decisions.
+
+From the repository root, check the files against the reviewed archive and rerun the exact determinant tests:
+
+```sh
+python -B sextic-stability/verify.py --files-only --packet archives/sextic-stability-RC1.zip
+```
+
+This is the public release of the unchanged [RC1 review package](archives/sextic-stability-RC1.zip). Its private-draft labels describe the review stage. ZIP SHA-256: `59a0240351e6fe61722ffc8dd17453fead525506fb9350b8e2d687c8664f6308`.
 
 ### Sharp global recovery of sextics RC1
 
@@ -214,6 +229,8 @@ Martin Ollett. [Squarefreeness of the cubic heat discriminant in all degrees](al
 Martin Ollett. [Two recovery thresholds for cubic Appell polynomials](recovery-thresholds/paper-nine.pdf). Research draft RC2, 24 December 2026.
 
 Martin Ollett. [Sharp global recovery of sextics from heat collisions](sextic-recovery/paper-ten.pdf). Research draft RC1, 24 December 2026.
+
+Martin Ollett. [The sharp stability jump for sextic heat records](sextic-stability/paper-eleven.pdf). Research draft RC1, 25 December 2026.
 
 ## Licence
 
