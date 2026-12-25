@@ -1,6 +1,6 @@
 # Contributions and responsibility
 
-Martin Ollett is the author of all eleven papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. The records for [papers 1–6](ATTRIBUTION.md), [paper 7](eventual-squarefreeness/PROVENANCE.md), [paper 8](all-degree-squarefreeness/PROVENANCE.md), [paper 9](recovery-thresholds/PROVENANCE.md), [paper 10](sextic-recovery/PROVENANCE.md) and [paper 11](sextic-stability/PROVENANCE.md) distinguish sources used in the proofs from equivalent results identified in review.
+Martin Ollett is the author of all twelve papers. He started the [zero-motion investigation in 2025](quartic-separation/PROVENANCE.md), directed the calculations and chose which questions to pursue. The [August 2026 project notes](PROVENANCE.md#august-2026) already give the cubic model and the first correction used in Part I. The roles below describe how the manuscripts, arguments and checks were produced. The records for [papers 1–6](ATTRIBUTION.md), [paper 7](eventual-squarefreeness/PROVENANCE.md), [paper 8](all-degree-squarefreeness/PROVENANCE.md), [paper 9](recovery-thresholds/PROVENANCE.md), [paper 10](sextic-recovery/PROVENANCE.md), [paper 11](sextic-stability/PROVENANCE.md) and [paper 12](sextic-timing/PROVENANCE.md) distinguish sources used in the proofs from equivalent results identified in review.
 
 ## Cubic Jensen limits, Revision 3
 
@@ -51,3 +51,7 @@ The [paper](paper/Cubic-Jensen-collisions-v3.pdf) identifies the roles on page 1
 ## The sharp stability jump for sextic heat records, RC1
 
 **Martin Ollett** directed the programme and set the sharp stability question. **OpenAI Codex** contributed mathematical derivations, exact computations, Lean formalisation, verification tools and drafting. **Dot** reviewed the written proof, replayed the formalisation and checked the manuscript and its attribution. These AI-assisted checks are not human peer review. [Section 11](sextic-stability/paper-eleven.pdf#page=11) and the [research history](sextic-stability/PROVENANCE.md) distinguish the construction adapted from Jin from the earlier witness and the uniform estimates. See also the [formal scope](sextic-stability/paper-eleven.pdf#page=10).
+
+## Sharp Lipschitz recovery of sextics from unlabelled collision times, RC2
+
+**Martin Ollett** directed the research and selected the timing problem. **OpenAI Codex** contributed mathematical arguments, Lean proofs, exact calculations, verification tools and drafting. **Dot** reviewed the component proofs and the RC1 manuscript. These AI-assisted checks are not human peer review. RC2 adds the [comparison with Jin's fixed Hermite reference](sextic-timing/paper-twelve.pdf#page=9). See [verification and attribution](sextic-timing/paper-twelve.pdf#page=10) and the [research history](sextic-timing/PROVENANCE.md).

@@ -1,0 +1,3 @@
+Independent Newton sums: 12 x 12 pivot interpolation PASS
+Heat shifts, spatial dilations and reflections: 768 identities PASS
+Even example: 192 determinant evaluations, row five = 72*s^2 PASS

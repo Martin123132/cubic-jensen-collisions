@@ -1,0 +1,3 @@
+112 rational Sylvester evaluations; losses of orders 3, 2, 1: PASS
+Contact lifts 17136; ordered slope pairs 7140; unequal motions 4156: PASS
+15-entry comparisons 1280; no all-three sign 254; tied slots 2328; repeated slots 672: PASS

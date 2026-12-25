@@ -1,0 +1,3 @@
+3900 Sylvester determinants and Bezout evaluations; 224 signs; 3 cubic brackets: PASS
+1025 rational arc parameters, exact endpoint and reflection checks: PASS
+960 shuffled 15-point Gaussian-integer cases: optimal cost passed, lower cap rejected

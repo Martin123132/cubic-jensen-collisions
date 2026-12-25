@@ -25,4 +25,6 @@ sextic-recovery/** -text
 sextic-recovery/*.pdf binary
 sextic-stability/** -text
 sextic-stability/*.pdf binary
+sextic-timing/** -text
+sextic-timing/*.pdf binary
 archives/*.zip binary

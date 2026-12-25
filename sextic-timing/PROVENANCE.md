@@ -1,0 +1,46 @@
+# Research history and contributions
+
+**Martin Ollett | Paper twelve | Research draft RC2 | 25 December 2026**
+
+[Sharp Lipschitz recovery of sextics from unlabelled collision times](paper-twelve.pdf)
+compares two varying inputs, using an optimal matching of their complex
+heat-discriminant roots with multiplicity. The observations determine the
+same monic record as its coefficients. The metric, and with it the sharp
+inverse exponent, is different.
+
+## Development of the question
+
+The early record below continues [paper eleven's provenance](https://github.com/Martin123132/cubic-jensen-collisions/blob/56f7308261a9223a6539086d8ea8c6d3b8aafdca/sextic-stability/PROVENANCE.md).
+These dates document the development of Ollett's research programme. They
+are not dates of proof of any of the three timing theorems.
+
+| Date of record | Evidence and scope |
+|---|---|
+| November 2025 | [7 November flow proposal](https://github.com/Martin123132/Motion-TimeSpace-/blob/38379798ac81a65fc0b99c17084fe7dfbabdb38f/The%20Riemann%20%CE%B6%E2%80%93Function) and [29 November, §2.3(b)](https://github.com/Martin123132/Motion-TimeSpace-/blob/308abd8a20f974c84f510b402efef960773b5499/THE%20RIEMANN%20HYPOTHESIS%20AS%20A%20GEOMETRIC%20INVARIANCE%20PRINCIPLE#L110-L122). The question of moving zeros was explicit. The implicit velocity formula requires a simple root. The proposed planar Laplacian is not the one-dimensional heat operator of this paper. |
+| January 2026 | [12 January study](https://github.com/Martin123132/Motion-TimeSpace-/blob/53f9fe2fe502746415d6e0d71601b95b21748e3e/Zero%20Stability%20of%20the%20Riemann%20%CE%BE%E2%80%93Function%20Under%20Admissible%20Smoothing%20Operators%20A%20Numerical%20Elimination%20Study), [13 January geometry](https://github.com/Martin123132/Motion-TimeSpace-/blob/2653279e56a37c8e898c2a07813c05b7b1a64d78/Renormalization-Flow%20Geometry%20of%20Riemann%20Zeta%20Zeros) and [14 January experiments](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/1be186bff9b481de1278419b838ce18b92664113/part%201). The project compared multiplication with convolution, tracked shifts and tested a semigroup. These are numerical investigations, not a proof of invariance or a claim to have introduced Gaussian heat flow. |
+| 11 July 2026 | [Hermite cluster splitting](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/a78d6926d894efbc4de403399feb5dde0aca4c58/outputs/jensen_window_pf_newman_positive_boundary_attainment_lemma.md#L55-L75) and the [double-zero calculation](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/a78d6926d894efbc4de403399feb5dde0aca4c58/outputs/jensen_window_pf_scaled_double_zero_boundary_layer_lemma.md#L42-L66). For fixed shift, the latter gives the leading time displacement $\rho/(8D)$ and an external-field correction at order $D^{-2}$. This is the double-root case. |
+| Note dated 26 July, committed 1 August | [Single-cluster discriminant and orientation](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/16e17f533b59ada6ec8fd331e37756e8b27fb3ac/outputs/jensen_window_pf_newman_first_jet_winding_gate.md#L16-L32). It computes $(2\tau)^{\binom{m}{2}}\prod_{i=1}^m i^i$ for one Hermite cluster. This is not a claim to the general multi-centre formula. |
+| Notes dated 3 August, committed 13 August | [Leading arbitrary-multiplicity layer](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_jensen_boundary_layer_gate.md#L9-L41) and [secondary cubic layer](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/blob/ddefc5c910ac388c143274afb56daa6ce01489e9/outputs/jensen_window_pf_newman_arbitrary_multiplicity_secondary_cubic_layer_gate.md#L7-L46). Cancellation of the leading quadratic term leads to the $D^{-4/3}$ time correction at multiplicity at least three and the fixed cubic Appell model. The later uniform finite approximation is a separate step. |
+
+The six early Motion-TimeSpace records identified in the [existing public chronology](https://github.com/Martin123132/cubic-jensen-collisions/blob/30bb07b7e71f888004a5e471fd118966c6e6dbe1/quartic-separation/PROVENANCE.md) retain the same Git blob identities through the May and June reorganizations. The first surviving text is the 8 November revision of the 7 November proposal. The archive moves are not the start dates.
+
+[Paper eight](https://github.com/Martin123132/cubic-jensen-collisions/blob/623741d9f5e85d49e35f8c72f2bc2baecc0a195b/all-degree-squarefreeness/paper-eight.tex) studied squarefreeness in a special cubic family. The present theorem does not assume squarefreeness and does not depend on that paper's compiled finite calculations.
+[Paper nine](https://github.com/Martin123132/cubic-jensen-collisions/blob/22e8368118e92200a54935a70f995b7c4f926475/recovery-thresholds/paper-nine.tex) studied exact identification and local recovery from partial records. Neither result is an inverse Lipschitz bound for matched times.
+
+## Direct inputs and comparisons
+
+- **Ollett, paper ten.** [Sharp global recovery of sextics from heat collisions](https://github.com/Martin123132/cubic-jensen-collisions/blob/39a702f6c0c5e7da109fce0fddef1d01d954c93b/sextic-recovery/paper-ten.pdf) supplies the chart, normalized sextic record and identification through twelve nonleading coefficients. These are proof dependencies. Its real-root interval tools are reused; the signs for this family are proved here.
+- **Ollett, paper eleven.** [The sharp stability jump for sextic heat records](https://github.com/Martin123132/cubic-jensen-collisions/blob/56f7308261a9223a6539086d8ea8c6d3b8aafdca/sextic-stability/paper-eleven.pdf) supplies the invariant differential calculation used off the even locus. Its complete coefficient-record exponent of 1/5 is the comparison point, not a timing exponent.
+- **Consulted framework.** Seokho Jin, [Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli, v1](https://hexagonmath.org/pdf/2612.05909v1), equation (9), Proposition 2.2 and Corollary 4.5: matching metric, Vieta comparison and local full-rank inverse argument. Section 5 is relevant to the distinction between coefficient and timing errors.
+- **Comparison clarified in RC2.** [Jin, Theorem 5.5 and Remark 5.6, pp. 19–20](https://hexagonmath.org/pdf/2612.05909v1#page=19) compare a moving source with a fixed Hermite profile. The sharp timing exponents there are 1 on the full space and 3/2 on the corresponding fixed-heat slice. Jin explicitly distinguishes the latter from a uniform two-point exponent. Theorem A here allows both sextics to vary. Theorem C fixes a different reference with fifteen distinct times, for which exponent 1 is sharp even at fixed degree-four coefficient. RC1 cited Section 5; the specific comparison was added after manuscript review.
+- **Overlap identified in review.** [Jin, Proposition A.7](https://hexagonmath.org/pdf/2612.05909v1#page=39) gives the general even-source factorization behind equation (3). The original timing argument computed the sextic identity directly. The comparison was identified when that argument was reviewed. The citation records the overlap; it does not say that the original calculation was obtained by reading that proposition.
+
+## What this paper establishes
+
+The even-source proof counts usable times, proves separation of the relevant derivative directions and recovers one common reflection from three local pairs. The non-even proof repairs the remaining rank defect. Compactness and a common dilation give the weighted estimate through full collapse. Restoring heat gives Theorem A. Theorem B identifies the exact matching cost along a common dilation orbit, and Theorem C prescribes every sufficiently small error against a fixed regular reference. A commit or proof check does not establish that any other author used these results, or that no equivalent statement exists elsewhere.
+
+## Verification and authorship
+
+Martin Ollett directed the research and selected the problem. [OpenAI Codex](https://openai.com/codex/) contributed mathematical arguments, formal proofs, exact computations, checking tools and manuscript drafting. Exact model versions were not consistently recorded. Dot provided separate AI-assisted reviews of the component proofs and the RC1 manuscript. Those checks do not constitute human peer review. RC2 adds the comparison in Section 9 and updates the references and release documentation; the formal proofs and arithmetic controls are unchanged.
+
+The formal directory preserves the reviewed sources, including the earlier papers' [MIT notice](formal/deps/LICENSE). Four report files cover 395 named declarations. The standalone arithmetic checks and the written historical record are not premises of the Lean proofs. See the [offline replay guide](README.md).

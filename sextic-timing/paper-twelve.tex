@@ -1,0 +1,548 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\DeclareMathSizes{10.95}{12}{8}{6}
+\definecolor{ink}{RGB}{7,79,73}
+\definecolor{grey}{RGB}{61,77,87}
+\definecolor{light}{RGB}{123,170,156}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={Sharp Lipschitz recovery of sextics from unlabelled collision times},
+ pdfsubject={Paper twelve, research draft RC2. Mathematical and computational contributions by OpenAI Codex.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\small\color{grey}M. Ollett\quad / \quad Polynomial heat flow}
+\fancyhead[R]{\small\color{ink}Sextic timing}
+\fancyfoot[L]{\small\color{grey}Research draft\quad / \quad RC2\quad / \quad 25 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}\raggedbottom\linespread{1.20}
+\newcommand{\hd}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\barline}{\par\noindent{\color{light}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\dd}{\partial}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallskip}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par{\raggedright\noindent\hangindent=26pt\hypertarget{bib#1}{\makebox[26pt][l]{\color{ink}\textbf{[#1]}}}#2\par}}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Sharp Lipschitz recovery of sextics from unlabelled collision times}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS\quad / \quad PAPER TWELVE\quad / \quad RC2}\par
+{\LARGE\bfseries Sharp Lipschitz recovery of sextics\\[3pt] from unlabelled collision times\par}
+{\large Martin Ollett\par}
+{\small\color{ink}Mathematical and computational contributions by OpenAI Codex \src{AI}\par}
+\barline
+
+The fifteen collision times of a sextic contain the same information
+as the monic polynomial with those times as roots. They do not give
+the same stability. For the complete coefficient record the sharp
+inverse exponent is $1/5$ \src{11}. For the times themselves, optimally
+matched with multiplicity, we prove that it is $1$.
+
+\lab{The observations} Let $P=x^6+b_2x^4+b_3x^3+b_4x^2+b_5x+b_6$
+over $\C$. Write $H_t=\exp(t\partial_x^2/2)$ and
+\[
+ R_P(t)=\frac{\disc_x(H_tP)}{-4031078400000}
+       =\prod_{i=1}^{15}(t-\tau_i(P)).
+\]
+Keep all complex times, with no spatial locations or labels. With the
+coefficient sup norm, use the matching metric of \src{J}:
+\begin{align*}
+ D(P,Q)&=\min_{\sigma=\pm1}\|P(x)-Q(\sigma x)\|_\infty,\\
+ T(P,Q)&=\min_{\pi\in S_{15}}\max_i|\tau_i(P)-\tau_{\pi(i)}(Q)|.
+\end{align*}
+
+\lab{Theorem A} For every $M\ge0$ there is a finite $K_M$ such that
+all centred monic sextics $P,Q$ with nonleading coefficients bounded
+in modulus by $M$ satisfy
+\[
+                   \boxed{D(P,Q)\le K_M T(P,Q).}                   \tag{1}
+\]
+Neither input need have simple roots or simple collision times.
+The largest exponent valid on every bounded set is one. No larger
+exponent works even against a single fixed reference when both
+inputs have six distinct real roots, fifteen distinct complex times
+and the same $b_2=-1500$.
+
+\lab{The key case} At a reflection-symmetric input the odd first
+variations cancel in the coefficients. Three pairs of times retain
+enough information to recover one consistent reflection. Sections
+7--9 give the exact matching cost along dilations and realise every
+sufficiently small timing error on the regular family.
+
+\clearpage
+\hd{2}{The heat slice and the rank test}
+Use the chart of \src{10}, with $\theta=b_2/15$ and $\xi=(a,b,c,d)$:
+\[
+ P=H_\theta F_\xi,\quad
+ F_\xi=x^6+40ax^3+90bx^2+144cx+40a^2+120d .
+\]
+More explicitly, the remaining coefficients of $P$ are
+\[
+ \begin{aligned}
+ b_3&=40a, & b_4&=45\theta^2+90b,\\
+ b_5&=120a\theta+144c, & b_6&=15\theta^3+90b\theta+40a^2+120d .
+ \end{aligned}
+\]
+Reading from $b_2$ through $b_6$ gives a polynomial inverse.
+The involution
+$\iota\xi=(-a,b,-c,d)$ represents reflection. Put
+\[
+ d_*(\xi,\eta)=\min\{\|\xi-\eta\|_\infty,\|\xi-\iota\eta\|_\infty\},
+ \qquad T_*(\xi,\eta)=T(F_\xi,F_\eta).
+\]
+We first show $d_*\le K T_*$ locally at \emph{each nonzero} slice point.
+The origin will require a common dilation, not a local rank claim.
+
+\lab{Two inputs} By Theorem A of \src{10}, equal time multisets imply
+equal slice points up to $\iota$. Also, on bounded sets every record
+coefficient is Lipschitz in $T_*$: the times are bounded by the monic
+root bound and one telescopes products in the elementary symmetric
+functions under an optimal matching \src{J}. Thus any four independent
+record differentials give the required local bound by the inverse
+function theorem. Restrict the inverse to a smaller ball where its
+derivative is bounded.
+
+\lab{Non-even points} Write $r_i=[t^{15-i}]R_{F_\xi}$. If
+$(a,c)\ne(0,0)$, the invariant map
+\[
+ \xi\longmapsto(A,b,C,E,d)=(a^2,b,c^2,ac,d)
+\]
+has injective differential. Its image satisfies $E^2=AC$. By Section 5
+of \src{11}, a tangent vector annihilating $r_3,\ldots,r_{10}$ and
+respecting this relation vanishes except possibly in the $b$ direction
+at $a=b=d=0,\ c\ne0$. Here the missing differential is
+\[
+           \left.\partial_b R_{F_\xi}(t)\right|_{a=b=d=0}
+                        =12960c^4t^3 .                            \tag{2}
+\]
+Thus $r_{12}$ detects that direction. Section 8 gives an exact
+calculation of (2). This proves the non-even case, including repeated
+records. At an even point, both odd differentials vanish for the
+coefficient record; we must instead use the unlabelled times.
+
+\clearpage
+\hd{3}{Three usable times off full collapse}
+On the even slice fix $a=c=0$, $(b,d)\ne(0,0)$. Put $y=x^2$, $w=y+5t$ and
+\[
+ U=t^2-3b,\quad V=t^3-9bt+3d,\quad A_0=t^3+6bt+8d,\quad
+ B=5U^3-2V^2.
+\]
+Then $H_tF_\xi=G(x^2,t)$, where
+\[
+ G(y,t)=w^3-30Uw+40V,\quad G(0,t)=15 A_0,\quad
+ \disc_y G=21600 B.
+\]
+Pairing the roots $\pm\sqrt{y_i}$ gives
+$\disc_x G(x^2,t)=-64G(0,t)(\disc_y G)^2$, hence
+\[
+                         R_{F_\xi}=A_0 B^2/9.                      \tag{3}
+\]
+The identities hold also at degeneracies by polynomial continuation.
+The factorisation in (3) is the normalised sextic case of Jin's
+\href{https://hexagonmath.org/pdf/2612.05909v1\#page=39}{Proposition A.7} \src{J}.
+
+Call a simple zero of $B$ with $A_0\ne0$ \emph{usable}. At any zero of
+$B$, the repeated cubic root satisfies
+\[
+ w^2=10U,\qquad wU=2V,\qquad B'=6U(5tU-2V)=-6U^2y.               \tag{4}
+\]
+At a usable time $U\ne0$, so the cubic has one double root $y\ne0$ and a distinct
+nonzero simple root $z=-15t-2y$. There are exactly two spatial double
+roots, at $x=\pm\sqrt y$, and the time has multiplicity two.
+
+\lab{All losses} A discarded zero has $U=0$, $y=0$ or $z=0$ by
+(3)--(4). At $t=0$ any of those cases forces $b=d=0$. At a nonzero
+discarded time $t_0$, set $\beta=b/t_0^2,\ \gamma=d/t_0^3$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Reason & $(\beta,\gamma)$ & $d^2/b^3$ &
+ $\ord_{t_0} B$ & Usable times\\
+\midrule
+$U=0$ & $(1/3,2/3)$ & $12$ & $3$ & $3$\\
+$y=0$ & $(-1/2,1/4)$ & $-1/2$ & $2$ & $4$\\
+$z=0$ & $(1/8,-7/32)$ & $49/2$ & $1$ & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $U=V=0$ gives the first row. In the others, $w/t_0=5$
+or $-5/2$ in (4). The first nonzero coefficients of
+$t_0^{-6}B(t_0(1+s))$ are respectively $40s^3,(225/4)s^2,(1125/64)s$.
+The ratios distinguish the rows, and $t_0=\beta d/(\gamma b)$ is
+unique within a row. Thus $B$, of degree six, loses at most three
+roots with multiplicity. If none is discarded, all six are usable.
+
+\clearpage
+\hd{4}{What the two locations detect}
+At each usable time $t_i$ select $x_i$ with $x_i^2=y_i$.
+Set $L_i=y_i+3t_i$ and $M_i=y_i+t_i$. We will use three times;
+the choice of square roots is immaterial.
+
+\lab{Distinct odd directions} No two usable times have the same $L$.
+Indeed $w=L+2t$ in (4) implies
+\begin{align}
+ 6t^2-4Lt-L^2-30b&=0,                                          \tag{5}\\
+ L(t^2-3b)+12bt-6d&=0.                                        \tag{6}
+\end{align}
+Subtracting $L$ times (5) from six times (6) gives
+\[
+ 4(L^2+18b)t + L^3+12bL-36d=0 .
+\]
+Two distinct solutions would require $L^2+18b=0$. But the
+discriminant in (5) is $40(L^2+18b)$; the quadratic would have just
+one geometric root. This argument never divides by the linear pivot.
+
+\lab{Two even directions} For fixed $M$, (4) requires
+$(M+4t)^2=10(t^2-3b)$, a quadratic with leading coefficient $6$
+after subtraction. Among any three distinct usable times at least
+two values of $M$ differ.
+
+\lab{Local labels} Write $f(x,t,\xi)=H_tF_\xi(x)$.
+At each of $(\pm x_i,t_i)$, the equations $f=f_x=0$ have Jacobian
+determinant $-f_t f_{xx}=-f_{xx}^2/2\ne0$ in $(x,t)$. Thus, near
+the even base point, there are two holomorphic contact branches
+with times $T_i^+(\xi),T_i^-(\xi)$. These are labels for the proof
+only. In a reflection-invariant neighbourhood, uniqueness gives
+$T_i^\pm(\iota\xi)=T_i^\mp(\xi)$.
+
+Put $S_i=(T_i^++T_i^-)/2$, $Z_i=(T_i^+-T_i^-)/2$ and
+$D_i=f_t(x_i,t_i,\xi)$ at the base. As $f_x=0$, differentiating the
+value equation gives $\dot T=-\dot f/f_t$, where $\dot f$ denotes
+variation of the source alone. At $x_i$ its four coefficients are
+\[
+ 40x_i(y_i+3t_i),\qquad 90(y_i+t_i),\qquad 144x_i,\qquad 120 .
+\]
+At $-x_i$ only the first and third change sign. Hence at the base
+\begin{align}
+ \dot S_i&=-\big(90M_i\dot b+120\dot d\big)/D_i,                       \tag{7}\\
+ \dot Z_i&=-x_i\big(40L_i\dot a+144\dot c\big)/D_i.                   \tag{8}
+\end{align}
+Here dots are directional derivatives. In particular
+$\partial_c Z_i=-144x_i/D_i\ne0$. The centre is invariant and the half-gap is odd under
+reflection, exactly, not only to first order.
+
+\clearpage
+\hd{5}{One reflection despite three local matchings}
+Choose three usable times at the base point. For clarity the two tasks
+are separate: first identify the \emph{multiset} in each small disc, then
+compare two different inputs without assuming they match the same way.
+
+\lab{Local multiplicities} Choose disjoint discs around every distinct
+base time. By continuity of monic roots with multiplicity (or
+Rouch\'e's theorem), on a sufficiently small neighbourhood each
+disc retains its total number of roots. Each chosen disc therefore
+contains exactly two entries. Both holomorphic branches stay inside.
+Where their times differ they give precisely those two entries.
+The difference is not identically zero by (8), so this equality of
+multisets extends by continuity to coincidences as well. This prevents
+a single repeated time from being counted twice without justification.
+
+\lab{Forcing a consistent pair} Take the disc radii smaller than one
+quarter of the minimum distance between distinct base times.
+Matching within each disc then has smaller maximum cost than any
+cross-disc assignment. For any nearby $\xi,\eta$, an optimal
+matching of cost $\eps=T_*(\xi,\eta)$ therefore gives, for $i=1,2,3$,
+\[
+ |S_i(\xi)-S_i(\eta)|\le\eps,\qquad
+ |Z_i(\xi)-\sigma_i Z_i(\eta)|\le\eps,\qquad \sigma_i\in\{1,-1\}.
+\]
+If both signs work, choose either. Some two indices $i,j$ have the
+same sign. Replace $\eta$ by $\eta'=\iota\eta$ if this common sign is
+negative, and by $\eta'=\eta$ otherwise. The two half-gaps now compare
+directly. All three centre comparisons survive.
+
+\lab{The inverse} Fix $r,s$ with $M_r\ne M_s$. For each possible
+choice of $i,j$ the map
+\[
+                  \Phi_{ij}=(S_r,S_s,Z_i,Z_j)
+\]
+has invertible differential at the base: up to nonzero factors,
+the two block determinants are $10800(M_r-M_s)$ and
+$5760(L_i-L_j)$. Take a common reflection-invariant neighbourhood
+where each of the three inverses is Lipschitz on the relevant image,
+by shrinking into a ball for each inverse. With the largest of their
+three constants,
+\[
+ d_*(\xi,\eta)\le\|\xi-\eta'\|_\infty
+     \le K\|\Phi_{ij}(\xi)-\Phi_{ij}(\eta')\|_\infty\le K\eps .       \tag{9}
+\]
+The two centres need not come from the two agreeing indices.
+No choice is required at any discarded time.\done
+
+\clearpage
+\hd{6}{A common scale closes the global estimate}
+For $j=3,4,5,6$ use coordinates $\xi_j=a,b,c,d$ respectively and set
+\[
+ r(\xi)=\max_j|\xi_j|^{1/j},\quad
+ \rho=\max\{r(\xi),r(\eta)\},\quad
+ \delta_\lambda\xi=(\lambda^j\xi_j)_{j=3}^6 .
+\]
+
+\lab{Uniformity on normalised pairs} The locus $\rho=1$ is the compact
+unit sphere for the product sup norm: each coordinate has modulus
+at most one and some coordinate has modulus one. Each pair has a neighbourhood
+with a finite constant in $d_*\le K T_*$. Indeed, if the first twelve
+record coefficients coincide, \src{10} identifies the two sources up to
+reflection. After that fixed reflection the common point is nonzero,
+so Section 2 or 5 applies to both moving inputs.
+
+Otherwise the sup gap $g$ of these twelve coefficients is positive.
+Nearby the gap stays above $g/2$ and the two source norms stay below
+some $R$. By Section 2 the gap is at most $C T_*$ there. Thus
+$d_*\le 2R\le (4RC/g)T_*$. A finite subcover gives a common $K$.
+There is no uniform disc-separation assumption.
+
+\lab{The collapsed record} If $\rho=0$ the two slice inputs are identical.
+Otherwise, for positive $\lambda$,
+\[
+ F_{\delta_\lambda\xi}(x)=\lambda^6 F_\xi(x/\lambda),\qquad
+ R_{F_{\delta_\lambda\xi}}(t)=\lambda^{30}R_{F_\xi}(t/\lambda^2).
+\]
+The heat operator rescales by the square, and the fifteen record roots
+scale with multiplicity. Thus $T_*$ scales by $\lambda^2$.
+Apply the normalised bound with $\lambda=1/\rho$ and choose the sign
+realising $d_*$ on this pair. Multiplying coordinate $j$ by $\rho^j$
+gives, for a \emph{single} choice of sign,
+\[
+ \boxed{\,|\xi_j-\sigma^j\eta_j|\le K\rho^{j-2}T_*(\xi,\eta)
+                   \quad(3\le j\le6).\,}                         \tag{10}
+\]
+The same sign works for all four coordinates, even if one source is
+zero. Section 7 gives simultaneous equality in order for all four.
+
+\lab{Restoring the heat} Write $P=H_\theta F_\xi$, $Q=H_\psi F_\eta$.
+The slice times have mean zero, since $r_1=0$ \src{10}. The means
+for the original inputs are $-\theta,-\psi$ because the record
+argument translates by $+\theta,+\psi$. Hence
+\[
+ |\theta-\psi|\le T(P,Q),\qquad
+ T_*(\xi,\eta)\le T(P,Q)+|\theta-\psi|\le2T(P,Q).
+\]
+On bounded inputs, the chart parameters and $\rho$ are bounded.
+The forward chart is Lipschitz there and respects reflection.
+Substituting (10) gives (1) for all pairs.\done
+
+\clearpage
+\hd{7}{Exact matching along a dilation}
+
+The scaling used in (10) also determines an exact distance between
+two records at \emph{different} scales. For a slice source $\xi$, set
+\[
+ C(\xi)=T_*(\xi,0)=\max_i|\tau_i(F_\xi)|.
+\]
+The second equality holds because the record at zero is $t^{15}$.
+By exact identification, $C(\xi)>0$ whenever $\xi\ne0$.
+
+\lab{Theorem B} For $r,s\ge0$, any $\xi\in\C^4$ and a common heat
+$h\in\C$, put $P_r=H_h F_{\delta_r\xi}$. Then
+\[
+               \boxed{T(P_r,P_s)=|r^2-s^2|\,C(\xi).}               \tag{11}
+\]
+This includes repeated entries and both zero-scale endpoints.
+The shift $h$ must be common; the matching argument below does not
+subtract two different centres at no cost.
+
+\lab{Proof} Let $u$ be any list of the fifteen times for $F_\xi$.
+The two lists after scaling and translation are
+\[
+                  (r^2u_i-h)_i,\qquad (s^2u_i-h)_i .
+\]
+Matching equal indices costs $|r^2-s^2|\,\|u\|_\infty$. For the converse,
+remove the common translation from any proposed matching. The
+sup norms of the resulting lists are $r^2\|u\|_\infty$ and
+$s^2\|u\|_\infty$, regardless of either ordering. Explicitly, for
+every permutation $\pi$,
+\[
+ \|r^2u-s^2u_\pi\|_\infty
+ \ge \big|\,\|r^2u\|_\infty-\|s^2u_\pi\|_\infty\,\big|
+ = |r^2-s^2|\,\|u\|_\infty .
+\]
+The lower bound therefore agrees with the displayed matching cost.
+This proves (11)
+without asserting that a minimising permutation is unique.\done
+
+\lab{Simultaneous sharpness of (10)} Take $\xi=(1,1,1,1)$ and compare
+$\delta_r\xi$ with zero. The common radius is $r$. For $r>0$ the
+timing cost is $r^2 C(\xi)$ by (11), and the four errors are exactly
+$r^3,r^4,r^5,r^6$ for either sign. Dividing by the cost gives
+\[
+ \frac1{C(\xi)}\bigl(r,r^2,r^3,r^4\bigr).
+\]
+Even a little-$o$ improvement of any one of the four factors fails as
+$r\downarrow0$. This example concerns collapse. It does not yet show
+that the power of $T$ in (1) is sharp away from repeated times.
+For that purpose we next keep one regular polynomial fixed.
+
+\clearpage
+\hd{8}{A family with six real roots and simple times}
+
+\lab{The missing derivative} In the chart of Section 2, put $a=d=0$.
+The evolved polynomial is
+\[
+ x^6+15t x^4+(45t^2+90b)x^2+144cx+15t^3+90bt .
+\]
+The exact record modulo $b^2$ is
+\[
+ R\equiv t^{15}+72c^2t^{10}+432c^4t^5-6912c^6
+                   +12960bc^4t^3\pmod {b^2}.                      \tag{12}
+\]
+For a direct calculation, write the polynomial as
+$x^6+\sum_{j=1}^6 f_j x^{6-j}$ with $f_j=0$ for $j>6$. Newton's
+identities give its root sums $s_0=6$ and
+\[
+ s_k=-k f_k-\sum_{j=1}^{k-1} f_j s_{k-j}\quad(1\le k\le10).
+\]
+Compute $\det(s_{i+j})_{0\le i,j\le5}$ modulo $b^2$ and divide by
+$-4031078400000$. At $t=1$ the constant and linear rows are
+\[
+ \begin{array}{c|rrrr}
+        &1&c^2&c^4&c^6\\ \hline
+  b^0&1&72&432&-6912\\
+  b^1&0&0&12960&0
+ \end{array}
+\]
+Reflection removes odd powers of $c$. The weights of $t,b,c$ are
+$2,4,5$ and the total weight is $30$, which restores (12) and proves (2).
+
+\lab{Simplicity} At $b=0$ and after heat $h$, set $z=t+h$, $w=c^2$.
+The record is $G=z^{15}+72wz^{10}+432w^2z^5-6912w^3$.
+Direct multiplication gives
+\[
+ (-540w-15z^5)G+(60w+z^5)z\,\partial_tG=3732480w^4 .             \tag{13}
+\]
+Consequently every $c\ne0$ gives fifteen distinct complex times.
+
+\lab{Real inputs} For $1\le c\le32$, take
+\[
+ \begin{aligned}
+ Q_c&=H_{-100}(x^6+144cx)\\
+    &=x^6-1500x^4+450000x^2+144cx-15000000 .
+ \end{aligned}
+\]
+At $x=-40,-20,-10,0,10,20,40$ the signs alternate, starting positive:
+substitute $x=10y$ and divide by $10^6$ to get
+$y^6-15y^4+45y^2-15+0.00144cy$. The six open intervals give six
+distinct real roots. In particular the entire path lies in the class with $M=15000000$,
+six simple real roots, a simple record and $b_2=-1500$.
+
+\clearpage
+\hd{9}{Prescribing the error at a fixed reference}
+
+Let $C_*=C(0,0,1,0)>0$ in the notation of Section 7. The reference is
+always $Q_1$. In particular it is chosen before the proposed exponent,
+constant or neighbourhood.
+
+\lab{Theorem C} For every $0\le u\le 3C_*$ there is a $c\in[1,32]$
+such that
+\[
+ \boxed{T(Q_c,Q_1)=u,\qquad
+        360u\le C_*D(Q_c,Q_1)\le1488u.}                           \tag{14}
+\]
+Thus the obstruction is present at every sufficiently small error,
+not merely along a sequence.
+
+\lab{Proof} For $1\le r\le2$, choose $c=r^5$. Applying (11) at the
+common heat $-100$, and comparing the linear coefficients, gives
+\[
+ \begin{aligned}
+ T(Q_{r^5},Q_1)&=(r^2-1)C_*,\\
+ D(Q_{r^5},Q_1)&=144(r^5-1).
+ \end{aligned}
+\]
+Reflection costs $144(r^5+1)$ and cannot improve the second line.
+Two polynomial identities give the required bounds:
+\[
+ \begin{aligned}
+ 2(r^5-1)-5(r^2-1)&=(r-1)^2(2r^3+4r^2+6r+3),\\
+ 31(r^2-1)-3(r^5-1)&=(r-1)(2-r)(3r^3+9r^2+21r+14).
+ \end{aligned}
+\]
+Both right sides are nonnegative. Taking $r=\sqrt{1+u/C_*}$ proves
+(14), including both endpoints.\done
+
+\lab{Sharpness of Theorem A} Any local modulus $D\le g(T)$ against
+$Q_1$ must satisfy $C_*g(u)\ge360u$ for every sufficiently small
+$u>0$. No regularity of $g$ is necessary. For $g(u)=K u^\alpha$
+with $\alpha>1$ this is impossible. Indeed, given any $\varepsilon>0$, we can choose $u>0$ satisfying
+\[
+ u<\min\{\varepsilon,3C_*,\varepsilon C_*/1488\},
+ \qquad K C_* u^{\alpha-1}<360 .
+\]
+Then both distances lie in $(0,\varepsilon)$ and $K T^\alpha<D$.
+All three restrictions hold together by Section 8.
+
+Conversely for $0<\alpha\le1$, (1) gives the bound with $T^\alpha$
+when $T\le1$, and for $T\ge1$ use $D\le2M$. The full positive
+exponent range is thus $(0,1]$ both on bounded sets and on the
+class with the three restrictions and $M=15000000$ in Section 8.\done
+
+\lab{Comparison with a Hermite reference} Jin's
+\href{https://hexagonmath.org/pdf/2612.05909v1\#page=19}{Theorem 5.5 and Remark 5.6}
+\src{J} fix a Hermite profile. The sharp timing exponent there is $1$
+on the full space and $3/2$ on its fixed-$b_2$ slice. Theorem A
+allows both inputs to vary. In Theorem C, $b_2$ is fixed but the
+reference $Q_1$ has fifteen distinct times, not one repeated time.
+
+\clearpage
+\hd{10}{Verification and attribution}
+
+\lab{Scope} Equation (1) compares two varying coefficient vectors up
+to one reflection. It gives no numerical value of $K_M$, no stability
+claim for labelled spatial roots, and no reconstruction from only
+the real times. The constants in (14) concern that family alone.
+
+\lab{Formal verification} The accompanying Lean sources prove the
+theorems for the normalised discriminant itself. The proof uses
+the following declarations, with namespace prefixes omitted.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Three-disc estimate & \texttt{even\_timing\_bound}\\
+Local bound away from zero & \texttt{punctured\_timing}\\
+Theorem A and (10) & \texttt{global\_timing}, \texttt{weighted}\\
+Theorem B and collapse & \texttt{radial\_timing}, \texttt{sharp\_collapse}\\
+Simplicity and real roots & \texttt{fifteen}, \texttt{regular\_path}\\
+Theorem C and sharpness & \texttt{prescribed}, \texttt{local\_failure}, \texttt{spectrum}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof of (2) uses exact row identities. The determinant
+calculation in Section 8 and the separate arithmetic checks are
+cross-checks, not premises. The verifier audits the reported axioms;
+it uses no native decision procedure in the proofs.
+
+\lab{Contributions} Martin Ollett directed the research. OpenAI Codex
+\src{AI} contributed mathematical arguments, Lean formalisation,
+computation and writing. The question grew out of Ollett's earlier
+heat-flow studies and the inverse problems in \src{10} and \src{11}.
+The accompanying provenance file distinguishes this history from
+the dates of the present results.
+
+Jin's matching metric, Vieta comparison and local rank argument
+\src{J} are inputs. Proposition A.7 gives the general factorisation
+behind (3). We use three local pairs to treat the reflection-fixed
+case and common dilation to include full collapse.
+
+{\small
+\refrow{10}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/39a702f6c0c5e7da109fce0fddef1d01d954c93b/sextic-recovery/paper-ten.pdf}{\emph{Sharp global recovery of sextics from heat collisions}}, RC1, Theorem A and Section 2.}
+\refrow{11}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/56f7308261a9223a6539086d8ea8c6d3b8aafdca/sextic-stability/paper-eleven.pdf}{\emph{The sharp stability jump for sextic heat records}}, RC1, Theorem A and Section 5.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1}{\emph{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}}, v1, equation (9), Proposition 2.2, Corollary 4.5, Theorem 5.5, Remark 5.6 and Proposition A.7.}
+\refrow{AI}{OpenAI, \href{https://openai.com/codex/}{\emph{Codex}}, mathematical and computational collaborator.}
+}
+\label{end}
+\end{document}

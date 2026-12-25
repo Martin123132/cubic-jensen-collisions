@@ -1,0 +1,2 @@
+15552 exact Sylvester determinants; 243 chart inversions; 243 mean checks: PASS
+1440 exact real-list matchings; mixed-reflection negative control: PASS

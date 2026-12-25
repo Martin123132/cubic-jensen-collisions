@@ -1,0 +1,3 @@
+225 sources, 18000 exact determinants, derivatives mod 1000003: PASS
+Cases: even=9, pure=4, a_only=36, c_only=32, both=144
+768 rational-interpolation determinants, 64 pure derivatives, 60 sign controls: PASS
