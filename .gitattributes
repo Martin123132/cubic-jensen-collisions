@@ -27,4 +27,6 @@ sextic-stability/** -text
 sextic-stability/*.pdf binary
 sextic-timing/** -text
 sextic-timing/*.pdf binary
+sextic-root-positions/** -text
+sextic-root-positions/*.pdf binary
 archives/*.zip binary

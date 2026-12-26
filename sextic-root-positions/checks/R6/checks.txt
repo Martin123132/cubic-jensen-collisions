@@ -1,0 +1,9 @@
+Direct exponential / Hermite; Sylvester / Newton-Hankel: 960
+Degree and signed leading differences, degrees 2..10: 45
+Reflection and signed dilation rows: 525
+Complete time collapses, multiplied with all time samples: 378
+Exact quartic costs with repeated times, including total collapse: 121
+Six-time permutations compared: 87120
+Synthetic coincident-support / unequal-multiplicity negative control: PASS
+Forbidden per-root reflection and squared-norm controls: PASS
+Exact Gaussian quadratic pairs with both global signs: 2000

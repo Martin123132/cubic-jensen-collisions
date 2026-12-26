@@ -1,0 +1,3 @@
+Closed-disc controls, degrees 1-25: 5850 centres; 18478 candidate circles PASS
+120 ordered sextic pairs; 240 orientations; 720 dilations; 1200 evaluations PASS
+Equal-support, unequal-multiplicity control: both signed costs 1, not 0 PASS

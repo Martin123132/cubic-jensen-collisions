@@ -1,0 +1,7 @@
+Inverse: 496 integer grid samples + 12 external checks; weights 20..30
+A ascending: 38569 -1162900 12964900 -76349000 278662000 -678330000 1133910000 -1296000000 972000000 -432000000 86400000
+Sylvester mod 101 (R,R'), (A,A'), (A,B): 62 63 68
+Cluster matching d0 strictly between 9255458 and 9255460 divided by 16777216
+Forward c = 1 64 scaling probes, 16 limit values; Sylvester mod 101: 61
+Forward c = 2 64 scaling probes, 16 limit values; Sylvester mod 101: 7
+Integer cross-check PASS

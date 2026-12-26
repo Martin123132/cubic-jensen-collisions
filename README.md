@@ -2,18 +2,18 @@
 
 **Martin Ollett**
 
-Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · Research history and attribution: [paper 7](eventual-squarefreeness/PROVENANCE.md) · [paper 8](all-degree-squarefreeness/PROVENANCE.md) · [paper 9](recovery-thresholds/PROVENANCE.md) · [paper 10](sextic-recovery/PROVENANCE.md) · [paper 11](sextic-stability/PROVENANCE.md) · [paper 12](sextic-timing/PROVENANCE.md)
+Mathematical and computational contributions by **OpenAI Codex**. [Who did what](CONTRIBUTIONS.md) · [Attribution for papers 1–6](ATTRIBUTION.md) · Research history and attribution: [paper 7](eventual-squarefreeness/PROVENANCE.md) · [paper 8](all-degree-squarefreeness/PROVENANCE.md) · [paper 9](recovery-thresholds/PROVENANCE.md) · [paper 10](sextic-recovery/PROVENANCE.md) · [paper 11](sextic-stability/PROVENANCE.md) · [paper 12](sextic-timing/PROVENANCE.md) · [paper 13](sextic-root-positions/PROVENANCE.md)
 
-Twelve research drafts for independent review, organised into two series:
+Thirteen research drafts for independent review, organised into two series:
 
-- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5 and 7–12). Which roots collide, and how accurately can the collision record recover the original polynomial? [Read paper 12](sextic-timing/paper-twelve.pdf).
+- [Part I: Polynomial Collisions and Heat Flow](#part-i-polynomial-collisions-and-heat-flow) (papers 1–5 and 7–13). Which roots collide, and how accurately can the collision record recover the original polynomial? [Read paper 13](sextic-root-positions/paper-thirteen.pdf).
 - [Part II: Local Fields and Trace Forms](#part-ii-local-fields-and-trace-forms) (paper 6). How many digits of a cubic trace form identify a local field? [Read paper 6](editions/06-cubic-traces.pdf).
 
 ## Part I: Polynomial Collisions and Heat Flow
 
 Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in 2025. His heat-flow project recorded [local Hermite splitting in July 2026](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/3) and [the cubic model and $D^{-4/3}$ correction in August](https://github.com/Martin123132/The-Riemann-Hypothesis-as-a-Dynamical-Rigidity-Theorem-for-the-Heat-Flow-of-Zeta-Zeros/pull/7). The December papers develop that calculation into a uniform finite-degree result and study collisions of the model itself.
 
-**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Papers 7–12 include these distinctions in their own provenance records. The reviewed versions, page numbers and verification packages remain available below.
+**[Attribution edition 1](editions/)** incorporates the source clarifications into papers 1–6. Papers 7–13 include these distinctions in their own provenance records. The reviewed versions, page numbers and verification packages remain available below.
 
 | Paper | Reading version | Reviewed version | Check |
 | --- | --- | --- | --- |
@@ -28,6 +28,21 @@ Martin Ollett's [zero-motion studies](quartic-separation/PROVENANCE.md) began in
 | **10. Sharp global recovery of sextics from heat collisions** · RC1 | [PDF, 9 pages](sextic-recovery/paper-ten.pdf) · [TeX](sextic-recovery/paper-ten.tex) · [Provenance](sextic-recovery/PROVENANCE.md) | [Original RC1 ZIP](archives/sextic-recovery-RC1.zip) | [Lean theorems](sextic-recovery/formal/Recovery.lean) · [Proof map](sextic-recovery/formal/README.md#proof-map) · [Replay instructions](sextic-recovery/README.md#review-and-replay) |
 | **11. The sharp stability jump for sextic heat records** · RC1 | [PDF, 11 pages](sextic-stability/paper-eleven.pdf) · [TeX](sextic-stability/paper-eleven.tex) · [Provenance](sextic-stability/PROVENANCE.md) | [Original RC1 ZIP](archives/sextic-stability-RC1.zip) | [Lean theorems](sextic-stability/formal/Spectrum.lean) · [Proof map](sextic-stability/README.md#reading-the-proof) · [Replay instructions](sextic-stability/README.md#offline-replay) |
 | **12. Sharp Lipschitz recovery of sextics from unlabelled collision times** · RC2 | [PDF, 10 pages](sextic-timing/paper-twelve.pdf) · [TeX](sextic-timing/paper-twelve.tex) · [Provenance](sextic-timing/PROVENANCE.md) | [Original RC2 ZIP](archives/sextic-timing-RC2.zip) | [Lean theorems](sextic-timing/formal/SharpLaw.lean) · [Proof map](sextic-timing/README.md#where-to-check-the-proofs) · [Replay instructions](sextic-timing/README.md#offline-replay) |
+| **13. Sharp two-way stability for sextic roots and collision times** · RC1 | [PDF, 12 pages](sextic-root-positions/paper-thirteen.pdf) · [TeX](sextic-root-positions/paper-thirteen.tex) · [Provenance](sextic-root-positions/PROVENANCE.md) | [Original RC1 ZIP](archives/sextic-root-positions-RC1.zip) | [Inverse theorem](sextic-root-positions/formal/inverse/AllPairs.lean) · [Forward theorem](sextic-root-positions/formal/forward/Spectrum.lean) · [Proof map](sextic-root-positions/README.md#formal-proof-map) · [Replay instructions](sextic-root-positions/README.md#offline-replay) |
+
+### Sharp two-way stability for sextic roots and collision times RC1
+
+[Paper 13](sextic-root-positions/paper-thirteen.pdf) compares the starting positions of six roots with the fifteen complex times at which roots collide. On bounded sets of centred monic sextics, the sharp exponent is **1/5 from times to positions** and **1/3 from positions to times**. Both distances match entries with multiplicity. The spatial comparison allows one reflection of the whole list.
+
+[Five roots approaching one point](sextic-root-positions/paper-thirteen.pdf#page=3) force the inverse exponent. In the [forward example](sextic-root-positions/paper-thirteen.pdf#page=10), the six starting roots stay separated but approach a common collision at a later time. Both examples have six distinct real roots, fifteen distinct times per input and the same coefficient of degree four. In every degree $n\ge 2$, the [forward estimate](sextic-root-positions/paper-thirteen.pdf#page=8) has optimal exponent $2/n$, even without centring.
+
+The [two Lean builds](sextic-root-positions/README.md#formal-proof-map) cover 536 named declarations. From the repository root, check the archive, saved axiom reports and nine arithmetic suites without recompiling Lean:
+
+```sh
+python -B sextic-root-positions/verify.py --files-only --packet archives/sextic-root-positions-RC1.zip
+```
+
+[RC1 ZIP](archives/sextic-root-positions-RC1.zip) SHA-256: `541d53afc21a0f5764c0ca0aff3c1f75c0c4b53947d852647a04a7b15311fc9e`. The reviewed files retain their prepublication label.
 
 ### Sharp Lipschitz recovery of sextics RC2
 
@@ -248,6 +263,8 @@ Martin Ollett. [Sharp global recovery of sextics from heat collisions](sextic-re
 Martin Ollett. [The sharp stability jump for sextic heat records](sextic-stability/paper-eleven.pdf). Research draft RC1, 25 December 2026.
 
 Martin Ollett. [Sharp Lipschitz recovery of sextics from unlabelled collision times](sextic-timing/paper-twelve.pdf). Research draft RC2, 25 December 2026.
+
+Martin Ollett. [Sharp two-way stability for sextic roots and collision times](sextic-root-positions/paper-thirteen.pdf). Research draft RC1, 26 December 2026.
 
 ## Licence
 

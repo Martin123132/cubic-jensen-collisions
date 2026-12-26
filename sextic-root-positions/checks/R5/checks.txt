@@ -1,0 +1,5 @@
+Gaussian integer monomial, jet and isolation rows: 1200
+Whole polynomial extension, affine and semigroup rows: 228
+Prescribed moving contacts, degrees 2..20: 228
+Unplanted rational collision brackets, drops by 2..40: 160
+Rejected wrong time weights / heat factors: 48

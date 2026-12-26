@@ -1,0 +1,20 @@
+h=1/k. Columns: path k scaled_d scaled_T, intervals in units of 10^-7
+inverse: d/h, T/h^5 before dilation; forward: d/h^6, T/h^2
+inverse 16 5516683..5516684 42263097..42263098
+forward 16 385243..385244 1053980..1053981
+inverse 64 5516683..5516684 40346267..40346268
+forward 64 385243..385244 1053931..1053932
+inverse 256 5516683..5516684 40231336..40231337
+forward 256 385243..385244 1053928..1053929
+252 disjoint single-root discs (within each list); 18 full matchings
+degree 3 to 2 remove h^0 inside count 1
+degree 4 to 2 remove h^1 inside count 1
+degree 4 to 3 remove h^0 inside count 3
+degree 5 to 2 remove h^2 inside count 1
+degree 5 to 3 remove h^1 inside count 3
+degree 5 to 4 remove h^0 inside count 6
+degree 6 to 2 remove h^3 inside count 1
+degree 6 to 3 remove h^2 inside count 3
+degree 6 to 4 remove h^1 inside count 6
+degree 6 to 5 remove h^0 inside count 10
+All ten time-circle tests PASS for 0 < |h| <= 10^-6; tail < leading/1000

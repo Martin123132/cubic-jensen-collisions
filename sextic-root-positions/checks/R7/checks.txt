@@ -1,0 +1,6 @@
+30 disjoint-within-list certified disks; 225 squared costs PASS
+Centre bottleneck squared 344085288603647277245/10000000000000000000000; Hall rows 1 vs 0 columns
+Seed timing cost strictly between 18549536073/100000000000 and 18549536078/100000000000 PASS
+66 sextic identities by two determinants; 9 modular gcd tests; 3 controls PASS
+780 exact time/space transports, n = 2..14 PASS
+40 dyadic pairs: 480 initial root brackets, both orientations, h^6/64 < d < h^6 PASS

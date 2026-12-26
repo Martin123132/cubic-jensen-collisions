@@ -1,0 +1,632 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\DeclareMathSizes{10.95}{12}{8}{6}
+\definecolor{ink}{RGB}{7,79,73}
+\definecolor{grey}{RGB}{61,77,87}
+\definecolor{light}{RGB}{123,170,156}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdfauthor={Martin Ollett},pdftitle={Sharp two-way stability for sextic roots and collision times},
+ pdfsubject={Paper thirteen, research draft RC1. Mathematical and computational contributions by OpenAI Codex.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\small\color{grey}M. Ollett\quad / \quad Polynomial heat flow}
+\fancyhead[R]{\small\color{ink}Root positions and collision times}
+\fancyfoot[L]{\small\color{grey}Research draft\quad / \quad RC1\quad / \quad 26 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage\quad/\quad\pageref*{end}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{2em}\raggedbottom\linespread{1.19}
+\newcommand{\hd}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s#1}{\Large\bfseries\color{ink}#1.\enspace #2\par}\smallskip}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\barline}{\par\noindent{\color{light}\rule{\linewidth}{0.65pt}}\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\partial}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallskip}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\src}[1]{\hyperlink{bib#1}{[#1]}}
+\newcommand{\refrow}[2]{\par{\raggedright\noindent\hangindent=26pt\hypertarget{bib#1}{\makebox[26pt][l]{\color{ink}\textbf{[#1]}}}#2\par}}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[0]{Sharp two-way stability for sextic roots and collision times}{home}
+{\small\bfseries\color{ink}CUBIC JENSEN COLLISIONS\quad / \quad PAPER THIRTEEN\quad / \quad RC1}\par
+{\LARGE\bfseries Sharp two-way stability for sextic roots\\[3pt] and collision times\par}
+{\large Martin Ollett\par}
+{\small\color{ink}Mathematical and computational contributions by OpenAI Codex \src{AI}}\par
+\barline
+How well do fifteen unlabelled collision times determine the six starting
+positions? On bounded sets of centred monic sextics the sharp exponent
+is $1/5$. In the reverse direction it is $1/3$. The two losses have
+different causes: five roots can start arbitrarily close together, or
+six initially separated roots can approach a common point at a later time.
+
+\lab{Observations} For monic $P\in\C[x]$ of degree $n\ge2$, write
+\[
+ H_t=\exp(t\dd_x^2/2),\qquad
+ \Delta_P(t)=\disc_x(H_tP),\qquad \T(P)=Z(\Delta_P).
+\]
+$Z$ lists all complex roots with multiplicity. Each time list has
+$N=\binom n2$ entries, including zero when present. For equal-length
+lists put $b(U,V)=\min_\pi\max_i|u_i-v_{\pi(i)}|$. Following the
+matching convention of \src{J}, for two inputs of the same degree set
+\[
+ d=\min_{\sigma=\pm1} b(Z(P),\sigma Z(Q)),\qquad
+ T=b(\T(P),\T(Q)).
+\]
+One sign acts on the whole list. Let $R$ bound the moduli of both
+initial root lists. Centring means that the sum of the roots is zero.
+
+\lab{Theorem A} There is an absolute constant $C$ such that every pair
+of centred monic complex sextics satisfies
+\[
+             \boxed{\quad d^5\le C R^3 T,\qquad T^3\le C R^5 d.\quad} \tag{1}
+\]
+Neither bounded-set exponent can be increased, even with six distinct
+real roots, fifteen distinct complex times per input, and
+$[x^4]P=[x^4]Q=-15$ simultaneously. In both examples the two time lists
+are disjoint. No simplicity assumption is needed for the upper bounds.
+
+\lab{Theorem B} For all monic complex polynomials of degree $n\ge2$,
+centred or not, the sharp forward estimate is
+\[
+                 T\le C_n R^{2-2/n}d^{2/n}.                      \tag{2}
+\]
+Even on centred inputs no larger power works uniformly on bounded sets.
+For every larger power and proposed constant the violating pairs can
+realise every sufficiently small prescribed positive timing error.
+
+\clearpage
+
+\linespread{1.27}\selectfont
+\hd{2}{Why only five factors can be small}
+\lab{A matching principle} Let a continuous path of degree-$m$ monic
+polynomials begin with roots $u_1,\ldots,u_m$. Suppose all roots along
+the path stay in the union of the closed discs $\overline B(u_i,r)$.
+Then the two endpoint lists can be matched with cost at most $2mr$.
+
+Indeed, every connected component of that finite union has diameter
+at most $2mr$, by a chain of intersecting discs. Distinct components
+are separated. The number of roots in each, counting multiplicity, is
+locally constant: take disjoint contours about the distinct roots at
+one parameter, small enough not to reach any other component, and use
+Rouch\'e's theorem. The counts persist along the whole interval.
+Match arbitrarily within each component. This includes $r=0$.
+No simple labels or separation within a component are required.
+
+\lab{Common scale} Dilation $S_\lambda P(x)=\lambda^nP(x/\lambda)$,
+$\lambda>0$, multiplies roots by $\lambda$ and times by $\lambda^2$,
+since $H_t S_\lambda=S_\lambda H_{t/\lambda^2}$. The reflection
+$\iota P(x)=(-1)^n P(-x)$ preserves times. If $R=0$ both polynomials
+are $x^n$. Otherwise it suffices to use the actual joint radius,
+since enlarging $R$ increases the right sides.
+
+\lab{Inverse proof} Normalise to unit radius. Interchange the inputs so $P$ has a root of modulus
+one. Orient $Q$ to minimise
+$D=\max_{0\le j\le4}|[x^j](P-Q)|$. This orientation need not
+minimise the root cost; any matching for it still bounds $d$.
+Both coefficient norms, excluding the leading term, are at most
+$20$ by Vi\`ete. Theorem A of \src{12} gives $D\le K_{20}T$.
+
+Let $w$ be any root of $(1-u)P+uQ$ for $0\le u\le1$.
+The monic Cauchy bound gives $|w|\le21$. With $L=\sum_{j=0}^4 21^j$,
+\[
+ |P(w)|\le LD.
+\]
+Write $\rho=\min_{z\in Z(P)}|w-z|$. The maximum of these distances is
+at least $|w|$, by averaging $w-z$, and at least $1-|w|$ by the unit
+root. It is thus at least $1/2$, and
+\[
+ \tfrac12\rho^5\le\prod_{z\in Z(P)}|w-z|=|P(w)|\le L K_{20}T. \tag{3}
+\]
+The matching principle gives $d\le12(2LK_{20}T)^{1/5}$.
+Undoing the common scale gives the first half of (1).
+Indeed the normalised distances are $d/R$ and $T/R^2$.
+The use of a unit root costs no uniformity, even when both inputs
+approach $x^6$.\done
+
+\lab{Role of centring} Without fixing the mean, translation alone
+destroys inverse recovery. Here it also removes one small factor
+from (3). A general sixth-root perturbation estimate for $D$ would lose that saving.
+
+\clearpage
+
+\hd{3}{Five roots move and one fixes the sign}
+\lab{The inverse example} For $h\in\C$ put
+\[
+ \begin{aligned}
+ F(z)&=z^5-5z^3+4z+1,\\
+ P_h(x)&=(x-1)(x^5-5h^2x^3+4h^4x+h^5),\\
+ Q_h(x)&=P_h(x+1/6).
+ \end{aligned}                                                   \tag{4}
+\]
+Compare $Q_h$ and $Q_{-h}$. The five roots $z_1<\cdots<z_5$ of $F$
+lie in the following open intervals, with endpoints divided by $100$:
+\[
+ (-205,-203),\quad(-80,-78),\quad(-28,-27),\quad(114,116),\quad(195,196).
+\]
+Substitution gives opposite signs at each pair of endpoints. Thus each
+cluster $-1/6\pm hZ(F)$ consists of five distinct points for $h\ne0$.
+Both inputs have the same sixth root $5/6$ and are centred.
+
+\lab{Exact spatial cost} Let $\gamma=-2z_3$. The intervals give
+\[
+ 0.54<\gamma<0.56,\qquad
+ |z_i+z_{6-i}|\le\gamma,\qquad |z_3+z_i|\ge\gamma
+ \quad(1\le i\le5).
+\]
+Pairing in reverse index order attains $\gamma|h|$; the middle point
+alone forces that cost within the clusters. Moving between a cluster
+and the sixth point costs at least $1-3|h|$. After reflecting the whole
+second list, $5/6$ must travel at least $2/3-3|h|$. Therefore
+$d(Q_h,Q_{-h})=\gamma|h|$ for all sufficiently small nonzero $h$.
+Reflecting just the cluster would erase this difference.
+
+\lab{Five outer times} Translation preserves times. Write
+$D(h,t)=\Delta_{P_h}(t)$. Direct expansion gives
+\[
+ \begin{aligned}
+ D(0,t)&=t^{10}W(t),\qquad [h^5]D(h,t)=518400000t^{10},\\
+ W(t)&=-86400000(46656t^5-19440t^4+3780t^3\\
+     &\hspace{38mm}{}-435t^2+30t-1).
+ \end{aligned}                                                   \tag{5}
+\]
+The factor $W$ also follows from Schubr's singleton recurrence
+\src{S} with time $-t$. It has five simple nonzero roots. For each
+such $v$ the implicit time branch through $v$ satisfies
+\[
+ t_v(h)-t_v(-h)=-\frac{2\cdot518400000}{W'(v)}h^5+O(h^7).         \tag{6}
+\]
+Indeed the first odd term of $D$ is the one in (5). Divide its
+negative value at $v$ by $v^{10}W'(v)$ to get the first odd branch
+coefficient. Subtraction doubles it and kills all even powers.
+
+\clearpage
+
+\hd{4}{The ten inner times}
+Set $G(z,s)=H_sF(z)$, $A(s)=\disc_z G(z,s)$. For $h\ne0$ the spatial
+substitution $x=hz$ and time substitution $t=h^2s$ give
+\[
+ U(h,s)=h^{-20}D(h,h^2s)
+       =\disc_{6,z}\big((1-hz)G-hsG_z\big).                         \tag{7}
+\]
+Indeed $H_s(zF)=zG+sG_z$. The transformed polynomial inside
+the discriminant is $-h^{-5}(H_{h^2s}P_h)(hz)$, contributing
+$h^{-50}h^{30}$. The right side is a polynomial in $h,s$, evaluated
+at zero only after forming the degree-six discriminant.
+
+\lab{Why no first-order separation?} Modulo $h^2$ the polynomial
+inside (7) equals $(1-hz)G(z-hs,s)$. Its discriminant is congruent to
+$A(s)(h^5G(1/h-hs,s))^2$ by the product identity. The parenthesised
+factor is $1+O(h^2)$ since $G$ is monic with no quartic term. Thus
+$U(0,s)=A(s)$ and $[h]U=0$. Direct expansion gives
+\[
+ \begin{aligned}
+ B(s)&=[h^3]U(h,s)\\
+ &=-500s^2(7200s^5-21600s^4+25380s^3\\
+ &\hspace{37mm}{}-12640s^2+1652s+261).
+ \end{aligned}                                                   \tag{8}
+\]
+The limiting factor $A$ also follows from Jin's quintic formulas
+\src{J}, (36), (39)--(47), with $v=s-1/2$ and $(b,c,d)=(0,1/4,1)$
+in his notation. In increasing powers its coefficients are
+\[
+\begin{array}{rrrr}
+38569&-1162900&12964900&-76349000\\
+278662000&-678330000&1133910000&-1296000000\\
+972000000&-432000000&86400000.&
+\end{array}
+\]
+The Euclidean algorithm gives $\gcd(A,A')=\gcd(A,B)=1$.
+At each root $u$
+the implicit solution $s_u(h)$ has no linear term; hence
+\[
+ h^2\big(s_u(h)-s_u(-h)\big)
+             =-\frac{2B(u)}{A'(u)}h^5+O(h^7).                    \tag{9}
+\]
+In (6) and (9) the even corrections agree. The first odd term
+comes from evaluating the first odd coefficient at the limiting root.
+
+
+\lab{Reproducible identities} For (5), (7) and (8) one may take the
+Sylvester determinant of a sextic and its derivative, negate and divide
+by the spatial leading coefficient before specialising. The supplied
+checks use both polynomial expansion and integer interpolation.
+The latter also tests the missing linear term and the sign in (8).
+\clearpage
+
+\hd{5}{Matching the fifteen branches}
+\lab{Signed separation} Denote the five outer branches and the ten
+ordinary-time inner branches $h^2s_u(h)$ together by $t_i(h)$. With
+the order $h$ first, then $-h$, put
+\[
+ p_v=-\frac{2\cdot518400000}{W'(v)},\qquad
+ p_u=-\frac{2B(u)}{A'(u)},\qquad M=\max_i |p_i|.
+\]
+These are signed complex coefficients before taking moduli. All are
+nonzero. The functions $t_i(h)-t_i(-h)$ are odd and holomorphic.
+After removing their fifth-order zeros, the remaining functions are
+even. Thus for one common neighbourhood and one constant $K$,
+\[
+ t_i(h)-t_i(-h)=p_i h^5+h^7r_i(h),\qquad |r_i(h)|\le K.           \tag{10}
+\]
+Here (9) includes the factor $h^2$ converting inner time to ordinary
+time. Omitting it would predict a third-order separation instead.
+
+\lab{No cheaper permutation} Within either list the five outer limits
+are distinct and nonzero. The ten inner limits after division by $h^2$
+are distinct. Thus these branches exhaust the degree and are simple
+for every sufficiently small nonzero complex $h$. A wrong edge involving
+an outer label costs at least a fixed positive number. A wrong edge
+between inner labels costs at least a fixed positive multiple of
+$|h|^2$. Both exceed the largest cost in (10). The indicated matching
+is therefore unique; (10) also excludes any shared time. It follows that
+\[
+            \lim_{h\to0}\frac{T}{|h|^5}=M,\qquad
+            \lim_{h\to0}\frac{T}{d^5}=\frac{M}{\gamma^5}>0 .
+\]
+
+\lab{Fixing the coefficient} Now take $h>0$ real. Both inputs have
+six distinct real roots and coefficient of $x^4$ equal to $-5/12-5h^2$.
+Apply the same dilation to both:
+\[
+  \lambda(h)=\frac{6}{\sqrt{1+12h^2}},\qquad
+  [x^4]S_{\lambda(h)}Q_{\pm h}=-15 .
+\]
+The isolated root is bounded by $5$ and so are the cluster roots for
+small $h$. The signed coefficient in (10) becomes $36p_i$, with the
+new remainder $\lambda(h)^2(r_i(h)-12p_i)$. The new limit of $T/d^5$
+is $M/(216\gamma^5)$ since the ratio scales by $\lambda^{-3}$.
+In particular $d/T^\alpha\to\infty$ for every $\alpha>1/5$. This
+proves the inverse sharpness in Theorem A.\done
+
+\lab{A finite way to check the expansions} Write $D=\sum d_{ij}h^it^j$.
+Weight one for $h$ and two for $t$ gives $i+2j\le30$: the coefficient
+of $x^{6-k}$ has weight at most $k$, and the sextic discriminant
+has weight $30$ by dilation. Thus the $31$ by $16$ grid
+$0\le h\le30$, $0\le t\le15$ of integers determines $D$ exactly.
+Row $i=5$ gives the outer perturbation. The diagonals $i+2j=20,21,23$
+give the coefficients of $A,0,B$ in (7)--(8), respectively.
+\clearpage
+
+\hd{6}{Finding a nearby collision}
+\lab{Lemma} For each $n\ge2$ there is $K_n$ such that for every monic
+complex $P$ of degree $n$, $t,a\in\C$ and $G=H_tP$,
+\[
+ \min_{\tau\in\T(P)}|\tau-t|
+ \le K_n\max\{|G(a)|^{2/n},\ |G'(a)|^{2/(n-1)}\}.                 \tag{11}
+\]
+There is no bound on the coefficients or the test point. The assertion
+locates one collision, not yet a matching of all the times.
+
+\lab{Monomial model} Set $J_j(s,x)=H_s x^j$ and $K_j^*(s,x)=\dd_xJ_j$.
+The finite exponential gives $J_0=1$, $J_1=x$ and
+\[
+ J_{j+1}=xJ_j+jsJ_{j-1},\qquad K_j^*=jJ_{j-1}\quad (j\ge1).
+\]
+For $m\ge2$, the only joint zero of $J_m,K_m^*$ is $(0,0)$:
+at $s\ne0$ the recurrence would force $J_0=0$, and at $s=0$
+the claim follows from $J_m=x^m$.
+
+\lab{Why each list has length $N$} For roots $u=(u_1,\ldots,u_n)$
+write $P_u=\prod_i(x-u_i)$ and $\mathcal D_u=\Delta_{P_u}$. Since $H_tP_u$
+is monic of degree $n$, its discriminant is polynomial in $u,t$.
+The monomial model gives $\mathcal D_0(1)\ne0$. By dilation, for $c\ne0$,
+\[
+                 \mathcal D_{cu}(1)=c^{n(n-1)}\mathcal D_u(c^{-2}).
+\]
+As $c\to0$, the left side tends to $\mathcal D_0(1)$. Thus $\mathcal D_u$ is not
+identically zero. Comparing leading powers shows $\deg \mathcal D_u=N$ and
+its leading coefficient is the same $\mathcal D_0(1)$ for every $u$.
+In fact,
+\[
+                 \mathcal D_0(1)=(-1)^N\prod_{j=1}^n j^j .
+\]
+This is the Hermite discriminant formula \src{H}, with time sign
+reversed. Only its nonvanishing is needed here.
+
+\lab{A minimum argument} Let $F(s,x)$ be holomorphic near the closed
+unit bidisc, $G_1=F_x$. Suppose an interior zero of $F$ has smaller
+$|G_1|$ than every boundary zero. Minimise $|G_1|$ on the compact
+zero set, and among minimisers maximise $|s|$. The selected point is
+interior. If $G_1\ne0$ there, the zero set is locally a holomorphic
+graph over $s$. On that graph $1/G_1$ has an interior maximum of its
+modulus, so is constant nearby. This gives another minimiser with
+larger $|s|$, a contradiction. Thus $F=F_x=0$ somewhere inside.
+\clearpage
+
+\hd{7}{Uniformity when the degree drops}
+\lab{Stability near a monomial} Work in the full coefficient space
+of degree at most $n$. For $f$ in that space write $F_f(s,x)=H_sf(x)$.
+Fix $f=bx^m$ with $2\le m\le n$ and $b\ne0$. On the boundary of
+the unit bidisc, $|F_f|+|\dd_xF_f|$ has a positive minimum $\eta$
+by the monomial model. This sum stays above $\eta/2$ there for all
+nearby $g$. Since $\dd_xF_f(0,0)=0$, choose $0<\delta<1$ such that
+$|\dd_x F_g(0,x)|<\eta/2$ for $|x|\le\delta$, shrinking the
+coefficient neighbourhood as needed.
+
+On $|x|=\delta$ we have $|g(x)-bx^m|<|b|\delta^m$ for sufficiently
+close $g$. Hence $g$ has a zero inside by Rouch\'e's theorem.
+Equivalently, shrink the neighbourhood so that $|g(0)|$ is less than the
+boundary minimum of $|g|$
+and apply the maximum principle to $1/g$ if there is no zero.
+At that spatial zero and time zero we have the strict inequality
+required in Section 6. Thus every such $g$ has a collision at a
+time of modulus at most one.
+
+\lab{Fix the scale first} Now let $f$ be any polynomial of actual
+degree $m\ge2$ with leading coefficient $b$. As $c\downarrow0$,
+$c^m f(x/c)$ tends to $bx^m$. Choose one $c>0$ placing the scaled
+polynomial inside the open neighbourhood just constructed. With $c$
+fixed, the map
+\[
+                      g\longmapsto c^m g(x/c)
+\]
+is continuous in all $n+1$ coefficients, even those above degree $m$.
+Consequently every $g$ near $f$ has a collision with time modulus
+at most $c^{-2}$. Indeed, writing $g_c(x)=c^m g(x/c)$, one has
+\[
+         (H_s g_c)(cz)=c^m(H_{s/c^2}g)(z).
+\]
+Letting $c$ tend to zero on the varying higher
+coefficients would not justify this conclusion.
+
+\lab{Compactness} A finite subcover gives a uniform bound $K_n$
+for some collision time throughout
+\[
+ \mathcal K_n=\{f=\textstyle\sum_{j=0}^n f_jx^j:
+     |f_0|,|f_1|\le1,\ \max_{2\le j\le n}|f_j|=1\}.
+\]
+This argument uses the vanishing of the polynomial and its spatial
+derivative, not a discriminant with leading zeroes inserted. For example,
+$x^2+1$ has heat discriminant $-4(1+t)$, but the degree-four
+discriminant evaluated on that quadratic vanishes identically.
+\clearpage
+
+\hd{8}{From one time to a full matching}
+\lab{Proof of (11)} Put $r=\max(|G(a)|^{1/n},|G'(a)|^{1/(n-1)})$.
+For $r=0$ there is already a collision. Otherwise set
+\[
+ M_0=\max_{2\le j\le n}|G^{(j)}(a)|r^j/j!,\qquad
+ f(x)=G(a+rx)/M_0 .
+\]
+Monicity gives $M_0\ge r^n$, so $f\in\mathcal K_n$. Since
+$H_sf(x)=(H_{t+r^2s}P)(a+rx)/M_0$, the bound in Section 7
+gives (11).\done
+
+\lab{Proof of Theorem B} Take the actual joint radius. If $R=0$
+the two inputs coincide. Otherwise scale to $R=1$, reflect once
+and enumerate the two optimally matched root lists $u,v$, so that
+$\|u-v\|_\infty=d\le2$. Put $u_\ell=u+\ell(v-u)$ for $0\le \ell\le1$.
+All intermediate roots remain in the unit disc.
+
+All contact pairs $(t,x)$ of all these polynomials belong to a common
+bounded set depending only on $n$. Indeed, at the zero tuple the two
+functions
+\[
+         (H_tP_u)(x),\qquad (\dd_xH_tP_u)(x)
+\]
+have no common zero on $\max(|t|,|x|)=1$. Compactness preserves this
+property for all sufficiently small tuples. A contact with
+$L=\max(\sqrt{|t|},|x|)$ arbitrarily large would give a forbidden
+boundary contact $(t/L^2,x/L)$ for a tuple divided by $L$.
+
+The displayed functions are polynomial in their arguments and hence
+uniformly Lipschitz in the tuple on this bounded region. At any contact
+of $P_{u_\ell}$ both values for the reference tuple $u$ are therefore
+at most $L_n\|u_\ell-u\|_\infty\le L_n d$ in modulus. By (11),
+\[
+ \min_{\tau\in\T(P_u)}|\tau-t|\le K_n\max\{(L_n d)^{2/n},
+        (L_n d)^{2/(n-1)}\}\le B'_n d^{2/n},
+\]
+since $d\le2$ and $2/(n-1)>2/n$. This bound is independent of
+both the interpolation parameter and the chosen multiple root.
+
+Divide the time discriminants by their common nonzero leading coefficient
+from Section 6. The resulting monic path meets the matching principle
+of Section 2 with $m=N$. Thus $T\le C_n d^{2/n}$. Restoring scale
+gives (2); cubing at $n=6$ gives the forward half of (1).\done
+
+The path matters: the lists $(0,0,1)$ and $(0,1,1)$ have identical
+supports but matching distance one. Multiplicity control requires
+more than mutual proximity of supports.
+\clearpage
+
+\hd{9}{A family with an exact timing cost}
+\lab{Moving together} For $c=0,1$ put $E_c=x^n+\beta x+c$ and, for real
+$h>0$, set
+\[
+ \begin{aligned}
+ V_n&=H_{-1}x^n,\\
+ L_{c,h}&=V_n+\beta h^{n-1}x+ch^n=H_{-1}S_hE_c .
+ \end{aligned}                                                     \tag{12}
+\]
+The last equality uses that heat fixes the affine terms. Use $\beta=0$
+in general and $\beta=1$ for the restricted sextic example. The initial
+roots of $V_n$ are simple by the monomial model at time $-1$.
+
+In a common neighbourhood of $(0,0)$ the roots of $V_n+ux+v$
+form one holomorphic vector of labels by the implicit function theorem.
+Shrink the neighbourhood so they stay distinct, bounded and Lipschitz
+as functions of $(u,v)$. The two inputs in (12) have the same first
+parameter and their second parameters differ by $h^n$. Consequently
+$d\le L_n h^n$. Estimating their distances to $V_n$ separately
+would lose an order when $\beta=1$.
+
+\lab{Exact time transport} At $t=1+h^2s$,
+\[
+  (H_tL_{c,h})(hz)=h^n(H_sE_c)(z),\qquad
+  \Delta_{L_{c,h}}(1+h^2s)=h^{n(n-1)}\Delta_{E_c}(s).
+\]
+Thus each entire list, with multiplicity, is the image of its seed
+list by $s\mapsto1+h^2s$. A matching pushes forward by this map
+and pulls back by its inverse. Hence, exactly,
+\[
+          T=h^2 B_n,\qquad B_n=b(\T(E_0),\T(E_1)),               \tag{13}
+\]
+with $B_n$ taken for the chosen $\beta$.
+
+For $\beta=0$, all times of $E_0$ are zero whereas $E_1=x^n+1$
+has no multiple root at time zero. So $B_n>0$, including when
+$n=2$. The two inputs are centred. By (2), $d>0$. For every
+$\alpha>2/n$,
+\[
+                 \frac{d^\alpha}{T}
+              \le\frac{L_n^\alpha}{B_n}h^{n\alpha-2}\to0.        \tag{14}
+\]
+For a prescribed cost $\delta>0$ take $h=\sqrt{\delta/B_n}$.
+Every sufficiently small $\delta$ works, proving the sharpness
+assertion of Theorem B.\done
+
+\lab{Quantifiers} Choose the common neighbourhood and hence the
+radius bound first. Given $\alpha>2/n$, a proposed constant $C$ and
+an error cap $\varepsilon>0$, every sufficiently small $\delta>0$
+then gives $0<d,T<\varepsilon$ with $T=\delta>C d^\alpha$.
+\clearpage
+
+\hd{10}{Sharpness with thirty distinct times}
+\lab{Fixed real slice} For $n=6$ use $\beta=1$ in (12). The inputs are
+\[
+          L_{c,h}=x^6-15x^4+45x^2-15+h^5x+ch^6,\qquad c=0,1.
+\]
+At $h=0$ the signs at $-4,-2,-1,0,1,2,4$ alternate, starting
+positive. The signs persist for both inputs for all sufficiently
+small positive $h$. Each therefore has six distinct real roots
+in $(-4,4)$, is centred and has fourth-degree coefficient $-15$.
+
+\lab{Two fixed discriminants} Write $D_c=\Delta_{x^6+x+c}$ in
+the ordinary, unnormalised convention. Then
+\[
+\begin{aligned}
+ D_0(s)&=-4031078400000s^{15}-13996800000s^{10}\\
+       &\qquad{}-4050000s^5+3125,\\
+ D_1(s)-D_0(s)
+       &=16796160000s^9-1166400000s^7-186624000s^6\\
+       &\qquad{}-9720000s^4-8164800s^3-675000s^2\\
+       &\qquad{}-486000s-46656 .
+\end{aligned}                                                       \tag{15}
+\]
+One can compute (15) by taking the spatial discriminant of
+$x^6+15sx^4+45s^2x^2+15s^3+x+c$. Equivalently use the sextic
+record of \src{10} at $(0,0,0,1/144,c/120)$ and restore its
+leading coefficient $-4031078400000$.
+
+The pairs $(D_0,D'_0),(D_1,D'_1),(D_0,D_1)$ are coprime.
+For a short check the degrees are preserved modulo $101$ and the
+three gcd degrees there are zero. The Lean proof instead verifies
+three integer identities $AU+BV=m$ with $m\ne0$ for these pairs.
+By (13) both time lists are simple and have no common entry, so
+$B_6>0$. Equation (14) and the prescribed-cost choice of $h$
+apply unchanged. This completes Theorem A.\done
+
+\lab{Where the loss occurs} At $h=0$ the initial sextic has six
+simple roots. Its heat polynomial at time one is $x^6$. The loss of
+forward stability comes from a later collision, whereas the inverse
+example approaches a fivefold initial root. Neither sharpness example
+requires an actual repetition for the small nonzero $h$ used here.
+
+\lab{Two distinct scales} The common coefficient $h^5$ in (12)
+prevents repeated times in the seeds without increasing the difference
+between inputs. In the variable $z=x/h$ at $t=1+h^2s$ it produces the
+term $z$ in both seeds. Without it, $E_0=x^6$ would have all fifteen
+entries at zero.
+\clearpage
+
+\hd{11}{Verification and calibration}
+\lab{Formal scope} The two Lean builds verify the two directions
+separately. Both use the roots of Mathlib's spatial discriminant, with
+multiplicity. The sextic expansion has just four terms with multipliers
+$1,t/2,t^2/8,t^3/48$. Lemma \texttt{Sharp.four\_terms} identifies
+the general heat expression with this expansion at degree six. There
+is no assumption that the observed times are simple in (1) or (2).
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Claim & Lean entry point & Reports\\
+\midrule
+Signed comparison (R2) & \texttt{Positions.family\_law} & 176\\
+Fixed coefficient (R3) & \texttt{Slice.inverse\_sharp} & 62\\
+Inverse estimate (R4) & \texttt{Inverse.exact\_exponent} & 69\\
+Nearby time (R5) & \texttt{Nearby.trial\_time} & 64\\
+All times (R6) & \texttt{Forward.forward\_bound} & 91\\
+Sharpness (R7) & \texttt{Sharp.sharp\_restricted} & 74\\
+\bottomrule
+\end{tabular*}}
+\smallskip
+
+The last column counts named declarations checked by each stage's
+axiom audit. Two other R7 entry points are
+\texttt{Sharp.sharp\_forward} and \texttt{Sharp.prescribe}.
+Only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} are allowed. No compiled Boolean decision or
+external arithmetic test supplies a premise.
+
+\lab{Separate numerical certificates} The inverse example on the
+fixed slice and the forward example in Section 10 have the following
+calibrations, respectively:
+\[
+\begin{aligned}
+ 0.364449798280454
+ &< M/(216\gamma^5)<0.364449798280455,\\
+ 0.18549536073 &< B_6 <0.18549536078 .
+\end{aligned}
+\]
+These are properties of the two examples, not estimates of the best
+constant in (1). They are checked separately from Lean. For the first,
+isolate the zeros of $F,W,A$ and bound the signed coefficients in
+(6) and (9); the real zero of $W$ gives the largest modulus.
+
+For the second, the R7 check encloses each root in an open disc of
+radius $1/D$, $D=10^{11}$, by strict linear dominance on its boundary.
+For the centres the optimal squared cost is
+$344085288603647277245/D^2$: a permutation attains it, and one row
+has no cheaper entry. The two endpoint errors change the bottleneck
+by less than $2/D$. The supplied checks use integer arithmetic here.
+\clearpage
+
+\hd{12}{Context and references}
+The question grew from Ollett's earlier work on moving zeros, including
+the July 2026 Hermite splitting and single-cluster calculations. The
+accompanying provenance file dates those records separately from the
+results here. Paper eleven \src{11} concerns coefficient errors on both
+sides. Paper twelve \src{12} recovers source coefficients from matched
+times. Here we compare matched times with the positions themselves.
+
+We use Jin's matching framework \src{J} and Theorem A of \src{12}.
+The limiting factors in Sections 3 and 4 are also obtainable from
+\src{S} and \src{J}; our comparison follows the signed motion of all
+fifteen branches. The obstruction above $2/n$ follows from scaling,
+consistent with \src{J}, Theorem 5.3. The positive estimate treats
+two varying inputs. For a related real-rooted bound see \src{R}.
+The plus-time convention of Section 7 of \src{R} agrees with ours.
+For (11) the polynomial $H_tP$ can be complex even if all initial
+roots are real. For classical local coefficient estimates see \src{B}.
+
+\lab{Contributions} Martin Ollett directed the research. OpenAI
+Codex \src{AI} contributed mathematical arguments, formal proofs,
+exact computations and drafting. The separate AI-assisted review
+of the component proofs is not human peer review.
+
+{\small
+\refrow{10}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/39a702f6c0c5e7da109fce0fddef1d01d954c93b/sextic-recovery/paper-ten.pdf}{\emph{Sharp global recovery of sextics from heat collisions}}, RC1, Theorem A and Section 2.}
+\refrow{11}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/56f7308261a9223a6539086d8ea8c6d3b8aafdca/sextic-stability/paper-eleven.pdf}{\emph{The sharp stability jump for sextic heat records}}, RC1, Theorem A.}
+\refrow{12}{M. Ollett, \href{https://github.com/Martin123132/cubic-jensen-collisions/blob/624c572ef866fbbbce367516f21f58f135ad7d6b/sextic-timing/paper-twelve.pdf}{\emph{Sharp Lipschitz recovery of sextics from unlabelled collision times}}, RC2, Theorem A.}
+\refrow{J}{S. Jin, \href{https://hexagonmath.org/pdf/2612.05909v1}{\emph{Collision-Time Discriminants for Polynomial Heat Flow and Rational Burgers Flows: Generic Recovery and Singular Inverse Moduli}}, v1, (9), Remark 2.3, Theorem 5.3, Remark 5.6 and (36), (39)--(47).}
+\refrow{H}{A. D. Sokal, \href{https://mediacentral.ucl.ac.uk/assoc_files/0HiI68e9.pdf?token=b8d9Efa6\#page=39}{CAvid 2023 slides}, slides 12--13 and 21--24, Hermite discriminants and clusters.}
+\refrow{S}{Schubr, \href{https://research.luminaryoddities.org/LO-2026-0466/v/1/files/Singleton_Heat_Discriminant_Log_Concavity.pdf\#page=2}{LO-2026-0466}, ed.\ 1, Theorem 1.1(b); see also \href{https://research.luminaryoddities.org/LO-2026-0726/v/3/files/heat_flow_collision_times_variance_radius_ed3.pdf\#page=11}{LO-2026-0726}, ed.\ 3, (5.4), in the reverse clock.}
+\refrow{R}{Schubr, \href{https://research.luminaryoddities.org/LO-2026-0744/v/4/files/collision_free_time_interval_polynomial_zeros_heat_flow_uniform_degree_ed4.pdf\#page=18}{LO-2026-0744}, ed.\ 4, Theorem 7.1(d), real loss of hyperbolicity.}
+\refrow{B}{B. Beauzamy, \emph{How the Roots of a Polynomial Vary with its Coefficients: A Local Quantitative Result}, Canad. Math. Bull. 42 (1999), 3--12.}
+\refrow{AI}{OpenAI, \href{https://openai.com/codex/}{\emph{Codex}}, mathematical and computational collaborator.}
+}
+\label{end}
+\end{document}
